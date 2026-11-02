@@ -246,6 +246,38 @@
                                          "night":  { "file":  "scenes/courthouse-clock-dusk.js", "fn":  "courthouseClockDuskArt", "opts":  { "time":  "night" } },
                                          "fx":  [ { "leaves":  [ 0, 250, 820, 460 ] } ],
                                          "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "badlands-fossil-dig",
+                                         "name":  "Badlands fossil dig",
+                                         "scene":  { "file":  "scenes/badlands-fossil-dig.js", "fn":  "badlandsFossilDigArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/badlands-fossil-dig.js", "fn":  "badlandsFossilDigArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "statue-of-liberty-harbor",
+                                         "name":  "Liberty in New York Harbor",
+                                         "scene":  { "file":  "scenes/statue-of-liberty-harbor.js", "fn":  "statueOfLibertyHarborArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/statue-of-liberty-harbor.js", "fn":  "statueOfLibertyHarborArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "grovers-mill-martians",
+                                         "name":  "Martians at Grovers Mill",
+                                         "scene":  { "file":  "scenes/grovers-mill-martians.js", "fn":  "groversMillMartiansArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/grovers-mill-martians.js", "fn":  "groversMillMartiansArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "janitzio-noche-de-muertos",
+                                         "name":  "Janitzio candle vigil",
+                                         "scene":  { "file":  "scenes/janitzio-noche-de-muertos.js", "fn":  "janitzioNocheDeMuertosArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/janitzio-noche-de-muertos.js", "fn":  "janitzioNocheDeMuertosArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  []
                                      }
                                  ]
                   },
@@ -543,6 +575,14 @@
                                          "scene":  { "file":  "scenes/guggenheim-fifth-avenue.js", "fn":  "guggenheimFifthAvenueArt", "opts":  {} },
                                          "night":  { "file":  "scenes/guggenheim-fifth-avenue.js", "fn":  "guggenheimFifthAvenueArt", "opts":  { "time":  "night" } },
                                          "fx":  [ { "leaves":  [ 660, 270, 900, 420 ] } ],
+                                         "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "vineyard-harvest-table",
+                                         "name":  "Vineyard harvest table",
+                                         "scene":  { "file":  "scenes/vineyard-harvest-table.js", "fn":  "vineyardHarvestTableArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/vineyard-harvest-table.js", "fn":  "vineyardHarvestTableArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ { "leaves":  [ 1040, 160, 1330, 380 ] } ],
                                          "nightFx":  []
                                      }
                                  ]
