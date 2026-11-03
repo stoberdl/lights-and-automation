@@ -278,7 +278,39 @@
                                          "night":  { "file":  "scenes/janitzio-noche-de-muertos.js", "fn":  "janitzioNocheDeMuertosArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  []
-                                     }
+                                     },
+{
+  "id": "limestone-lighthouse",
+  "name": "Limestone lighthouse",
+  "scene": {
+    "file": "scenes/limestone-lighthouse.js",
+    "fn": "limestoneLighthouseArt",
+    "opts": {}
+  },
+  "night": {
+    "file": "scenes/limestone-lighthouse.js",
+    "fn": "limestoneLighthouseArt",
+    "opts": {
+      "time": "night"
+    }
+  }
+},
+{
+  "id": "hilltop-observatory",
+  "name": "Hilltop observatory",
+  "scene": {
+    "file": "scenes/hilltop-observatory.js",
+    "fn": "hilltopObservatoryArt",
+    "opts": {}
+  },
+  "night": {
+    "file": "scenes/hilltop-observatory.js",
+    "fn": "hilltopObservatoryArt",
+    "opts": {
+      "time": "night"
+    }
+  }
+}
                                  ]
                   },
                   {
@@ -583,6 +615,14 @@
                                          "scene":  { "file":  "scenes/vineyard-harvest-table.js", "fn":  "vineyardHarvestTableArt", "opts":  {} },
                                          "night":  { "file":  "scenes/vineyard-harvest-table.js", "fn":  "vineyardHarvestTableArt", "opts":  { "time":  "night" } },
                                          "fx":  [ { "leaves":  [ 1040, 160, 1330, 380 ] } ],
+                                         "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "brownstone-corner-bakery",
+                                         "name":  "Brownstone corner bakery",
+                                         "scene":  { "file":  "scenes/brownstone-corner-bakery.js", "fn":  "brownstoneCornerBakeryArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/brownstone-corner-bakery.js", "fn":  "brownstoneCornerBakeryArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ { "leaves":  [ 1540, 260, 2000, 420 ] } ],
                                          "nightFx":  []
                                      }
                                  ]
