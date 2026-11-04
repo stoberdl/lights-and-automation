@@ -588,8 +588,8 @@
                                      {
                                          "id":  "stone-viaduct-gorge",
                                          "name":  "Over the river viaduct",
-                                         "scene":  { "file":  "scenes/stone-viaduct-gorge.js", "fn":  "stoneViaductGorgeArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/stone-viaduct-gorge.js", "fn":  "stoneViaductGorgeArt", "opts":  { "time":  "night" } },
+                                         "scene":  { "file":  "scenes/stone-viaduct-gorge.js", "fn":  "stoneViaductGorgeArt", "opts":  { "late":  true } },
+                                         "night":  { "file":  "scenes/stone-viaduct-gorge.js", "fn":  "stoneViaductGorgeArt", "opts":  { "time":  "night", "late":  true } },
                                          "fx":  [],
                                          "nightFx":  []
                                      },
@@ -623,6 +623,14 @@
                                          "scene":  { "file":  "scenes/brownstone-corner-bakery.js", "fn":  "brownstoneCornerBakeryArt", "opts":  {} },
                                          "night":  { "file":  "scenes/brownstone-corner-bakery.js", "fn":  "brownstoneCornerBakeryArt", "opts":  { "time":  "night" } },
                                          "fx":  [ { "leaves":  [ 1540, 260, 2000, 420 ] } ],
+                                         "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "cades-cove-turkeys",
+                                         "name":  "Cades Cove turkeys",
+                                         "scene":  { "file":  "scenes/cades-cove-turkeys.js", "fn":  "cadesCoveTurkeysArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/cades-cove-turkeys.js", "fn":  "cadesCoveTurkeysArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ { "leaves":  [ 830, 100, 1240, 330 ] } ],
                                          "nightFx":  []
                                      }
                                  ]

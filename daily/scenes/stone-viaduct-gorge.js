@@ -147,7 +147,8 @@ function stoneViaductGorgeArt(opts = {}) {
      the slopes are mixed hardwood in full October colour. */
   const H3 = hexRGB, L3 = (a, b, t) => a.map((v, i) => v + (b[i] - v) * Math.max(0, Math.min(1, t)));
   const hash = (a, b) => { const q = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return q - Math.floor(q); };
-  const AUT = ["#a8321e", "#c8542a", "#de8a2c", "#e6b03a", "#cfc048", "#8a3424", "#7a7a30", "#b86a2a", "#d49a36"].map(H3);
+  const LATE = !!opts.late;   // opt-in late November (the Thanksgiving pool): the colour is over, the canopy bronze and brown
+  const AUT = (LATE ? ["#6a4a30", "#7a5a38", "#8a6a40", "#96703e", "#7a6a4c", "#5e4634", "#5a5a3c", "#8a5e34", "#9a7a48"] : ["#a8321e", "#c8542a", "#de8a2c", "#e6b03a", "#cfc048", "#8a3424", "#7a7a30", "#b86a2a", "#d49a36"]).map(H3);
   const GRN = ["#2e4a2c", "#3e5a30", "#4e6a34"].map(H3);
   const FIELD = ["#8aa048", "#c4b46a", "#9a8458", "#6e9040", "#a8a058", "#b8a070"].map(H3);
   const GRAV = H3("#a49a88"), LANE = H3("#c8bea8"), MUD = H3("#6e6454");
@@ -178,10 +179,10 @@ function stoneViaductGorgeArt(opts = {}) {
   w.raster({ z0: 22, z1: 16000, step: .0011, minStep: .25, scale: .75, top: 60, bottom: H, h: hT, col, tone: rgbTone(T), fog: HZ, fogK: .00016, amb: NIGHT ? .55 : .42 });
 
   /* ---------- 2D drawings placed as sprites ---------- */
-  const MAPLE = ["#4a1408", "#6a1e0c", "#8a2a12", "#a83a18", "#c45222", "#d8702e", "#e89444", "#f4bc6c"];
-  const GOLDR = ["#4a3a14", "#6a5418", "#8a7020", "#a88a28", "#c4a234", "#d8b84a", "#e8d070", "#f6e8a4"];
-  const OAK = ["#26341a", "#344620", "#465a26", "#5a6e2c", "#748636", "#8e9c44", "#aab45a", "#c8cc7c"];
-  const RUST = ["#4a2210", "#6a3214", "#8a4418", "#a85a1e", "#c47426", "#d8923a", "#e8b05a", "#f4d088"];
+  const MAPLE = LATE ? ["#2e1c14", "#44281a", "#5c3620", "#724626", "#885830", "#9c6c3c", "#b08450", "#c8a06c"] : ["#4a1408", "#6a1e0c", "#8a2a12", "#a83a18", "#c45222", "#d8702e", "#e89444", "#f4bc6c"];
+  const GOLDR = LATE ? ["#3a2e18", "#54421e", "#6a5426", "#806630", "#94783a", "#a88c4a", "#bca062", "#d0b880"] : ["#4a3a14", "#6a5418", "#8a7020", "#a88a28", "#c4a234", "#d8b84a", "#e8d070", "#f6e8a4"];
+  const OAK = LATE ? ["#2a2a1a", "#3a3820", "#4c4826", "#5e582e", "#746a38", "#8a7e46", "#a0945a", "#b8ac74"] : ["#26341a", "#344620", "#465a26", "#5a6e2c", "#748636", "#8e9c44", "#aab45a", "#c8cc7c"];
+  const RUST = LATE ? ["#301c10", "#462a16", "#5e3a1c", "#764a24", "#8c5c2e", "#a0703c", "#b48850", "#c8a46c"] : ["#4a2210", "#6a3214", "#8a4418", "#a85a1e", "#c47426", "#d8923a", "#e8b05a", "#f4d088"];
   const RAMPS = [MAPLE, GOLDR, OAK, RUST, MAPLE, RUST];
   const lxW = -1;                           // crowns are lit from the left (sun by day, moon by night)
   const broadleaf = (x, y, hp, RAMP, fog, n) => {     // trunk, limbs and a crown of many lit leaf clumps
