@@ -310,7 +310,15 @@
       "time": "night"
     }
   }
-}
+},
+                                     {
+                                         "id":  "nachos-especiales-terrace",
+                                         "name":  "Nachos on the terrace",
+                                         "scene":  { "file":  "scenes/nachos-especiales-terrace.js", "fn":  "nachosEspecialesTerraceArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/nachos-especiales-terrace.js", "fn":  "nachosEspecialesTerraceArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  []
+                                     }
                                  ]
                   },
                   {
@@ -631,6 +639,14 @@
                                          "scene":  { "file":  "scenes/cades-cove-turkeys.js", "fn":  "cadesCoveTurkeysArt", "opts":  {} },
                                          "night":  { "file":  "scenes/cades-cove-turkeys.js", "fn":  "cadesCoveTurkeysArt", "opts":  { "time":  "night" } },
                                          "fx":  [ { "leaves":  [ 830, 100, 1240, 330 ] } ],
+                                         "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "fox-squirrel-stump",
+                                         "name":  "Squirrel's Nut Stash",
+                                         "scene":  { "file":  "scenes/fox-squirrel-stump.js", "fn":  "foxSquirrelStumpArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/fox-squirrel-stump.js", "fn":  "foxSquirrelStumpArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ { "leaves":  [ 700, 0, 1900, 200 ] } ],
                                          "nightFx":  []
                                      }
                                  ]
