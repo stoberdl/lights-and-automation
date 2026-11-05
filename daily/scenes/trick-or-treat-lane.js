@@ -78,10 +78,13 @@ function trickOrTreatLaneArt(opts = {}) {
       if (d < 180) continue;
       s += `<circle cx="${F(x)}" cy="${F(y)}" r="${big ? 1.7 : F(.6 + rs() * .6)}" fill="${rs() < .2 ? "#ffe8c8" : "#e8ecff"}" opacity="${F(o)}"/>`; }
     const R = 44;
-    s += `<rect width="${W}" height="${H}" fill="url(#ttLight)"/><circle cx="${LX}" cy="${LY}" r="${R + 18}" fill="#d8e0ff" opacity=".12"/><circle cx="${LX}" cy="${LY}" r="${R}" fill="url(#ttMoonD)"/>`;
-    s += `<g filter="url(#ttBlur3)">`;
-    [[-14, -10, 12, 9], [10, -16, 10, 7], [12, 6, 14, 10], [-6, 12, 12, 8], [-22, 4, 7, 6]].forEach(([dx, dy, a, b]) => s += `<path d="${blobP(LX + dx, LY + dy, a, b, 8, rs)}" fill="#9aa4bc" opacity=".35"/>`);
-    s += `</g>`;
+    // opts.moon === false: no disc, for a night whose moon is really down. The marks still draw from rs() so the rest of the scene is unchanged.
+    const MOON = opts.moon !== false;
+    if (MOON) s += `<rect width="${W}" height="${H}" fill="url(#ttLight)"/>`;
+    if (MOON) s += `<circle cx="${LX}" cy="${LY}" r="${R + 18}" fill="#d8e0ff" opacity=".12"/><circle cx="${LX}" cy="${LY}" r="${R}" fill="url(#ttMoonD)"/>`;
+    let marks = `<g filter="url(#ttBlur3)">`;
+    [[-14, -10, 12, 9], [10, -16, 10, 7], [12, 6, 14, 10], [-6, 12, 12, 8], [-22, 4, 7, 6]].forEach(([dx, dy, a, b]) => marks += `<path d="${blobP(LX + dx, LY + dy, a, b, 8, rs)}" fill="#9aa4bc" opacity=".35"/>`);
+    if (MOON) s += marks + `</g>`;
   } else {
     s += `<rect width="${W}" height="${H}" fill="url(#ttLight)"/><circle cx="${LX}" cy="${LY}" r="38" fill="#fffbe8"/>`;
     s += `<g class="rays" opacity=".1" filter="url(#ttSoft)">`;
@@ -362,7 +365,7 @@ function trickOrTreatLaneArt(opts = {}) {
   s += `<g filter="url(#ttLeafyS)">${leafPile(110, 712, 90) + leafPile(2460, 714, 96)}</g>`;
 
   /* light + paper */
-  s += `<rect width="${W}" height="${H}" fill="url(#ttLight)" style="mix-blend-mode:soft-light"/>`;
+  if (!(NIGHT && opts.moon === false)) s += `<rect width="${W}" height="${H}" fill="url(#ttLight)" style="mix-blend-mode:soft-light"/>`;
   if (NIGHT) s += `<rect width="${W}" height="${H}" fill="#0a1030" opacity=".1"/>`;
   s += `<rect width="${W}" height="${H}" filter="url(#ttPaper)" opacity=".1" style="mix-blend-mode:multiply"/>`;
   const wrap = x => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${x}</svg>`;
