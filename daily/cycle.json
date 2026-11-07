@@ -648,6 +648,14 @@
                                          "night":  { "file":  "scenes/fox-squirrel-stump.js", "fn":  "foxSquirrelStumpArt", "opts":  { "time":  "night" } },
                                          "fx":  [ { "leaves":  [ 700, 0, 1900, 200 ] } ],
                                          "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "courthouse-clock-dusk",
+                                         "name":  "County square, November",
+                                         "scene":  { "file":  "scenes/courthouse-clock-dusk.js", "fn":  "courthouseClockDuskArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/courthouse-clock-dusk.js", "fn":  "courthouseClockDuskArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ { "leaves":  [ 0, 250, 820, 460 ] } ],
+                                         "nightFx":  []
                                      }
                                  ]
                   },
