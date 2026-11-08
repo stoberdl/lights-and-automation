@@ -737,6 +737,30 @@
                                          "nightFx":  [
 
                                                      ]
+                                     },
+                                     {
+                                         "id":  "snowy-pines-lodge",
+                                         "name":  "Snowy pines lodge",
+                                         "scene":  {
+                                                       "file":  "scenes/snowy-pines-lodge.js",
+                                                       "fn":  "snowyPinesLodgeArt",
+                                                       "opts":  {
+
+                                                                }
+                                                   },
+                                         "night":  {
+                                                       "file":  "scenes/snowy-pines-lodge.js",
+                                                       "fn":  "snowyPinesLodgeArt",
+                                                       "opts":  {
+                                                                    "time":  "night"
+                                                                }
+                                                   },
+                                         "fx":  [
+
+                                                ],
+                                         "nightFx":  [
+
+                                                     ]
                                      }
                                  ]
                   },
@@ -897,6 +921,30 @@
                                          "night":  {
                                                        "file":  "scenes/christmas-morning-farm.js",
                                                        "fn":  "christmasMorningFarmArt",
+                                                       "opts":  {
+                                                                    "time":  "night"
+                                                                }
+                                                   },
+                                         "fx":  [
+
+                                                ],
+                                         "nightFx":  [
+
+                                                     ]
+                                     },
+                                     {
+                                         "id":  "snowy-pines-lodge",
+                                         "name":  "Snowy pines lodge",
+                                         "scene":  {
+                                                       "file":  "scenes/snowy-pines-lodge.js",
+                                                       "fn":  "snowyPinesLodgeArt",
+                                                       "opts":  {
+
+                                                                }
+                                                   },
+                                         "night":  {
+                                                       "file":  "scenes/snowy-pines-lodge.js",
+                                                       "fn":  "snowyPinesLodgeArt",
                                                        "opts":  {
                                                                     "time":  "night"
                                                                 }
