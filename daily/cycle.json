@@ -570,6 +570,14 @@
                                          "nightFx":  []
                                      },
                                      {
+                                         "id":  "goose-pond-sundown",
+                                         "name":  "Goose pond sundown",
+                                         "scene":  { "file":  "scenes/goose-pond-sundown.js", "fn":  "goosePondSundownArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/goose-pond-sundown.js", "fn":  "goosePondSundownArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  []
+                                     },
+                                     {
                                          "id":  "cranberry-bog-harvest",
                                          "name":  "Cranberry bog harvest",
                                          "scene":  { "file":  "scenes/cranberry-bog-harvest.js", "fn":  "cranberryBogHarvestArt", "opts":  {} },
