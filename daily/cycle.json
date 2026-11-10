@@ -769,6 +769,30 @@
                                          "nightFx":  [
 
                                                      ]
+                                     },
+                                     {
+                                         "id":  "village-skating-pond",
+                                         "name":  "Village skating pond",
+                                         "scene":  {
+                                                       "file":  "scenes/village-skating-pond.js",
+                                                       "fn":  "villageSkatingPondArt",
+                                                       "opts":  {
+
+                                                                }
+                                                   },
+                                         "night":  {
+                                                       "file":  "scenes/village-skating-pond.js",
+                                                       "fn":  "villageSkatingPondArt",
+                                                       "opts":  {
+                                                                    "time":  "night"
+                                                                }
+                                                   },
+                                         "fx":  [
+                                                    "smoke"
+                                                ],
+                                         "nightFx":  [
+                                                         "stars-twinkle"
+                                                     ]
                                      }
                                  ]
                   },
@@ -962,6 +986,30 @@
                                                 ],
                                          "nightFx":  [
 
+                                                     ]
+                                     },
+                                     {
+                                         "id":  "village-skating-pond",
+                                         "name":  "Village skating pond",
+                                         "scene":  {
+                                                       "file":  "scenes/village-skating-pond.js",
+                                                       "fn":  "villageSkatingPondArt",
+                                                       "opts":  {
+
+                                                                }
+                                                   },
+                                         "night":  {
+                                                       "file":  "scenes/village-skating-pond.js",
+                                                       "fn":  "villageSkatingPondArt",
+                                                       "opts":  {
+                                                                    "time":  "night"
+                                                                }
+                                                   },
+                                         "fx":  [
+                                                    "smoke"
+                                                ],
+                                         "nightFx":  [
+                                                         "stars-twinkle"
                                                      ]
                                      }
                                  ]
