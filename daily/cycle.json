@@ -793,6 +793,30 @@
                                          "nightFx":  [
                                                          "stars-twinkle"
                                                      ]
+                                     },
+                                     {
+                                         "id":  "winter-aurora-cabin",
+                                         "name":  "Aurora cabin",
+                                         "scene":  {
+                                                       "file":  "scenes/winter-aurora-cabin.js",
+                                                       "fn":  "winterAuroraCabinArt",
+                                                       "opts":  {
+                                                                    "time":  "day"
+                                                                }
+                                                   },
+                                         "night":  {
+                                                       "file":  "scenes/winter-aurora-cabin.js",
+                                                       "fn":  "winterAuroraCabinArt",
+                                                       "opts":  {
+
+                                                                }
+                                                   },
+                                         "fx":  [
+
+                                                ],
+                                         "nightFx":  [
+
+                                                     ]
                                      }
                                  ]
                   },
