@@ -841,6 +841,14 @@
                                          "nightFx":  [
                                                          "stars-twinkle"
                                                      ]
+                                     },
+                                     {
+                                         "id":  "christmas-morning-farm",
+                                         "name":  "Snowy farm",
+                                         "scene":  { "file":  "scenes/christmas-morning-farm.js", "fn":  "christmasMorningFarmArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/christmas-morning-farm.js", "fn":  "christmasMorningFarmArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  []
                                      }
                                  ]
                   },
