@@ -857,6 +857,14 @@
                                          "night":  { "file":  "scenes/bundt-cake-porch.js", "fn":  "bundtCakePorchArt", "opts":  { "time":  "night" } },
                                          "fx":  [ "smoke" ],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "ice-fishing-shanties",
+                                         "name":  "Ice-fishing shanties",
+                                         "scene":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "smoke" ],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
@@ -1075,6 +1083,14 @@
                                          "nightFx":  [
                                                          "stars-twinkle"
                                                      ]
+                                     },
+                                     {
+                                         "id":  "ice-fishing-shanties",
+                                         "name":  "Ice-fishing shanties",
+                                         "scene":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "smoke" ],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
