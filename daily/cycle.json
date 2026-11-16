@@ -318,6 +318,14 @@
                                          "night":  { "file":  "scenes/nachos-especiales-terrace.js", "fn":  "nachosEspecialesTerraceArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "ridge-trailhead-overlook",
+                                         "name":  "Ridge trail overlook",
+                                         "scene":  { "file":  "scenes/ridge-trailhead-overlook.js", "fn":  "ridgeTrailheadOverlookArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/ridge-trailhead-overlook.js", "fn":  "ridgeTrailheadOverlookArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "birds" ],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
@@ -1090,6 +1098,14 @@
                                          "scene":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  {} },
                                          "night":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  { "time":  "night" } },
                                          "fx":  [ "smoke" ],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "ridge-trailhead-overlook-snow",
+                                         "name":  "Snowy ridge trail",
+                                         "scene":  { "file":  "scenes/ridge-trailhead-overlook.js", "fn":  "ridgeTrailheadOverlookArt", "opts":  { "snow":  true } },
+                                         "night":  { "file":  "scenes/ridge-trailhead-overlook.js", "fn":  "ridgeTrailheadOverlookArt", "opts":  { "snow":  true, "time":  "night" } },
+                                         "fx":  [ "birds" ],
                                          "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
