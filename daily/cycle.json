@@ -1107,6 +1107,14 @@
                                          "night":  { "file":  "scenes/ridge-trailhead-overlook.js", "fn":  "ridgeTrailheadOverlookArt", "opts":  { "snow":  true, "time":  "night" } },
                                          "fx":  [ "birds" ],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "leonid-watch-field-snow",
+                                         "name":  "Snowy meteor field",
+                                         "scene":  { "file":  "scenes/leonid-watch-field.js", "fn":  "leonidWatchFieldArt", "opts":  { "snow":  true } },
+                                         "night":  { "file":  "scenes/leonid-watch-field.js", "fn":  "leonidWatchFieldArt", "opts":  { "snow":  true, "time":  "night" } },
+                                         "fx":  [ "birds" ],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
