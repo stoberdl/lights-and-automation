@@ -1115,6 +1115,14 @@
                                          "night":  { "file":  "scenes/leonid-watch-field.js", "fn":  "leonidWatchFieldArt", "opts":  { "snow":  true, "time":  "night" } },
                                          "fx":  [ "birds" ],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "christmas-depot-express-plain",
+                                         "name":  "Depot in the snow",
+                                         "scene":  { "file":  "scenes/christmas-depot-express.js", "fn":  "christmasDepotExpressArt", "opts":  { "decor":  false } },
+                                         "night":  { "file":  "scenes/christmas-depot-express.js", "fn":  "christmasDepotExpressArt", "opts":  { "decor":  false, "time":  "night" } },
+                                         "fx":  [ "smoke" ],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
