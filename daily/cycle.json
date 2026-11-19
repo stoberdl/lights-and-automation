@@ -1123,6 +1123,14 @@
                                          "night":  { "file":  "scenes/christmas-depot-express.js", "fn":  "christmasDepotExpressArt", "opts":  { "decor":  false, "time":  "night" } },
                                          "fx":  [ "smoke" ],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "tree-farm-snow",
+                                         "name":  "Tree farm in snow",
+                                         "scene":  { "file":  "scenes/tree-farm-snow.js", "fn":  "treeFarmSnowArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/tree-farm-snow.js", "fn":  "treeFarmSnowArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  []
                                      }
                                  ]
                   },
