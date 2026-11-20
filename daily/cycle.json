@@ -326,6 +326,14 @@
                                          "night":  { "file":  "scenes/ridge-trailhead-overlook.js", "fn":  "ridgeTrailheadOverlookArt", "opts":  { "time":  "night" } },
                                          "fx":  [ "birds" ],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "first-free-flight-paris",
+                                         "name":  "First balloon flight",
+                                         "scene":  { "file":  "scenes/first-free-flight-paris.js", "fn":  "firstFreeFlightParisArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/first-free-flight-paris.js", "fn":  "firstFreeFlightParisArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "smoke" ],
+                                         "nightFx":  [ "stars-twinkle", "smoke" ]
                                      }
                                  ]
                   },
@@ -1129,6 +1137,14 @@
                                          "name":  "Tree farm in snow",
                                          "scene":  { "file":  "scenes/tree-farm-snow.js", "fn":  "treeFarmSnowArt", "opts":  {} },
                                          "night":  { "file":  "scenes/tree-farm-snow.js", "fn":  "treeFarmSnowArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "city-ice-rink",
+                                         "name":  "City ice rink",
+                                         "scene":  { "file":  "scenes/city-ice-rink.js", "fn":  "cityIceRinkArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/city-ice-rink.js", "fn":  "cityIceRinkArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  []
                                      }
