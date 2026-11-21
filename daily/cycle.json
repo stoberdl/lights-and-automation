@@ -334,6 +334,14 @@
                                          "night":  { "file":  "scenes/first-free-flight-paris.js", "fn":  "firstFreeFlightParisArt", "opts":  { "time":  "night" } },
                                          "fx":  [ "smoke" ],
                                          "nightFx":  [ "stars-twinkle", "smoke" ]
+                                     },
+                                     {
+                                         "id":  "marcescent-woods-trail",
+                                         "name":  "Marcescent woods trail",
+                                         "scene":  { "file":  "scenes/marcescent-woods-trail.js", "fn":  "marcescentWoodsTrailArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/marcescent-woods-trail.js", "fn":  "marcescentWoodsTrailArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "leaves" ],
+                                         "nightFx":  []
                                      }
                                  ]
                   },
@@ -591,6 +599,14 @@
                                          "scene":  { "file":  "scenes/goose-pond-sundown.js", "fn":  "goosePondSundownArt", "opts":  {} },
                                          "night":  { "file":  "scenes/goose-pond-sundown.js", "fn":  "goosePondSundownArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
+                                         "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "marcescent-woods-trail",
+                                         "name":  "Marcescent woods trail",
+                                         "scene":  { "file":  "scenes/marcescent-woods-trail.js", "fn":  "marcescentWoodsTrailArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/marcescent-woods-trail.js", "fn":  "marcescentWoodsTrailArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "leaves" ],
                                          "nightFx":  []
                                      },
                                      {
