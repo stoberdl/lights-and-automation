@@ -696,7 +696,23 @@
                                          "night":  { "file":  "scenes/courthouse-clock-dusk.js", "fn":  "courthouseClockDuskArt", "opts":  { "time":  "night" } },
                                          "fx":  [ { "leaves":  [ 0, 250, 820, 460 ] } ],
                                          "nightFx":  []
-                                     }
+                                     },
+{
+  "id": "beaver-moon-pond",
+  "name": "Beaver moon pond",
+  "scene": {
+    "file": "scenes/beaver-moon-pond.js",
+    "fn": "beaverMoonPondArt",
+    "opts": {}
+  },
+  "night": {
+    "file": "scenes/beaver-moon-pond.js",
+    "fn": "beaverMoonPondArt",
+    "opts": {
+      "time": "night"
+    }
+  }
+}
                                  ]
                   },
                   {
@@ -897,6 +913,14 @@
                                          "night":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  { "time":  "night" } },
                                          "fx":  [ "smoke" ],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "christmas-eve-rooftops",
+                                         "name":  "Christmas Eve rooftops",
+                                         "scene":  { "file":  "scenes/christmas-eve-rooftops.js", "fn":  "christmasEveRooftopsArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/christmas-eve-rooftops.js", "fn":  "christmasEveRooftopsArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  []
                                      }
                                  ]
                   },
