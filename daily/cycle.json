@@ -610,6 +610,14 @@
                                          "nightFx":  []
                                      },
                                      {
+                                         "id":  "beaver-moon-pond",
+                                         "name":  "Beaver moon pond",
+                                         "scene":  { "file":  "scenes/beaver-moon-pond.js", "fn":  "beaverMoonPondArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/beaver-moon-pond.js", "fn":  "beaverMoonPondArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
                                          "id":  "cranberry-bog-harvest",
                                          "name":  "Cranberry bog harvest",
                                          "scene":  { "file":  "scenes/cranberry-bog-harvest.js", "fn":  "cranberryBogHarvestArt", "opts":  {} },
