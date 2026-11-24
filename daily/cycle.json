@@ -1195,6 +1195,14 @@
                                          "night":  { "file":  "scenes/city-ice-rink.js", "fn":  "cityIceRinkArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "bundt-cake-porch",
+                                         "name":  "Bundt on the porch",
+                                         "scene":  { "file":  "scenes/bundt-cake-porch.js", "fn":  "bundtCakePorchArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/bundt-cake-porch.js", "fn":  "bundtCakePorchArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "smoke" ],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
