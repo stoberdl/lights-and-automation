@@ -929,6 +929,14 @@
                                          "night":  { "file":  "scenes/christmas-eve-rooftops.js", "fn":  "christmasEveRooftopsArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "leonid-watch-field-snow",
+                                         "name":  "Snowy meteor field",
+                                         "scene":  { "file":  "scenes/leonid-watch-field.js", "fn":  "leonidWatchFieldArt", "opts":  { "snow":  true } },
+                                         "night":  { "file":  "scenes/leonid-watch-field.js", "fn":  "leonidWatchFieldArt", "opts":  { "snow":  true, "time":  "night" } },
+                                         "fx":  [ "birds" ],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
