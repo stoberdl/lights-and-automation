@@ -1211,6 +1211,14 @@
                                          "night":  { "file":  "scenes/bundt-cake-porch.js", "fn":  "bundtCakePorchArt", "opts":  { "time":  "night" } },
                                          "fx":  [ "smoke" ],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "frozen-falls-pass",
+                                         "name":  "Frozen falls pass",
+                                         "scene":  { "file":  "scenes/frozen-falls-pass.js", "fn":  "frozenFallsPassArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/frozen-falls-pass.js", "fn":  "frozenFallsPassArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "smoke" ],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
