@@ -720,6 +720,22 @@
       "time": "night"
     }
   }
+},
+{
+  "id": "small-business-saturday",
+  "name": "Small business saturday",
+  "scene": {
+    "file": "scenes/small-business-saturday.js",
+    "fn": "smallBusinessSaturdayArt",
+    "opts": {}
+  },
+  "night": {
+    "file": "scenes/small-business-saturday.js",
+    "fn": "smallBusinessSaturdayArt",
+    "opts": {
+      "time": "night"
+    }
+  }
 }
                                  ]
                   },
@@ -936,6 +952,14 @@
                                          "scene":  { "file":  "scenes/leonid-watch-field.js", "fn":  "leonidWatchFieldArt", "opts":  { "snow":  true } },
                                          "night":  { "file":  "scenes/leonid-watch-field.js", "fn":  "leonidWatchFieldArt", "opts":  { "snow":  true, "time":  "night" } },
                                          "fx":  [ "birds" ],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "frozen-falls-pass",
+                                         "name":  "Frozen falls pass",
+                                         "scene":  { "file":  "scenes/frozen-falls-pass.js", "fn":  "frozenFallsPassArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/frozen-falls-pass.js", "fn":  "frozenFallsPassArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "smoke" ],
                                          "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
