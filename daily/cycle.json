@@ -961,6 +961,14 @@
                                          "night":  { "file":  "scenes/frozen-falls-pass.js", "fn":  "frozenFallsPassArt", "opts":  { "time":  "night" } },
                                          "fx":  [ "smoke" ],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "small-business-saturday",
+                                         "name":  "Shop small street",
+                                         "scene":  { "file":  "scenes/small-business-saturday.js", "fn":  "smallBusinessSaturdayArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/small-business-saturday.js", "fn":  "smallBusinessSaturdayArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
