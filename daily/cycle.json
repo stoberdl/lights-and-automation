@@ -1026,6 +1026,30 @@
                                          "nightFx":  [
 
                                                      ]
+                                     },
+                                     {
+                                         "id":  "christmas-depot-express",
+                                         "name":  "Christmas depot express",
+                                         "scene":  {
+                                                       "file":  "scenes/christmas-depot-express.js",
+                                                       "fn":  "christmasDepotExpressArt",
+                                                       "opts":  {
+
+                                                                }
+                                                   },
+                                         "night":  {
+                                                       "file":  "scenes/christmas-depot-express.js",
+                                                       "fn":  "christmasDepotExpressArt",
+                                                       "opts":  {
+                                                                    "time":  "night"
+                                                                }
+                                                   },
+                                         "fx":  [
+                                                    "smoke"
+                                                ],
+                                         "nightFx":  [
+                                                         "stars-twinkle"
+                                                     ]
                                      }
                                  ]
                   },
