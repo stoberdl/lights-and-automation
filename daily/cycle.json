@@ -1058,6 +1058,14 @@
                                          "night":  { "file":  "scenes/tree-farm-snow.js", "fn":  "treeFarmSnowArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "lofoten-rorbu-advent",
+                                         "name":  "Lofoten Advent cabins",
+                                         "scene":  { "file":  "scenes/lofoten-rorbu-advent.js", "fn":  "lofotenRorbuAdventArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/lofoten-rorbu-advent.js", "fn":  "lofotenRorbuAdventArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
