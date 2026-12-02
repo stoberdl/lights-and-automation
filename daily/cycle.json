@@ -1066,6 +1066,14 @@
                                          "night":  { "file":  "scenes/lofoten-rorbu-advent.js", "fn":  "lofotenRorbuAdventArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "apple-pie-porch",
+                                         "name":  "Apple pie porch",
+                                         "scene":  { "file":  "scenes/apple-pie-porch.js", "fn":  "applePiePorchArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/apple-pie-porch.js", "fn":  "applePiePorchArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "smoke" ],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
