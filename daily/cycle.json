@@ -969,6 +969,14 @@
                                          "night":  { "file":  "scenes/small-business-saturday.js", "fn":  "smallBusinessSaturdayArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "menorah-brownstone-ledge",
+                                         "name":  "Hanukkah window ledge",
+                                         "scene":  { "file":  "scenes/menorah-brownstone-ledge.js", "fn":  "menorahBrownstoneLedgeArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/menorah-brownstone-ledge.js", "fn":  "menorahBrownstoneLedgeArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
