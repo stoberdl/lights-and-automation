@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>sinterklaas-canal-eve test</title>
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}#s{width:2560px;height:720px;position:relative;transform-origin:0 0}#s svg{position:absolute;left:0;top:0}</style>
+<script>window.addEventListener("error", e => { if (e.message && !window.__err) { window.__err = 1; window.__msg = ("SCRIPT ERROR: " + e.message + " line " + e.lineno + ":" + e.colno + " " + (e.filename || "")); } });</script>
+<script src="../reference/scene-helpers.js"></script>
+<script src="sinterklaas-canal-eve.js"></script>
+</head><body><div id="s"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const part = q.get("part") || undefined, time = q.get("time") || undefined;
+  try { const el = document.getElementById("s"); el.innerHTML = sinterklaasCanalEveArt({ part, time });
+    if (q.get("k")) el.style.transform = `scale(${q.get("k")}) translate(${-(+q.get("x")||0)}px,${-(+q.get("y")||0)}px)`; }
+  catch (e) { document.body.style.background = "#fff"; document.body.style.font = "20px monospace"; document.body.insertAdjacentText("afterbegin", " | CATCH: " + e.message + " | " + (window.__msg || "")); }
+</script>
+</body></html>
