@@ -977,6 +977,14 @@
                                          "night":  { "file":  "scenes/menorah-brownstone-ledge.js", "fn":  "menorahBrownstoneLedgeArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "sinterklaas-canal-eve",
+                                         "name":  "Amsterdam canal Sinterklaas",
+                                         "scene":  { "file":  "scenes/sinterklaas-canal-eve.js", "fn":  "sinterklaasCanalEveArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/sinterklaas-canal-eve.js", "fn":  "sinterklaasCanalEveArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
@@ -1081,6 +1089,14 @@
                                          "scene":  { "file":  "scenes/apple-pie-porch.js", "fn":  "applePiePorchArt", "opts":  {} },
                                          "night":  { "file":  "scenes/apple-pie-porch.js", "fn":  "applePiePorchArt", "opts":  { "time":  "night" } },
                                          "fx":  [ "smoke" ],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "sinterklaas-canal-eve",
+                                         "name":  "Amsterdam canal Sinterklaas",
+                                         "scene":  { "file":  "scenes/sinterklaas-canal-eve.js", "fn":  "sinterklaasCanalEveArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/sinterklaas-canal-eve.js", "fn":  "sinterklaasCanalEveArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]

@@ -169,7 +169,7 @@ function menorahBrownstoneLedgeArt(opts = {}) {
   s += `<rect x="0" y="${WY - 24}" width="${W}" height="60" fill="url(#mlMist)" opacity="${NIGHT ? .3 : .4}"/>`;
 
   /* ================= a plane-tree limb reaching in from the right (about 8 m out) ================= */
-  { const BARK = SNOW ? ["#6a6a58", "#8a8a6c", "#b4ae90", "#d8d0b4", "#5a5a4c"] : ["#6a6a58", "#8a8a6c", "#a8a284", "#c8c0a4", "#5a5a4c"];
+  { const BARK = SNOW ? ["#6a6a58", "#8a8a6c", "#b4ae90", "#d8d0b4", "#5a5a4c"] : ["#5e5852", "#7e776c", "#a49b8a", "#c6bdaa", "#4c4743"];   // bare: grey-brown, not olive (2026-12-04)
     let g = "", sn = "", balls = "";
     const limb = (x, y, a, len, wd, depth) => {
       if (y < 300) return;                                   // keep the headline corner clear
