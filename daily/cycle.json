@@ -1098,6 +1098,14 @@
                                          "night":  { "file":  "scenes/sinterklaas-canal-eve.js", "fn":  "sinterklaasCanalEveArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "snowy-pines-lodge",
+                                         "name":  "Snowy pines lodge",
+                                         "scene":  { "file":  "scenes/snowy-pines-lodge.js", "fn":  "snowyPinesLodgeArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/snowy-pines-lodge.js", "fn":  "snowyPinesLodgeArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "smoke" ],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
@@ -1155,6 +1163,14 @@
                                          "nightFx":  [
 
                                                      ]
+                                     },
+                                     {
+                                         "id":  "first-sunrise-lake",
+                                         "name":  "First sunrise lake",
+                                         "scene":  { "file":  "scenes/first-sunrise-lake.js", "fn":  "firstSunriseLakeArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/first-sunrise-lake.js", "fn":  "firstSunriseLakeArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "smoke", "birds" ],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
