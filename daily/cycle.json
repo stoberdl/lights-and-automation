@@ -985,6 +985,14 @@
                                          "night":  { "file":  "scenes/sinterklaas-canal-eve.js", "fn":  "sinterklaasCanalEveArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "alpine-chapel-alpenglow",
+                                         "name":  "Alpine chapel alpenglow",
+                                         "scene":  { "file":  "scenes/alpine-chapel-alpenglow.js", "fn":  "alpineChapelAlpenglowArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/alpine-chapel-alpenglow.js", "fn":  "alpineChapelAlpenglowArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
@@ -1105,6 +1113,14 @@
                                          "scene":  { "file":  "scenes/snowy-pines-lodge.js", "fn":  "snowyPinesLodgeArt", "opts":  {} },
                                          "night":  { "file":  "scenes/snowy-pines-lodge.js", "fn":  "snowyPinesLodgeArt", "opts":  { "time":  "night" } },
                                          "fx":  [ "smoke" ],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "alpine-chapel-alpenglow",
+                                         "name":  "Alpine chapel alpenglow",
+                                         "scene":  { "file":  "scenes/alpine-chapel-alpenglow.js", "fn":  "alpineChapelAlpenglowArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/alpine-chapel-alpenglow.js", "fn":  "alpineChapelAlpenglowArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
