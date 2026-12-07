@@ -993,6 +993,14 @@
                                          "night":  { "file":  "scenes/alpine-chapel-alpenglow.js", "fn":  "alpineChapelAlpenglowArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "winter-palm-house",
+                                         "name":  "Winter palm house",
+                                         "scene":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
@@ -1120,6 +1128,14 @@
                                          "name":  "Alpine chapel alpenglow",
                                          "scene":  { "file":  "scenes/alpine-chapel-alpenglow.js", "fn":  "alpineChapelAlpenglowArt", "opts":  {} },
                                          "night":  { "file":  "scenes/alpine-chapel-alpenglow.js", "fn":  "alpineChapelAlpenglowArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "winter-palm-house",
+                                         "name":  "Winter palm house",
+                                         "scene":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
                                      }
