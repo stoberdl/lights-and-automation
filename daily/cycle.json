@@ -1001,6 +1001,14 @@
                                          "night":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "llama-snow-paddock",
+                                         "name":  "Llama snow paddock",
+                                         "scene":  { "file":  "scenes/llama-snow-paddock.js", "fn":  "llamaSnowPaddockArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/llama-snow-paddock.js", "fn":  "llamaSnowPaddockArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
@@ -1136,6 +1144,14 @@
                                          "name":  "Winter palm house",
                                          "scene":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
                                          "night":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "llama-snow-paddock",
+                                         "name":  "Llama snow paddock",
+                                         "scene":  { "file":  "scenes/llama-snow-paddock.js", "fn":  "llamaSnowPaddockArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/llama-snow-paddock.js", "fn":  "llamaSnowPaddockArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
                                      }
