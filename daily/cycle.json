@@ -1235,6 +1235,14 @@
                                          "night":  { "file":  "scenes/first-sunrise-lake.js", "fn":  "firstSunriseLakeArt", "opts":  { "time":  "night" } },
                                          "fx":  [ "smoke", "birds" ],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "fuji-pagoda-snow",
+                                         "name":  "Fuji pagoda",
+                                         "scene":  { "file":  "scenes/fuji-pagoda-snow.js", "fn":  "fujiPagodaSnowArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/fuji-pagoda-snow.js", "fn":  "fujiPagodaSnowArt", "opts":  { "time":  "night", "fireworks":  true } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
@@ -1244,6 +1252,14 @@
                       "from":  "12-01",
                       "to":  "03-19",
                       "scenes":  [
+                                     {
+                                         "id":  "fuji-pagoda-snow",
+                                         "name":  "Fuji pagoda",
+                                         "scene":  { "file":  "scenes/fuji-pagoda-snow.js", "fn":  "fujiPagodaSnowArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/fuji-pagoda-snow.js", "fn":  "fujiPagodaSnowArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
                                      {
                                          "id":  "winter-aurora-cabin",
                                          "name":  "Aurora cabin",
