@@ -1251,6 +1251,14 @@
                                          "night":  { "file":  "scenes/marconi-signal-hill.js", "fn":  "marconiSignalHillArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "geminid-boulder-desert",
+                                         "name":  "Geminid desert camp",
+                                         "scene":  { "file":  "scenes/geminid-boulder-desert.js", "fn":  "geminidBoulderDesertArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/geminid-boulder-desert.js", "fn":  "geminidBoulderDesertArt", "opts":  { "time":  "night", "meteors":  false } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
@@ -1433,6 +1441,14 @@
                                          "name":  "Signal Hill kite",
                                          "scene":  { "file":  "scenes/marconi-signal-hill.js", "fn":  "marconiSignalHillArt", "opts":  {} },
                                          "night":  { "file":  "scenes/marconi-signal-hill.js", "fn":  "marconiSignalHillArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "geminid-boulder-desert",
+                                         "name":  "Geminid desert camp",
+                                         "scene":  { "file":  "scenes/geminid-boulder-desert.js", "fn":  "geminidBoulderDesertArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/geminid-boulder-desert.js", "fn":  "geminidBoulderDesertArt", "opts":  { "time":  "night", "meteors":  false } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
                                      }
