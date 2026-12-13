@@ -1017,7 +1017,23 @@
                                          "night":  { "file":  "scenes/stadshuset-nobel-dusk.js", "fn":  "stadshusetNobelDuskArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
-                                     }
+                                     },
+{
+  "id": "amundsen-pole-tent",
+  "name": "Amundsen pole tent",
+  "scene": {
+    "file": "scenes/amundsen-pole-tent.js",
+    "fn": "amundsenPoleTentArt",
+    "opts": {}
+  },
+  "night": {
+    "file": "scenes/amundsen-pole-tent.js",
+    "fn": "amundsenPoleTentArt",
+    "opts": {
+      "time": "night"
+    }
+  }
+}
                                  ]
                   },
                   {
@@ -1258,6 +1274,14 @@
                                          "scene":  { "file":  "scenes/geminid-boulder-desert.js", "fn":  "geminidBoulderDesertArt", "opts":  {} },
                                          "night":  { "file":  "scenes/geminid-boulder-desert.js", "fn":  "geminidBoulderDesertArt", "opts":  { "time":  "night", "meteors":  false } },
                                          "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "village-skating-pond",
+                                         "name":  "Village skating pond",
+                                         "scene":  { "file":  "scenes/village-skating-pond.js", "fn":  "villageSkatingPondArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/village-skating-pond.js", "fn":  "villageSkatingPondArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "smoke" ],
                                          "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
