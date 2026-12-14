@@ -1475,6 +1475,22 @@
                                          "night":  { "file":  "scenes/geminid-boulder-desert.js", "fn":  "geminidBoulderDesertArt", "opts":  { "time":  "night", "meteors":  false } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "amundsen-pole-tent",
+                                         "name":  "South Pole camp",
+                                         "scene":  { "file":  "scenes/amundsen-pole-tent.js", "fn":  "amundsenPoleTentArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/amundsen-pole-tent.js", "fn":  "amundsenPoleTentArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "pisa-tower-lawn",
+                                         "name":  "Leaning tower lawn",
+                                         "scene":  { "file":  "scenes/pisa-tower-lawn.js", "fn":  "pisaTowerLawnArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/pisa-tower-lawn.js", "fn":  "pisaTowerLawnArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
