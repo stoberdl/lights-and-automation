@@ -1019,6 +1019,14 @@
                                          "nightFx":  [ "stars-twinkle" ]
                                      },
 {
+  "id": "las-posadas-lane",
+  "name": "Posada lane farolitos",
+  "scene": { "file": "scenes/las-posadas-lane.js", "fn": "lasPosadasLaneArt", "opts": {} },
+  "night": { "file": "scenes/las-posadas-lane.js", "fn": "lasPosadasLaneArt", "opts": { "time": "night" } },
+  "fx": [],
+  "nightFx": [ "stars-twinkle" ]
+},
+{
   "id": "amundsen-pole-tent",
   "name": "Amundsen pole tent",
   "scene": {
@@ -1184,6 +1192,14 @@
                                          "name":  "Stockholm City Hall",
                                          "scene":  { "file":  "scenes/stadshuset-nobel-dusk.js", "fn":  "stadshusetNobelDuskArt", "opts":  {} },
                                          "night":  { "file":  "scenes/stadshuset-nobel-dusk.js", "fn":  "stadshusetNobelDuskArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "las-posadas-lane",
+                                         "name":  "Posada lane farolitos",
+                                         "scene":  { "file":  "scenes/las-posadas-lane.js", "fn":  "lasPosadasLaneArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/las-posadas-lane.js", "fn":  "lasPosadasLaneArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
                                      }
@@ -1491,6 +1507,14 @@
                                          "night":  { "file":  "scenes/pisa-tower-lawn.js", "fn":  "pisaTowerLawnArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "dune-bluff-storm-late",
+                                         "name":  "Lake bluff storm",
+                                         "scene":  { "file":  "scenes/dune-bluff-storm.js", "fn":  "duneBluffStormArt", "opts":  { "late": true } },
+                                         "night":  { "file":  "scenes/dune-bluff-storm.js", "fn":  "duneBluffStormArt", "opts":  { "late": true, "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  []
                                      }
                                  ]
                   },
