@@ -8,7 +8,7 @@
 <script>
   const q = new URLSearchParams(location.search);
   const part = q.get("part") || undefined, time = q.get("time") || undefined;
-  try { document.getElementById("s").innerHTML = duneBluffStormArt({ part, time }); }
+  try { document.getElementById("s").innerHTML = duneBluffStormArt({ part, time, late: q.get("late") === "1" }); }
   catch (e) { document.body.style.background = "#fff"; document.body.textContent = "ERROR: " + e.message + "\n" + e.stack + "\n" + (window._err || ""); }
 </script>
 </body></html>
