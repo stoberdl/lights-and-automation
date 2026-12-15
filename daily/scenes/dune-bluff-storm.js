@@ -183,7 +183,10 @@ function duneBluffStormArt(opts = {}) {
 
   /* colour: the raster lights it; this picks the material */
   const H3 = hexRGB, L3 = (a, b, t) => a.map((v, i) => v + (b[i] - v) * Math.max(0, Math.min(1, t)));
-  const FALL = ["#c8402a", "#d8662a", "#e09030", "#e8b840", "#b85a26", "#8a6a2e", "#3a5236", "#c8a83a", "#a83228", "#dca84a", "#2e4430", "#e0782e"].map(H3);
+  /* opts.late: winter storm days. The colour is over: crowns are bronze, tan and grey-brown with a few holdout oaks. */
+  const LATE = !!opts.late;
+  const FALL = (LATE ? ["#8a5a38", "#7a5a40", "#9a7048", "#a88458", "#6e4e38", "#8a6a2e", "#3a4a38", "#a08a58", "#74523c", "#b09870", "#2e4030", "#946a44"]
+    : ["#c8402a", "#d8662a", "#e09030", "#e8b840", "#b85a26", "#8a6a2e", "#3a5236", "#c8a83a", "#a83228", "#dca84a", "#2e4430", "#e0782e"]).map(H3);
   const SAND = H3("#e6d2a8"), SAND2 = H3("#cdb084"), WETS = H3("#a89878"), GULLY = H3("#a88a64"), DUNEG = H3("#aaa260"), DUNEG2 = H3("#c4b874"), SHRUB = H3("#7a7a3e"), DUNG = H3("#3a3222"), FLOOR = H3("#8a6a3a");
   const col = (x, y, z, n, ao) => {
     const g = geo(x, z), steep = 1 - n[1], k = N1(x / 30, z / 30) * .5 + N2(x / 8, z / 8) * .3;
@@ -259,7 +262,10 @@ function duneBluffStormArt(opts = {}) {
     return `<image href="${cv.toDataURL("image/png")}" x="0" y="${WY}" width="${W}" height="${Hd}"/>`; })();
 
   /* ---------- near hardwoods on the high ground at the left: trunks, limbs, lit leaf clusters ---------- */
-  const RAMPS = {
+  const RAMPS = LATE ? {
+    red: ["#2a1e18", "#3e2c22", "#58402e", "#745440", "#8e6c50", "#a88868", "#c0a484", "#d8c4a4"],
+    orange: ["#2e2218", "#443426", "#5e4a32", "#7a6040", "#94785a", "#ac9272", "#c4ac8a", "#dac8a8"],
+    gold: ["#30281a", "#483c24", "#625030", "#7e6a3e", "#9a8450", "#b49e68", "#ccb888", "#e0d2a8"] } : {
     red: ["#3e1410", "#5e1e16", "#82281c", "#a43424", "#c0482c", "#d8663a", "#ea8e50", "#f6b878"],
     orange: ["#4a2410", "#6e3414", "#94481a", "#b86020", "#d27c2a", "#e49a3a", "#f0b856", "#f8d488"],
     gold: ["#4a3a1a", "#6a5220", "#8e6c22", "#b08a26", "#cca232", "#e0bc3e", "#eed25a", "#f8e48a"] };
