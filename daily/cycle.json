@@ -1299,6 +1299,14 @@
                                          "night":  { "file":  "scenes/village-skating-pond.js", "fn":  "villageSkatingPondArt", "opts":  { "time":  "night" } },
                                          "fx":  [ "smoke" ],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "winter-aurora-cabin",
+                                         "name":  "Aurora cabin",
+                                         "scene":  { "file":  "scenes/winter-aurora-cabin.js", "fn":  "winterAuroraCabinArt", "opts":  { "time":  "day" } },
+                                         "night":  { "file":  "scenes/winter-aurora-cabin.js", "fn":  "winterAuroraCabinArt", "opts":  {} },
+                                         "fx":  [],
+                                         "nightFx":  []
                                      }
                                  ]
                   },
@@ -1515,6 +1523,14 @@
                                          "night":  { "file":  "scenes/dune-bluff-storm.js", "fn":  "duneBluffStormArt", "opts":  { "late": true, "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "wright-flyer-kitty-hawk",
+                                         "name":  "First flight dunes",
+                                         "scene":  { "file":  "scenes/wright-flyer-kitty-hawk.js", "fn":  "wrightFlyerKittyHawkArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/wright-flyer-kitty-hawk.js", "fn":  "wrightFlyerKittyHawkArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
