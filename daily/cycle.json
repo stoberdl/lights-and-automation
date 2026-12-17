@@ -1041,6 +1041,22 @@
       "time": "night"
     }
   }
+},
+{
+  "id": "cookie-stack-hearth",
+  "name": "Cookie stack hearth",
+  "scene": {
+    "file": "scenes/cookie-stack-hearth.js",
+    "fn": "cookieStackHearthArt",
+    "opts": {}
+  },
+  "night": {
+    "file": "scenes/cookie-stack-hearth.js",
+    "fn": "cookieStackHearthArt",
+    "opts": {
+      "time": "night"
+    }
+  }
 }
                                  ]
                   },
@@ -1305,6 +1321,14 @@
                                          "name":  "Aurora cabin",
                                          "scene":  { "file":  "scenes/winter-aurora-cabin.js", "fn":  "winterAuroraCabinArt", "opts":  { "time":  "day" } },
                                          "night":  { "file":  "scenes/winter-aurora-cabin.js", "fn":  "winterAuroraCabinArt", "opts":  {} },
+                                         "fx":  [],
+                                         "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "snowy-pines-lodge",
+                                         "name":  "Snowy pines lodge",
+                                         "scene":  { "file":  "scenes/snowy-pines-lodge.js", "fn":  "snowyPinesLodgeArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/snowy-pines-lodge.js", "fn":  "snowyPinesLodgeArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  []
                                      }
