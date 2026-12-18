@@ -1218,6 +1218,14 @@
                                          "night":  { "file":  "scenes/las-posadas-lane.js", "fn":  "lasPosadasLaneArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "cookie-stack-hearth",
+                                         "name":  "Cookie stack hearth",
+                                         "scene":  { "file":  "scenes/cookie-stack-hearth.js", "fn":  "cookieStackHearthArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/cookie-stack-hearth.js", "fn":  "cookieStackHearthArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
@@ -1553,6 +1561,14 @@
                                          "name":  "First flight dunes",
                                          "scene":  { "file":  "scenes/wright-flyer-kitty-hawk.js", "fn":  "wrightFlyerKittyHawkArt", "opts":  {} },
                                          "night":  { "file":  "scenes/wright-flyer-kitty-hawk.js", "fn":  "wrightFlyerKittyHawkArt", "opts":  { "time":  "night" } },
+                                         "fx":  [],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "cookie-stack-hearth",
+                                         "name":  "Cookie stack hearth",
+                                         "scene":  { "file":  "scenes/cookie-stack-hearth.js", "fn":  "cookieStackHearthArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/cookie-stack-hearth.js", "fn":  "cookieStackHearthArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
                                      }
