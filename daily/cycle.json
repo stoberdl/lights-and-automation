@@ -1339,6 +1339,14 @@
                                          "night":  { "file":  "scenes/snowy-pines-lodge.js", "fn":  "snowyPinesLodgeArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  []
+                                     },
+                                     {
+                                         "id":  "jackson-square-purchase",
+                                         "name":  "Jackson Square, New Orleans",
+                                         "scene":  { "file":  "scenes/jackson-square-purchase.js", "fn":  "jacksonSquarePurchaseArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/jackson-square-purchase.js", "fn":  "jacksonSquarePurchaseArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "birds" ],
+                                         "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
                   },
