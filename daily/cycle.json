@@ -1226,7 +1226,23 @@
                                          "night":  { "file":  "scenes/cookie-stack-hearth.js", "fn":  "cookieStackHearthArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
-                                     }
+                                     },
+{
+  "id": "stonehenge-solstice-sunset",
+  "name": "Stonehenge solstice sunset",
+  "scene": {
+    "file": "scenes/stonehenge-solstice-sunset.js",
+    "fn": "stonehengeSolsticeSunsetArt",
+    "opts": {}
+  },
+  "night": {
+    "file": "scenes/stonehenge-solstice-sunset.js",
+    "fn": "stonehengeSolsticeSunsetArt",
+    "opts": {
+      "time": "night"
+    }
+  }
+}
                                  ]
                   },
                   {
@@ -1346,6 +1362,14 @@
                                          "scene":  { "file":  "scenes/jackson-square-purchase.js", "fn":  "jacksonSquarePurchaseArt", "opts":  {} },
                                          "night":  { "file":  "scenes/jackson-square-purchase.js", "fn":  "jacksonSquarePurchaseArt", "opts":  { "time":  "night" } },
                                          "fx":  [ "birds" ],
+                                         "nightFx":  [ "stars-twinkle" ]
+                                     },
+                                     {
+                                         "id":  "ice-fishing-shanties",
+                                         "name":  "Ice-fishing shanties",
+                                         "scene":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  {} },
+                                         "night":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  { "time":  "night" } },
+                                         "fx":  [ "smoke" ],
                                          "nightFx":  [ "stars-twinkle" ]
                                      }
                                  ]
