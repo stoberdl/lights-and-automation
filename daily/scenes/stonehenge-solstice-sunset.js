@@ -70,7 +70,7 @@ function stonehengeSolsticeSunsetArt(opts = {}) {
   const w = world3d({ h: EYE, hy: WY, f: FL, light: LV, tone: T, fog: HZ, fogK: .0006,
     shadow: SHADE, rim: RIM, shade: .5, hi: .1, night: false, lamp: LAMP });
   const N1 = noise2(seed), N2 = noise2(seed + 3), N3 = noise2(seed + 9);
-  const CX = 0, CZ = 44;   // centre of the monument
+  const CX = 0, CZ = 72;   // centre of the monument
   const pathX = z => Math.sin(z * .045) * 1.1 + .15;
   const ground = (x, z) => {
     const far = sm((z - 25) / 120);
@@ -130,7 +130,7 @@ function stonehengeSolsticeSunsetArt(opts = {}) {
         const pb0 = w.proj(B[f.i]), pb1 = w.proj(B[f.j]), pt0 = w.proj(Tp[f.i]), pt1 = w.proj(Tp[f.j]);
         const lam = Math.max(0, f.n[0] * SUNV[0] + f.n[2] * SUNV[2]);
         let col;
-        if (NIGHT) col = mix(mix(STONE, "#3a4478", .55), "#c8764c", lam * .3);
+        if (NIGHT) col = mix(mix(STONE, "#4a5078", .3), "#c8764c", lam * .3);
         else col = mix(mix(STONE, "#4a4a68", .5 * (1 - lam)), "#f2b878", Math.min(.8, lam * 1.15));
         col = C(col);
         // outline with a wobbling top edge
@@ -222,17 +222,17 @@ function stonehengeSolsticeSunsetArt(opts = {}) {
     if (!(n === 4 || n === 2 && 0)) lintel(tx, tz, gap + 2.7, 1.15, ground(tx, tz) + hh - .25, .95, yaw, n + 700);
   });
   // a couple of low inner stones and the old altar slab
-  prism({ x: CX - 1.3, z: CZ + 1.6, y0: ground(0, 44) - .2, w: 1.0, d: 3.6, h: .45, yaw: 82, sd: 311, taper: .1, rough: 2 }); castShadow(-1.3, CZ + 1.6, 1.0, 3.6, 82, 0, .45);
-  prism({ x: CX + 3.6, z: CZ - 5.1, y0: ground(3.6, 39) - .3, w: .9, d: .7, h: 1.4, yaw: 20, sd: 312, taper: .15, rough: 2 }); castShadow(3.6, CZ - 5.1, .9, .7, 20, 0, 1.4);
+  prism({ x: CX - 1.3, z: CZ + 1.6, y0: ground(0, CZ) - .2, w: 1.0, d: 3.6, h: .45, yaw: 82, sd: 311, taper: .1, rough: 2 }); castShadow(-1.3, CZ + 1.6, 1.0, 3.6, 82, 0, .45);
+  prism({ x: CX + 3.6, z: CZ - 5.1, y0: ground(3.6, CZ - 5.1) - .3, w: .9, d: .7, h: 1.4, yaw: 20, sd: 312, taper: .15, rough: 2 }); castShadow(3.6, CZ - 5.1, .9, .7, 20, 0, 1.4);
 
   /* ---------- distant stone-less detail: bare copses and a barrow on the downs ---------- */
   const copse = (px, py, hp, fog, rr) => { const C = c => T(mix(c, HZ, fog)); let g = "";
-    const n = 11 + Math.floor(rr() * 6);
-    for (let i = 0; i < n; i++) { const dx = (i - n / 2) * hp * .34 + (rr() - .5) * hp * .2, th = hp * (.6 + rr() * .5), lean = (rr() - .5) * hp * .15;
-      g += `<path d="M${F(px + dx)},${F(py)} l${F(lean)},${F(-th)}" stroke="${C("#5a4a42")}" stroke-width="${F(Math.max(.9, hp * .055))}" stroke-linecap="round" fill="none"/>`;
-      for (let b = 0; b < 5; b++) { const t = .45 + b * .13, bx = px + dx + lean * t, by = py - th * t, L = hp * (.25 + rr() * .3), s2 = rr() < .5 ? -1 : 1;
-        g += `<path d="M${F(bx)},${F(by)} l${F(s2 * L)},${F(-L * .8)}" stroke="${C("#6a5648")}" stroke-width="${F(Math.max(.6, hp * .03))}" stroke-linecap="round" fill="none"/>`;
-        if (rr() < .55) g += `<ellipse cx="${F(bx + s2 * L)}" cy="${F(by - L * .8)}" rx="${F(hp * .09)}" ry="${F(hp * .07)}" fill="${C(rr() < .5 ? "#b4783c" : "#9a6430")}" opacity=".85"/>`; } }
+    // a beech clump: lit russet leaf masses over a dark underside, trunks at the foot
+    const n = 5 + Math.floor(rr() * 3), wd = hp * n * .55;
+    for (let i = 0; i < n; i++) { const cx = px + (i - n / 2) * hp * .55 + (rr() - .5) * hp * .2, th = hp * (.85 + rr() * .35);
+      g += `<path d="M${F(cx)},${F(py)} l${F((rr() - .5) * hp * .08)},${F(-th)}" stroke="${C("#4a3c36")}" stroke-width="${F(Math.max(1, hp * .07))}" stroke-linecap="round" fill="none"/>`; }
+    for (let i = 0; i < n * 26; i++) { const t = rr(), cx = px - wd / 2 + t * wd, env = Math.sin(t * Math.PI), cy = py - hp * (.7 + env * .4 * (.5 + rr() * .5)) + (rr() - .5) * hp * .12, R = hp * (.09 + rr() * .1), lit = rr();
+      g += `<ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(R * 1.2)}" ry="${F(R)}" fill="${C(lit < .3 ? "#5a4034" : lit < .7 ? "#8a5a34" : "#c48a48")}" opacity=".9"/>`; }
     return g; };
   put(copse, -170, 420, 22, -2); put(copse, 300, 560, 26, -2); put(copse, -330, 650, 24, -2);
 
