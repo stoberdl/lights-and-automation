@@ -11,6 +11,10 @@ here = Path(__file__).resolve().parent; live = Path.home() / "Lights/daily"; sto
 LOOKS = ("night", "dusk", "day"); py = str(Path.home() / ".venvs/lights/bin/python")
 def plan(): return json.loads((here / "plan.json").read_text())
 def loop(s, k): return store / f"{s}-{k}.webm.json"     # a plain WebM; the bar's server only hands out .json and pictures
+def stale(s, k):
+    """Drawn before the look last changed (redraw-before.txt holds that time): still shown, but drawn again."""
+    try: return loop(s, k).stat().st_mtime < float((here / "redraw-before.txt").read_text())
+    except (OSError, ValueError): return False
 def ready(s): return all(loop(s, k).exists() for k in LOOKS)
 def rotate(date, s, e):
     """A finished scene also joins the background button's pool for its time of year."""
@@ -39,6 +43,9 @@ def apply():
         for part in ("scene", "night"):
             if isinstance(e.get(part), dict) and e[part].get("loop") != s: e[part].pop("live", None); e[part]["loop"] = s; n += 1
         e["fx"] = []; e["nightFx"] = []
+        v = int(max(loop(s, k).stat().st_mtime for k in LOOKS if loop(s, k).exists()))     # a new number makes an open bar load the new video
+        for part in ("scene", "night"):
+            if isinstance(e.get(part), dict) and e[part].get("v") != v: e[part]["v"] = v; n += 1
         indoor = "interior: 1" in (here / "scenes" / f"{s}.js").read_text()
         for part in ("scene", "night"):
             if indoor and isinstance(e.get(part), dict): e[part]["indoor"] = True
@@ -53,9 +60,12 @@ if "--apply" in sys.argv: apply(); sys.exit()
 store.mkdir(parents=True, exist_ok=True); lock = open(store / ".lock", "w")
 try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 except OSError: sys.exit("another build is already drawing")
+def order(date):
+    """The light the bar is showing now comes first for today."""
+    return LOOKS[::-1] if date == datetime.date.today().isoformat() and 7 <= time.localtime().tm_hour < 16 else ("dusk", "night", "day") if time.localtime().tm_hour == 16 else LOOKS
 failed = set()
 while True:
-    today = datetime.date.today().isoformat(); since = (datetime.date.today() - datetime.timedelta(7)).isoformat(); todo = [(s, k) for date, s in sorted(plan().items(), key=lambda q: (q[0] < today, q[0])) if date >= since for k in LOOKS if not loop(s, k).exists() and (s, k) not in failed]
+    today = datetime.date.today().isoformat(); since = (datetime.date.today() - datetime.timedelta(7)).isoformat(); todo = [(s, k) for date, s in sorted(plan().items(), key=lambda q: (q[0] < today, q[0])) if date >= since for k in order(date) if (not loop(s, k).exists() or stale(s, k)) and (s, k) not in failed]
     if not todo: break
     s, k = todo[0]; tmp = here / "out" / f"{s}-{k}.webm"; print(time.strftime("%H:%M"), s, k, flush=True)
     r = subprocess.run([py, str(here / "render.py"), s, k, str(tmp)], capture_output=True, text=True); print("  " + r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-300:], flush=True)

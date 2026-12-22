@@ -1,5 +1,5 @@
 /* A ski village under big peaks: red cable cars gliding up to the summit, chalets, a lit slope. */
-var SCENE = { cam: { x: 0, y: 0, z: 3.4, f: 1900, cy: 452, look: [0, 50], move: { x: 3.2, y: 1.4, z: .45 } }, seed: 61, looks: { night: { moon: [1420, 88, 32] } }, shadow: { at: [0, 42, 6], w: 58, h: 38 }, drift: [-32, 32, 10, 44], clouds: [[300, 500, 260, .95], [2300, 500, 260, .95]],
+var SCENE = { cam: { x: 0, y: 0, z: 3.4, f: 1900, cy: 452, look: [0, 50] }, seed: 61, looks: { night: { moon: [1420, 88, 32] } }, shadow: { at: [0, 42, 6], w: 58, h: 38 }, drift: [-32, 32, 10, 44], clouds: [[300, 500, 260, .95], [2300, 500, 260, .95]],
   build(B, S, K){
     K.ground((x, y) => 5.5 * smooth(52, 100, y)); K.peaks(1350, 420, 12); K.peaks(900, 210, 17); K.peaks(620, 95, 23);
     const ch = (x, y, r, o, s = 1) => K.house(x, y, { w: 8.4, d: 8, h: 4.6, pitch: .58, wall: "logs", roof: "shingle", trim: "cream", win: [3, 2], door: 0, shutters: "red", chimney: 2.2, snowT: .34, ...o }, r, s);

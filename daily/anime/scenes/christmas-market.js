@@ -1,5 +1,5 @@
 /* A Christmas market in an old town square: a great lit tree, striped stalls, timbered houses, a church behind. */
-var SCENE = { cam: { x: 0, y: 0, z: 2.5, f: 1900, cy: 452, look: [0, 40], move: { x: 3, y: 1.6, z: .4 } }, seed: 33, shadow: { at: [0, 36, 6], w: 52, h: 36 }, drift: [-28, 28, 9, 30],
+var SCENE = { cam: { x: 0, y: 0, z: 2.5, f: 1900, cy: 452, look: [0, 40] }, seed: 33, shadow: { at: [0, 36, 6], w: 52, h: 36 }, drift: [-28, 28, 9, 30],
   build(B, S, K){
     K.ground(); K.way([[-1, 5], [0, 14], [-.5, 22], [0, 33]], 3.4, "cobble", .2);
     K.xmas(0, 40, 8.6); for(const [x, y, s, c, r] of [[-2.6, 35, .9, "red", .3], [-1.4, 34.4, .7, "teal", -.2], [1.5, 34.6, .8, "green", .2], [2.7, 35.2, 1, "purple", -.3], [.3, 34, .55, "gold", .5]]) K.gift(x, y, K.h(x, y), s, c, c === "gold" ? "red" : "gold", r);

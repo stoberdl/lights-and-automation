@@ -470,6 +470,7 @@ async function showLoop(name){
   q("#wl-land").after(c);
   const kick = setInterval(() => { if(c.paused) c.play().catch(() => {}); }, 5000);
   const stop = () => { clearInterval(kick); c.pause(); c.removeAttribute("src"); c.load(); URL.revokeObjectURL(url); };
+  c.defaultPlaybackRate = c.playbackRate = .5;   // calm: this is a background
   try { await new Promise((ok, no) => { c.oncanplay = ok; c.onerror = () => no(new Error("cannot play")); setTimeout(() => no(new Error("too slow")), 30000); }); await c.play(); }
   catch(e){ stop(); c.remove(); throw e; }
   return {c, run: {stop}};

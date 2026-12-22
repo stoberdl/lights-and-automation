@@ -17,7 +17,7 @@ So at y = 40 the screen is 54 m wide and something 8 m tall ends about 260 px ab
 
 ```js
 /* What the place is, in a line or two. */
-var SCENE = { cam: { x: 0, y: 0, z: 2.6, f: 1900, cy: 450, look: [0, 44], move: { x: 3, y: 1.4, z: .4 } },   // it glides by move
+var SCENE = { cam: { x: 0, y: 0, z: 2.6, f: 1900, cy: 450, look: [0, 44] },   // the camera never moves
   seed: 7, shadow: { at: [0, 40, 6], w: 56, h: 36 }, drift: [-30, 30, 9, 40],   // drift: where loose snow blows, x0,x1,y0,y1
   looks: { night: { moon: [1060, 84, 32] } },   // per-light overrides of LOOKS in engine.js
   build(B, S, K){ K.ground((x, y) => 0); K.way([[0, 5], [1, 20], [0, 40]], 1.5); K.house(-10, 42, { wall: "redwood", door: 0, chimney: 1.7 }, .2); K.backdrop(); } };
@@ -34,7 +34,8 @@ Interiors: `interior: 1` (see `christmas-morning-room.js`).
 ## A scene is good when
 
 - the top corners are calm (temperature x < 900, headline x > 1500, both y < 260); buildings and trees stay below y 170 there
-- something obvious moves: a train, cable cars, smoke, water, a fire, flags, boats
+- it is a calm background: the camera stays still (the user asked for this on 2026-12-22; never use `glide`), and one or two
+  things move gently, such as smoke, water, a fire, clouds or a slow train. The bar plays loops at half speed, so 40 s a round
 - it has a clear subject in the middle, three or more depths, and nothing important cut off by the bottom edge (y > 540 is mostly covered)
 - no people, no falling rain or snow (the bar adds weather itself), nothing floating, no lettering
 - it looks right in all three lights

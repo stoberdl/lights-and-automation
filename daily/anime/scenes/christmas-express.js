@@ -1,5 +1,5 @@
 /* A steam train crosses a stone viaduct on its way to a lit country halt, mountains behind. */
-var SCENE = { cam: { x: 0, y: 0, z: 3.2, f: 1900, cy: 440, look: [0, 46], move: { x: 2.8, y: 1.2, z: .4 } }, seed: 8, looks: { night: { moon: [1060, 84, 32] } }, shadow: { at: [0, 42, 6], w: 58, h: 36 }, drift: [-30, 30, 10, 34], clouds: [[420, 480, 250, .9], [2150, 520, 270, .9]],
+var SCENE = { cam: { x: 0, y: 0, z: 3.2, f: 1900, cy: 440, look: [0, 46] }, seed: 8, looks: { night: { moon: [1060, 84, 32] } }, shadow: { at: [0, 42, 6], w: 58, h: 36 }, drift: [-30, 30, 10, 34], clouds: [[420, 480, 250, .9], [2150, 520, 270, .9]],
   build(B, S, K){
     const TY = 52, TZ = 3.4; K.ground((x, y) => 2.9 * smooth(43, 49, y) * (1 - smooth(58, 72, y)) * (1 - .0 * x) - (y < 43 ? .25 * Math.exp(-(((y - 24) / 6) ** 2)) : 0));
     K.peaks(1500, 300, 1); K.peaks(1100, 170, 4);

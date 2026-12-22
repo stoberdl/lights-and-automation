@@ -24,8 +24,8 @@ uniform mat4 VP,SM;uniform vec3 eye,sunD;uniform float w;/* angle of the loop, 0
 /* every frequency is a whole number of turns per loop */
 const WIND = `
 float gust(vec3 p){float a=3.*w-p.x*.16+p.y*.07;return .45+.55*sin(a)+.30*sin(2.*w-p.x*.05+1.3)+.2*sin(7.*w-p.x*.37+p.y*.3);}
-vec3 treeSway(vec3 p,float s){float k=clamp((p.z-.8)/4.,0.,1.5);k*=k*s;float g=gust(p*.5);vec3 o=vec3(.95,.3,0.)*g*k*.17;float f=11.*w+p.x*2.3+p.y*1.7+p.z*1.9;return o+vec3(sin(f),cos(f+p.z),.5*sin(f+1.))*k*.035;}
-vec3 plantSway(vec3 p,float lz,float tag){float k=ss2(lz);float f=6.*w+tag*50.+p.x*2.1+p.y*1.9;return vec3(.9,.35,0.)*gust(p*.7+tag*9.)*k*.22+vec3(sin(f),cos(f+1.7),.7*sin(f+p.z*2.))*(.02+.06*k);}
+vec3 treeSway(vec3 p,float s){float k=clamp((p.z-.8)/4.,0.,1.5);k*=k*s;float g=gust(p*.5);vec3 o=vec3(.95,.3,0.)*g*k*.085;float f=11.*w+p.x*2.3+p.y*1.7+p.z*1.9;return o+vec3(sin(f),cos(f+p.z),.5*sin(f+1.))*k*.016;}
+vec3 plantSway(vec3 p,float lz,float tag){float k=ss2(lz);float f=6.*w+tag*50.+p.x*2.1+p.y*1.9;return vec3(.9,.35,0.)*gust(p*.7+tag*9.)*k*.11+vec3(sin(f),cos(f+1.7),.7*sin(f+p.z*2.))*(.01+.03*k);}
 `.replace("ss2(lz)", "smoothstep(.2,5.,lz)");
 const VS = HEAD + WIND + `
 layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 aA;layout(location=4) in vec4 iA;layout(location=5) in vec4 iB;
@@ -139,7 +139,7 @@ async function Anime(SC, look, LOOP = 20){
   /* matrices */
   const mul = (A, C) => { const o = new Float32Array(16); for(let c = 0; c < 4; c++) for(let r = 0; r < 4; r++){ let s = 0; for(let k = 0; k < 4; k++) s += A[k * 4 + r] * C[c * 4 + k]; o[c * 4 + r] = s; } return o; }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], view = (r, u, f, e) => new Float32Array([r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -dot(r, e), -dot(u, e), dot(f, e), 1]);
   const sb = SC.shadow || { at: [0, 44, 4], w: 58, h: 34 }, smM = (() => { const f = sun.map(v => -v), r = V3.norm(V3.cross(f, [0, 0, 1])), u = V3.cross(r, f), d = 150; return mul(new Float32Array([1 / sb.w, 0, 0, 0, 0, 1 / sb.h, 0, 0, 0, 0, -1 / d, 0, 0, 0, 0, 1]), view(r, u, f, sb.at)); })();
-  const camera = a => { const c = SC.cam, m = Object.assign({ x: 2.6, y: 1.4, z: .35 }, c.move), e = [c.x + m.x * Math.sin(a), c.y + m.y * Math.sin(a + 1.9), c.z + m.z * Math.sin(a + .7) + .03 * Math.sin(3 * a)], look = c.look || [c.x, 56], hold = c.hold === undefined ? .85 : c.hold, yaw = Math.atan2(look[0] - e[0], look[1] - e[1]) * hold, pit = -(e[2] - c.z) * .006, f = [Math.sin(yaw) * Math.cos(pit), Math.cos(yaw) * Math.cos(pit), Math.sin(pit)], r = [Math.cos(yaw), -Math.sin(yaw), 0]; return { e, f, r, u: V3.cross(r, f), F: c.f || 1900 }; };
+  const camera = a => { const c = SC.cam, m = c.glide ? Object.assign({ x: 2.6, y: 1.4, z: .35 }, c.glide) : { x: 0, y: 0, z: 0 } /* still: a background, not a film (2026-12-22) */, e = [c.x + m.x * Math.sin(a), c.y + m.y * Math.sin(a + 1.9), c.z + m.z * Math.sin(a + .7) + (c.glide ? .03 * Math.sin(3 * a) : 0)], look = c.look || [c.x, 56], hold = c.hold === undefined ? .85 : c.hold, yaw = Math.atan2(look[0] - e[0], look[1] - e[1]) * hold, pit = -(e[2] - c.z) * .006, f = [Math.sin(yaw) * Math.cos(pit), Math.cos(yaw) * Math.cos(pit), Math.sin(pit)], r = [Math.cos(yaw), -Math.sin(yaw), 0]; return { e, f, r, u: V3.cross(r, f), F: c.f || 1900 }; };
   const Ls = [...S.lights[0].map(l => [l, 0]), ...S.lights[1].map(l => [l, 1])]; if(Ls.length > 64){ Ls.sort((a, b) => b[0].i - a[0].i); Ls.length = 64; } const lc = new Float32Array(256); Ls.forEach(([l], i) => lc.set([...(l.tint || [1, 1, 1]), l.r2 || .02], i * 4)); stats.lights = Ls.length;
   const skyS = T.sky.slice(); while(skyS.length < 6) skyS.push(skyS[skyS.length - 1]); const p3 = c => hexc(c), snow = K.palette()[1], LKv = look === "night" ? 2 : look === "dusk" ? 0 : .8, bx = SC.drift || [-34, 34, 9, 44];
   const LK = look === "night" ? 2 : look === "day" ? 1 : 0;
