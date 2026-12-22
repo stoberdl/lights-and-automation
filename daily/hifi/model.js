@@ -39,10 +39,10 @@ const Model = {
       if(lv < depth) grow(at, d, len * .66, rad * .55, lv + 1); };
     grow([0, 0, -.3], [U(-.05, .05), U(-.05, .05), 1], 5.6, .42, 0); return m; },
   /* a fir: whorls of drooping boughs, each a spray of needles, with snow lying along the top */
-  fir(seed, needles, wood, snow, H = 10){ const q = mulberry(seed), U = (a, b) => a + (b - a) * q(); Model.tube(wood, [0, 0, -.2], [0, 0, H], .17, .015, 7);
+  fir(seed, needles, wood, snow, H = 10, lod = 4){ const q = mulberry(seed), U = (a, b) => a + (b - a) * q(); Model.tube(wood, [0, 0, -.2], [0, 0, H], .17, .015, 7);
     for(let z = .7; z < H - .15; z += .30 + .10 * (1 - z / H)){ const R = 2.35 * Math.pow(1 - z / H, .82) + .1, n = Math.round(6 + R * 3); for(let k = 0; k < n; k++){ const a = k / n * 6.283 + U(-.3, .3), L = R * U(.62, 1.15), dr = U(.18, .55) + .20 * (1 - z / H), z0 = z + U(-.26, .26); let prev = [0, 0, z0]; const N = Math.max(3, Math.round(L * 5)); for(let i = 1; i <= N; i++){ const t = i / N, p = [Math.cos(a) * L * t, Math.sin(a) * L * t, z0 + U(-.02, .02) - L * dr * t + L * .16 * t * t]; const w = .34 * (1 - .65 * t) * Math.min(1, .5 + L * .4), sd = [-Math.sin(a), Math.cos(a), 0];
           for(let s = 0; s < 7; s++){ const u = U(0, 1), c = V3.mix(prev, p, u), g = (s & 1 ? 1 : -1), l = w * U(.6, 1.15), tip = [c[0] + sd[0] * g * l + Math.cos(a) * l * .55, c[1] + sd[1] * g * l + Math.sin(a) * l * .55, c[2] - l * U(.05, .4)]; Model.tri(needles, [c[0], c[1], c[2] + .03], [c[0] + Math.cos(a) * .07, c[1] + Math.sin(a) * .07, c[2] - .04], tip); }
-          if(snow && U(0, 1) < .80){ const c = V3.mix(prev, p, .5), s = w * U(.42, .7); Model.ball(snow, c[0], c[1], c[2] + .035, s * .9, s * .9, .07 + .03 * U(0, 1), 4, .3, true); } prev = p; } } } },
+          if(snow && U(0, 1) < .80){ const c = V3.mix(prev, p, .5), s = w * U(.42, .7); Model.ball(snow, c[0], c[1], c[2] + .035, s * .9, s * .9, .07 + .03 * U(0, 1), lod, .3, true); } prev = p; } } } },
   /* clouds: one layer of vapour, marched and lit by a low sun. c: {sun, cover, sunRGB, lowRGB, highRGB, haze(o,dir), scale} */
   clouds(c){ const Z0 = c.z0 || 1500, Z1 = c.z1 || 2450, k0 = c.scale || 1;
     const dens = (x, y, z, o) => { const v = (z - Z0) / (Z1 - Z0); if(v <= 0 || v >= 1) return 0; const cover = fbm(x * .00016 * k0 + c.seed, y * .00011 * k0 + 2.1, 1.5, 3) * 1.5 + c.cover, e = cover - 1.5 * v * v - .35 * (1 - smooth(0, .12, v)); if(e < -.55) return 0; return clamp((e + 1.05 * fbm(x * .0011 * k0, y * .0011 * k0, z * .0019, o)) * 2.6, 0, 1); };

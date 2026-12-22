@@ -449,9 +449,32 @@ async function loadDay(){
 /* A layered scene (daily/hifi): light plates mixed on a canvas, so it moves. If WebGL or a file is
    missing this returns false and the scene's drawn version (spec.file) is used instead. */
 let LIVE = null;
+/* An anime loop (daily/anime): a seamless video for each light, day, dusk and night. Dusk runs from 75
+   minutes before sunset to 20 after. */
+function lookNow(){
+  const m = (ST().wx || {}).mins;
+  if(typeof m === "number" && m <= 75 && m > -20) return "dusk";
+  return ST().mood === "night" ? "night" : "day";
+}
+async function showLoop(name){
+  for(let i = 0; i < 40 && !ST().wx; i++) await new Promise(r => setTimeout(r, 150));   // the light is not known in the first moments
+  const look = lookNow(), alt = look === "dusk" ? [ST().mood === "night" ? "night" : "day"] : ["dusk"];
+  let r; for(const k of [look, ...alt]){ r = await fetch(`/daily/scenes/anime/${name}-${k}.webm.json`); if(r.ok) break; }
+  if(!r.ok) throw new Error("no loop for " + name);
+  const url = URL.createObjectURL(new Blob([await r.arrayBuffer()], {type: "video/webm"}));
+  const c = el("video", "wl"); Object.assign(c, {muted: true, loop: true, playsInline: true, autoplay: true, disablePictureInPicture: true, src: url});
+  c.style.cssText = "opacity:0;object-fit:cover;pointer-events:none;transition:opacity 1.2s ease,filter 1.5s ease";
+  q("#wl-land").after(c);
+  const kick = setInterval(() => { if(c.paused) c.play().catch(() => {}); }, 5000);
+  const stop = () => { clearInterval(kick); c.pause(); c.removeAttribute("src"); c.load(); URL.revokeObjectURL(url); };
+  try { await new Promise((ok, no) => { c.oncanplay = ok; c.onerror = () => no(new Error("cannot play")); setTimeout(() => no(new Error("too slow")), 30000); }); await c.play(); }
+  catch(e){ stop(); c.remove(); throw e; }
+  return {c, run: {stop}};
+}
 async function showLive(spec){
   const want = WS.shown, old = LIVE; let next = null;
-  if(spec.live) try {
+  if(spec.loop) try { next = await showLoop(spec.loop); } catch(e){ console.warn("anime loop failed, drawing the scene instead", e); }
+  if(!next && spec.live) try {
     if(!window.HifiLive) await new Promise((ok, no) => { const s = el("script"); s.src = "/daily/scenes/hifi/player.js"; s.onload = ok; s.onerror = () => no(new Error("player.js")); document.head.append(s); });
     const c = el("canvas", "wl"); c.style.opacity = 0; c.style.transition = "opacity 1.2s ease, filter 1.5s ease";
     q("#wl-land").after(c);
@@ -468,9 +491,9 @@ async function paintScene(){
   const d = WS.cycle ? CYCLE : WS.day;               // the headline stays; only the picture changes
   const night = ST().mood === "night";
   const spec = d.art ? {art: d.art} : (night && d.night) ? d.night : d.scene;
-  const want = JSON.stringify(spec) + "|" + night;
+  const want = JSON.stringify(spec) + "|" + night + (spec.loop ? lookNow() : "");
   if(WS.shown === want) return;
-  WS.shown = want; WS.night = night;
+  WS.shown = want; WS.night = night; WS.indoor = !!spec.indoor;
   const art = q("#wl-art");
   const live = await showLive(spec);
   if(live === null) return;                          // another scene took over while this one loaded
@@ -549,6 +572,7 @@ function paintWeather(){
   // The animated layer follows the sky the page already decided on.
   let mode = family(wx.cond);
   if(c && c.kind === "thunder") mode = "storm";
+  if(WS.indoor) mode = "clear";                      // no rain or snow inside a room
   if(mode !== WS.mode){ WS.mode = mode; resetFx(); }
   const dim = { clear: "none", fog: "brightness(.92) saturate(.7) contrast(.9)", rain: "brightness(.74) saturate(.72)",
                 snow: "brightness(.9) saturate(.55)", storm: "brightness(.55) saturate(.6) contrast(1.05)" }[mode];
@@ -1018,6 +1042,15 @@ function windowLayout(){
     if(ST().run) openCon();
     const mic = q("#mini-mic"); q("#w-ask").classList.toggle("rec", !!(mic && mic.classList.contains("rec")));
   }, 3000);
+  // The night job finishes scenes and text while the bar is up: pick up today's entry when it changes.
+  let seen = null;
+  setInterval(async () => {
+    try {
+      const now = JSON.stringify((await (await fetch("/daily/days.json", {cache: "no-store"})).json())[dateKey(new Date())] || null);
+      if(seen !== null && now !== seen) loadDay();
+      seen = now;
+    } catch {}
+  }, 300000);
   setTimeout(paintWeather, 800);
   // #allthemes opens the pop-out on load: a preview for a panel nobody is
   // standing at.

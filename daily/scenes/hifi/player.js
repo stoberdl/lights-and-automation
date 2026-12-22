@@ -48,10 +48,13 @@ window.HifiLive = async function(canvas, base, opts = {}){
   const arr = (unit, list, w, h) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D_ARRAY, t); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 1, gl.RGBA8, w, h, list.length); list.forEach((b, i) => { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); b.close(); }); for(const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D_ARRAY, a, b); };
   arr(0, big, W, H); arr(1, small, small[0].width, small[0].height); const u = n => gl.getUniformLocation(pr, n), K = J.peaks, seq = p => [...Array(N)].map((_, g) => K[p + g]); gl.uniform1i(u("P"), 0); gl.uniform1i(u("B"), 1); gl.uniform1fv(u("pf"), seq("f")); gl.uniform1fv(u("pi_"), seq("i")); gl.uniform1fv(u("pb"), seq("b")); gl.uniform1fv(u("w"), J.mix); gl.uniform1f(u("ps"), K.sky); gl.uniform1f(u("pc"), K.cloud);
   const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); gl.viewport(0, 0, 2560, 720); const ut = u("t"), draw = s => { gl.uniform1f(ut, s); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  let drawn = 0;
+  /* once per load: tell our own server which graphics card this is and how fast it drew (lands in its log) */
+  if(opts.at == null) setTimeout(() => { try { const x = gl.getExtension("WEBGL_debug_renderer_info"); fetch("/daily/scenes/hifi/report?" + new URLSearchParams({ gpu: gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER), fps: (drawn / 15).toFixed(1), size: innerWidth + "x" + innerHeight, dpr: devicePixelRatio, cores: navigator.hardwareConcurrency })).catch(() => {}); } catch {} }, 15000);
   let live = true, last = 0, fps = J.fps || 30, seen = 0, slow = 0; if(opts.at != null){ draw(opts.at); return { stop(){}, draw }; }
   const t0 = performance.now() - 1e4, tick = now => { if(!live) return; requestAnimationFrame(tick); const gap = now - last; if(gap < 1000 / fps - 3) return; last = now;
     /* a screen that cannot keep up gets fewer frames instead of a sluggish page */
-    if(gap < 2000){ seen++; if(gap > 1900 / fps) slow++; if(seen >= 90){ if(slow > 60 && fps > 4) fps = Math.max(4, fps / 2); seen = slow = 0; } } draw((now - t0) / 1000); }; draw(10); requestAnimationFrame(tick);
+    if(gap < 2000){ seen++; if(gap > 1900 / fps) slow++; if(seen >= 90){ if(slow > 60 && fps > 4) fps = Math.max(4, fps / 2); seen = slow = 0; } } drawn++; draw((now - t0) / 1000); }; draw(10); requestAnimationFrame(tick);
   return { stop(){ live = false; const x = gl.getExtension("WEBGL_lose_context"); if(x) x.loseContext(); } };
 };
 })();
