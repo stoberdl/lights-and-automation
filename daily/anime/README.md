@@ -1,12 +1,15 @@
 # Anime scenes for the bar
 
-Real 3D places, drawn as anime (flat tones, hard shadows, ink lines) and saved as a seamless 20-second, 60 fps loop
+Real 3D places, drawn like the painted backgrounds of a good anime film (soft real light, brushwork, no outlines; the user
+found flat tones with ink lines "too CG" on 2026-12-22) and saved as a seamless 20-second, 60 fps loop
 for each light: `day`, `dusk` (75 minutes before sunset to 20 after) and `night`. The bar just plays the video.
 
 - `scenes/<slug>.js`  one place. `plan.json`  which date shows which scene.
 - `still.sh <slug> <look> <out.png> [--at 8]`  one frame in a few seconds. **Look at stills before planning a scene.**
 - `build.py`  draws every loop the plan needs and does not have (about 12 minutes each), then points `days.json` at
   finished ones and adds them to the background button's rotation. `--status` shows progress.
+- `light.py`  works out the real light of a scene once (sky, sun, lamps, bounces), possible because the camera is still.
+  `still.sh` and `build.py` run it for you. A scene can tune it with `paint: { night: { exp: 1.5 } }`; see PAINT in engine.js.
 - `engine.js` the renderer, `kit.js` the building kit, `render.py` runs it on the laptop's graphics chip.
 
 ## Writing a scene

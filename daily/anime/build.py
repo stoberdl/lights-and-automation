@@ -68,7 +68,9 @@ while True:
     today = datetime.date.today().isoformat(); since = (datetime.date.today() - datetime.timedelta(7)).isoformat(); todo = [(s, k) for date, s in sorted(plan().items(), key=lambda q: (q[0] < today, q[0])) if date >= since for k in order(date) if (not loop(s, k).exists() or stale(s, k)) and (s, k) not in failed]
     if not todo: break
     s, k = todo[0]; tmp = here / "out" / f"{s}-{k}.webm"; print(time.strftime("%H:%M"), s, k, flush=True)
+    light = here / "out" / f"{s}-{k}.light"; q = subprocess.run([py, str(here / "light.py"), s, k, "--spp", "96"], capture_output=True, text=True)
+    if q.returncode or not light.exists(): failed.add((s, k)); print("  light failed:", (q.stdout + q.stderr)[-300:], flush=True); continue
     r = subprocess.run([py, str(here / "render.py"), s, k, str(tmp)], capture_output=True, text=True); print("  " + r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-300:], flush=True)
     if r.returncode or not tmp.exists() or tmp.stat().st_size < 500_000: failed.add((s, k)); print("  failed:", r.stdout[-400:], flush=True); continue
-    part = loop(s, k).with_suffix(".tmp"); part.write_bytes(tmp.read_bytes()); os.replace(part, loop(s, k)); tmp.unlink(); apply()
+    part = loop(s, k).with_suffix(".tmp"); part.write_bytes(tmp.read_bytes()); os.replace(part, loop(s, k)); tmp.unlink(); light.unlink(); apply()
 apply(); prune(); sys.exit(1 if failed else 0)
