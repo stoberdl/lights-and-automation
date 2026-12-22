@@ -997,8 +997,8 @@
                                      {
                                          "id":  "winter-palm-house",
                                          "name":  "Winter palm house",
-                                         "scene":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
+                                         "scene":  { "loop": "winter-palm-house", "live":  "scenes/hifi/winter-palm-house-day", "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
+                                         "night":  { "loop": "winter-palm-house", "live":  "scenes/hifi/winter-palm-house-night", "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
                                      },
@@ -1190,8 +1190,8 @@
                                      {
                                          "id":  "winter-palm-house",
                                          "name":  "Winter palm house",
-                                         "scene":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
+                                         "scene":  { "loop": "winter-palm-house", "live":  "scenes/hifi/winter-palm-house-day", "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
+                                         "night":  { "loop": "winter-palm-house", "live":  "scenes/hifi/winter-palm-house-night", "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
                                      },
@@ -1244,6 +1244,49 @@
   },
   "fx": ["birds"],
   "nightFx": ["stars-twinkle"]
+},
+{
+  "id": "anime-christmas-market",
+  "name": "Christmas market",
+  "scene": {
+    "file": "scenes/leonid-watch-field.js",
+    "fn": "leonidWatchFieldArt",
+    "opts": {
+      "leonids": false
+    },
+    "loop": "christmas-market"
+  },
+  "night": {
+    "file": "scenes/leonid-watch-field.js",
+    "fn": "leonidWatchFieldArt",
+    "opts": {
+      "time": "night",
+      "leonids": false
+    },
+    "loop": "christmas-market"
+  },
+  "fx": [],
+  "nightFx": []
+},
+{
+  "id": "anime-christmas-express",
+  "name": "Christmas express",
+  "scene": {
+    "file": "scenes/christmas-depot-express.js",
+    "fn": "christmasDepotExpressArt",
+    "opts": {},
+    "loop": "christmas-express"
+  },
+  "night": {
+    "file": "scenes/christmas-depot-express.js",
+    "fn": "christmasDepotExpressArt",
+    "opts": {
+      "time": "night"
+    },
+    "loop": "christmas-express"
+  },
+  "fx": [],
+  "nightFx": []
 }
                                  ]
                   },
