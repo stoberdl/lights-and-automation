@@ -55,7 +55,7 @@ try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 except OSError: sys.exit("another build is already drawing")
 failed = set()
 while True:
-    today = datetime.date.today().isoformat(); todo = [(s, k) for date, s in sorted(plan().items()) if date >= today for k in LOOKS if not loop(s, k).exists() and (s, k) not in failed]
+    today = datetime.date.today().isoformat(); since = (datetime.date.today() - datetime.timedelta(7)).isoformat(); todo = [(s, k) for date, s in sorted(plan().items(), key=lambda q: (q[0] < today, q[0])) if date >= since for k in LOOKS if not loop(s, k).exists() and (s, k) not in failed]
     if not todo: break
     s, k = todo[0]; tmp = here / "out" / f"{s}-{k}.webm"; print(time.strftime("%H:%M"), s, k, flush=True)
     r = subprocess.run([py, str(here / "render.py"), s, k, str(tmp)], capture_output=True, text=True); print("  " + r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-300:], flush=True)
