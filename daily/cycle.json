@@ -997,8 +997,8 @@
                                      {
                                          "id":  "winter-palm-house",
                                          "name":  "Winter palm house",
-                                         "scene":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
+                                         "scene":  { "live":  "scenes/hifi/winter-palm-house-day", "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
+                                         "night":  { "live":  "scenes/hifi/winter-palm-house-night", "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
                                      },
@@ -1190,8 +1190,8 @@
                                      {
                                          "id":  "winter-palm-house",
                                          "name":  "Winter palm house",
-                                         "scene":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
+                                         "scene":  { "live":  "scenes/hifi/winter-palm-house-day", "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
+                                         "night":  { "live":  "scenes/hifi/winter-palm-house-night", "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
                                          "fx":  [],
                                          "nightFx":  [ "stars-twinkle" ]
                                      },

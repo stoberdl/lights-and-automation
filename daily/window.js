@@ -421,6 +421,12 @@ const BUILT = {};
 async function buildScene(spec){
   const key = JSON.stringify(spec);
   if(BUILT[key]) return BUILT[key];
+  // A pre-rendered scene (daily/hifi): pictures instead of drawing code.
+  if(spec.layers){
+    const out = {};
+    for(const part of ["sky", "clouds", "land"]) out[part] = `/daily/${spec.layers}-${part}.webp`;
+    return (BUILT[key] = out);
+  }
   const f = await sceneFn(spec);
   const out = {};
   for(const part of ["sky", "clouds", "land"]) out[part] = svgURL(f({...(spec.opts || {}), part}));
@@ -440,6 +446,23 @@ async function loadDay(){
   paintToday();
   await paintScene();
 }
+/* A layered scene (daily/hifi): light plates mixed on a canvas, so it moves. If WebGL or a file is
+   missing this returns false and the scene's drawn version (spec.file) is used instead. */
+let LIVE = null;
+async function showLive(spec){
+  const want = WS.shown, old = LIVE; let next = null;
+  if(spec.live) try {
+    if(!window.HifiLive) await new Promise((ok, no) => { const s = el("script"); s.src = "/daily/scenes/hifi/player.js"; s.onload = ok; s.onerror = () => no(new Error("player.js")); document.head.append(s); });
+    const c = el("canvas", "wl"); c.style.opacity = 0; c.style.transition = "opacity 1.2s ease, filter 1.5s ease";
+    q("#wl-land").after(c);
+    try { next = { c, run: await window.HifiLive(c, "/daily/" + spec.live) }; } catch(e){ c.remove(); throw e; }
+  } catch(e){ console.warn("live scene failed, drawing it instead", e); }
+  if(WS.shown !== want){ if(next){ next.run.stop(); next.c.remove(); } return null; }
+  LIVE = next;
+  if(next){ next.c.style.filter = q("#wl-land").style.filter; requestAnimationFrame(() => { next.c.style.opacity = 1; }); }
+  if(old) setTimeout(() => { old.run.stop(); old.c.remove(); }, next ? 1300 : 0);
+  return !!next;
+}
 async function paintScene(){
   if(!WS.day) return;
   const d = WS.cycle ? CYCLE : WS.day;               // the headline stays; only the picture changes
@@ -449,7 +472,11 @@ async function paintScene(){
   if(WS.shown === want) return;
   WS.shown = want; WS.night = night;
   const art = q("#wl-art");
-  if(spec.art){
+  const live = await showLive(spec);
+  if(live === null) return;                          // another scene took over while this one loaded
+  if(live){
+    art.hidden = true; [art, "#wl-sky", "#wl-clouds", "#wl-land"].forEach(s => (s === art ? art : q(s)).removeAttribute("src"));
+  } else if(spec.art){
     art.hidden = false; art.src = "/daily/" + spec.art; art.style.objectPosition = d.focus || "center";
     ["#wl-sky", "#wl-clouds", "#wl-land"].forEach(s => q(s).removeAttribute("src"));
   } else {
@@ -528,6 +555,7 @@ function paintWeather(){
   const night = WS.graded ? " brightness(.42) saturate(.65) hue-rotate(-12deg)" : "";
   const f = (dim === "none" ? "" : dim) + night || "none";
   ["#wl-sky", "#wl-land", "#wl-clouds", "#wl-art"].forEach(s => q(s).style.filter = f);
+  if(LIVE) LIVE.c.style.filter = f;
   q("#wl-tint").style.background = {
     clear: WS.graded ? "rgba(10,20,60,.28)" : "transparent",
     fog: "linear-gradient(180deg,rgba(220,225,232,.25),rgba(220,225,232,.12))",
