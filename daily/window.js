@@ -434,13 +434,16 @@ async function buildScene(spec){
 }
 
 /* ------------------------------------------------------------------ state */
-const WS = { day: null, key: "", shown: "", fx: [], mode: "clear", night: false, cycle: store.get("win-bg") === "cycle" };
+const WS = { day: null, key: "", shown: "", fx: [], mode: "clear", night: false, cycle: false };
+/* The background button lasts for the day it was tapped; each new day starts on its own scene. */
+const bgCycle = () => store.get("win-bg") === "cycle " + dateKey(new Date());
 
 async function loadDay(){
   const key = dateKey(new Date());
   let days = {};
   try { days = await (await fetch("/daily/days.json", {cache: "no-store"})).json(); } catch {}
   WS.day = Object.assign({}, FALLBACK, days[key] || {});
+  if(WS.key && WS.key !== key){ WS.cycle = false; if(WS.paintBg) WS.paintBg(); }
   WS.key = key; WS.shown = "";
   await pickCycle(false);
   paintToday();
@@ -979,7 +982,8 @@ function windowLayout(){
   const ICON_TODAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 15.3l2-.3z" fill="currentColor" stroke="none"/></svg>';
   const ICON_CYCLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="12" r="3.2"/><path d="M8 5v1.5M8 17.5V19M2.8 12h1.4M3.9 7.9l1 1M3.9 16.1l1-1"/><path d="M19.5 14.5A5 5 0 0 1 14 8a5 5 0 1 0 5.5 6.5z" fill="currentColor" stroke="none"/></svg>';
   const bg = q("#w-bgmode"), tip = q("#w-bgtip");
-  const paintBg = () => {
+  WS.cycle = bgCycle();
+  const paintBg = WS.paintBg = () => {
     bg.innerHTML = WS.cycle ? ICON_CYCLE : ICON_TODAY;
     const label = WS.cycle ? "Background: day/night cycle" : "Background: today's scene";
     bg.title = label + " (tap to switch)"; bg.setAttribute("aria-label", label + ", tap to switch");
@@ -989,7 +993,7 @@ function windowLayout(){
   // Today -> a fresh random default; default -> back to today's scene.
   bg.onclick = async e => {
     e.stopPropagation();
-    WS.cycle = !WS.cycle; store.set("win-bg", WS.cycle ? "cycle" : "today");
+    WS.cycle = !WS.cycle; store.set("win-bg", WS.cycle ? "cycle " + dateKey(new Date()) : "today");
     if(WS.cycle) await pickCycle(true);
     paintBg(); WS.shown = ""; paintScene();
     tip.classList.add("on"); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove("on"), 1800);
