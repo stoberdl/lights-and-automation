@@ -55,7 +55,7 @@ def make(name, spec, look, redo=False):
         else:
             import grade, masks
             d = Image.open(OUT / f"{name}-dusk.png").convert("RGB"); a = grade.grade(d, *masks.build(name, "dusk", True), look, mv, seed); a.save(OUT / f"{name}-{look}.grade.png")
-            a = settle(detail(a, pr, seed, .24 if look == "night" else .34), a, .5); a.save(str(out) + ".part", "PNG"); Path(str(out) + ".part").rename(out); print(time.strftime("%H:%M"), "painted", name, look, f"{time.time() - t:.0f} s", flush=True); return
+            a = settle(detail(a, pr, seed, spec.get("nb", .24) if look == "night" else .34), a, .5); a.save(str(out) + ".part", "PNG"); Path(str(out) + ".part").rename(out); print(time.strftime("%H:%M"), "painted", name, look, f"{time.time() - t:.0f} s", flush=True); return
     a = detail(a, pr, seed); a.save(str(out) + ".part", "PNG"); Path(str(out) + ".part").rename(out); print(time.strftime("%H:%M"), "painted", name, look, f"{time.time() - t:.0f} s", flush=True)
 if __name__ == "__main__":
     S = json.loads((HERE / "scenes.json").read_text()); a = sys.argv[1:]
