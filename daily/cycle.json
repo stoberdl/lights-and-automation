@@ -1438,16 +1438,14 @@
           "scene": {
             "file": "scenes/christmas-eve-rooftops.js",
             "fn": "christmasEveRooftopsArt",
-            "opts": {},
-            "loop": "christmas-eve-village"
+            "opts": {}
           },
           "night": {
             "file": "scenes/christmas-eve-rooftops.js",
             "fn": "christmasEveRooftopsArt",
             "opts": {
               "time": "night"
-            },
-            "loop": "christmas-eve-village"
+            }
           },
           "fx": [],
           "nightFx": []
@@ -1730,16 +1728,14 @@
           "scene": {
             "file": "scenes/christmas-eve-rooftops.js",
             "fn": "christmasEveRooftopsArt",
-            "opts": {},
-            "loop": "christmas-eve-village"
+            "opts": {}
           },
           "night": {
             "file": "scenes/christmas-eve-rooftops.js",
             "fn": "christmasEveRooftopsArt",
             "opts": {
               "time": "night"
-            },
-            "loop": "christmas-eve-village"
+            }
           },
           "fx": [],
           "nightFx": []
@@ -2096,28 +2092,6 @@
             "loop": "christmas-morning-room",
             "v": 1797924151,
             "indoor": true
-          },
-          "fx": [],
-          "nightFx": []
-        },
-        {
-          "id": "anime-christmas-eve-village",
-          "name": "Christmas eve village",
-          "scene": {
-            "file": "scenes/christmas-eve-rooftops.js",
-            "fn": "christmasEveRooftopsArt",
-            "opts": {},
-            "loop": "christmas-eve-village",
-            "v": 1797958175
-          },
-          "night": {
-            "file": "scenes/christmas-eve-rooftops.js",
-            "fn": "christmasEveRooftopsArt",
-            "opts": {
-              "time": "night"
-            },
-            "loop": "christmas-eve-village",
-            "v": 1797958175
           },
           "fx": [],
           "nightFx": []

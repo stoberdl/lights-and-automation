@@ -21,14 +21,6 @@ def grade(im, sky, glow, near, look, cfg, seed=7):
         n = L / max(.2, np.percentile(L[sky < .5], 97)) if (sky < .5).any() else L; n = np.clip(n, 0, 1.2) ** 1.05
         moon = np.stack([n * .34, n * .46, n * .72], -1) + np.array([.012, .022, .055], np.float32); own = f / (L[..., None] + .04) * n[..., None] * np.array([.30, .34, .46], np.float32); land = moon * .72 + own * .28
         spill = np.clip(blur(glow, 45) * 1.1 + blur(glow, 130) * .9, 0, .85)[..., None]; land = land + spill * f * np.array([1.0, .74, .42], np.float32) * .85; land = land * (1 - g) + np.clip(f * np.array([1.05, .98, .85], np.float32), 0, 1) * g
-        if cfg.get("windows"):     # light this many windows in the dark walls of a town; the repaint turns them into real ones
-            r = np.random.default_rng(seed); wall = (L < blur(L, 9) - .035) & (sky < .05) & (near > .02) & (near < .5) & (np.arange(720)[:, None] > hz * 720 + 12) & (f[..., 0] > f[..., 2] * .95); ys, xs = np.nonzero(wall); lit = np.zeros_like(L); size = np.zeros_like(L)
-            for i in r.permutation(len(ys)):
-                y, x = ys[i], xs[i]; w = 1.2 + near[y, x] * 14; gap = int(9 + w * 5)
-                if size[max(0, y - gap):y + gap, max(0, x - gap):x + gap].any(): continue
-                size[y, x] = 1; cv2.rectangle(lit, (int(x - w / 2), int(y - w * .7)), (int(x + w / 2), int(y + w * .7)), float(r.uniform(.65, 1)), -1)
-                if size.sum() >= cfg["windows"]: break
-            halo = np.clip(blur(lit, 5) * 1.3 + blur(lit, 16) * 1.4, 0, .6)[..., None]; land = land + halo * np.array([1.0, .52, .16], np.float32) * .55; lit = blur(lit, .7)[..., None]; land = land * (1 - lit) + np.array([1.0, .74, .34], np.float32) * lit
         air = np.broadcast_to(ramp([(0, (.030, .055, .150)), (hz * .6, (.060, .115, .265)), (hz, (.150, .235, .400)), (1, (.150, .235, .400))]), f.shape).copy()
         c = np.clip((noise(seed, 900, 200) - .52) * 3, 0, 1)[..., None] * np.clip(1.25 - np.linspace(0, 1, 720) / hz * .5, 0, 1)[:, None, None]; air = air * (1 - c * .4) + np.array([.20, .28, .43], np.float32) * c * .4
         if cfg.get("moon"):     # [x, y, radius] of a painted moon: keep it, and let it light the air
