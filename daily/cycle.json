@@ -2415,6 +2415,26 @@
           },
           "fx": [],
           "nightFx": []
+        },
+        {
+          "id": "alpine-gondola",
+          "name": "Alpine gondola",
+          "scene": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {},
+            "loop": "alpine-gondola"
+          },
+          "night": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "alpine-gondola"
+          },
+          "fx": [],
+          "nightFx": []
         }
       ]
     },
@@ -2851,6 +2871,26 @@
               "time": "night"
             },
             "loop": "frozen-lake-cabin"
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "alpine-gondola",
+          "name": "Alpine gondola",
+          "scene": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {},
+            "loop": "alpine-gondola"
+          },
+          "night": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "alpine-gondola"
           },
           "fx": [],
           "nightFx": []
