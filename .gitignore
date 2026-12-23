@@ -46,3 +46,20 @@ LINUX_SWAP_CONTEXT.md
 # Local notes and generated day text: can name the home area, stay off the public repo
 TODO.md
 daily/days.json
+
+# Reminders: the user's own text
+reminders.json
+reminders.tmp
+_mock-bar.html
+BAR_CONTEXT.md
+
+# Light-mapping probe: camera frames of the apartment and notes about its rooms. Private.
+lightmap/
+tasks.json
+
+# Painted and drawn backgrounds: the videos and working pictures are large and can be made again
+daily/anime/out/
+daily/anime/redraw-before.txt
+daily/PUSH_HOLD
+daily/PAUSE_SCENES_UNTIL*
+VOICE_PLAN.md

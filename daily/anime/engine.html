@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>anime</title><style>body{margin:0;background:#000}</style><canvas id="c" width="2560" height="720"></canvas>
+<script src="/hifi/engine.js"></script><script src="/hifi/model.js"></script><script>const ORD = 1, FRONT = 2, GLASS_BIT = 4, BULB = 8;</script><script src="/anime/kit.js"></script><script src="/anime/engine.js"></script>
+<script>
+const put = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("cannot load " + src)); document.head.append(s); });
+let legacy = null; function importLegacy(src, o){ legacy = put(src).then(() => { const b = self.SCENE, s = b.setup; self.SCENE = { ...o, legacy: 1, build: b.build, setup: (opts, S) => { const q = s(opts); for(const k in q) if(!(k in S)) S[k] = q[k]; } }; }); }
+async function loadScene(n){ await put("/anime/scenes/" + n + ".js"); if(legacy) await legacy; }
+</script>

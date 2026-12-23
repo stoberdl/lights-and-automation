@@ -44,7 +44,7 @@ right third, and anything structural) with PIL, and for every object ask:
 Write the answers down and fix every "no" before reporting.
 
 Render day and night one at a time with
-`powershell -NoProfile -ExecutionPolicy Bypass -File render.ps1 "scenes\test-<slug>.html[?time=night]" "scenes\_drafts\<slug>-day|night.png"`
+`./render.sh "scenes/test-<slug>.html[?time=night]" "scenes/_drafts/<slug>-day|night.png"`
 (write the test page if missing; copy `scenes\test-covered-bridge-creek.html`
 and keep the `?time=` pass-through). Check against the rules and the autumn
 valley. At most 3 fix rounds. Never delete files; edit only the scene file and
