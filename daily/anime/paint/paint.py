@@ -4,6 +4,9 @@
 paint.py [scene ...]        paint what is missing (all of scenes.json without names), next days first
 paint.py --redo scene look  paint one picture again
 
+Sketches come first (since 2026-12-23): four small ones per scene, ~/paint/drafts/<scene>-<n>.png. Nothing more is
+painted until scenes.json says which one is good ("ok": n), judged with `paint.sh sketches` at real size.
+
 scenes.json: { name: { guide: "svg:<rotation scene>" or "3d:<anime scene>", prompt, day?, dusk?, night?, a?, seed? } }
 Guides come from guides.py (svg) or the first 3D loops (3d). Results: ~/paint/out/<scene>-<look>.png, 2560x720."""
 import json, subprocess, sys, time
@@ -11,12 +14,12 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 sys.path.insert(0, str(Path(__file__).parent)); from sd import paint
-HERE = Path(__file__).resolve().parent; P = Path.home() / "paint"; G = P / "guides"; OUT = P / "out"; OUT.mkdir(exist_ok=True)
-STYLE = "anime background art, painted scenery by a studio background artist, "
+HERE = Path(__file__).resolve().parent; P = Path.home() / "paint"; G = P / "guides"; OUT = P / "out"; OUT.mkdir(exist_ok=True); DR = P / "drafts"; DR.mkdir(exist_ok=True); SEEDS = (11, 23, 37, 58)
+STYLE = "anime background art, painted scenery by a studio background artist, clear simple composition, clean perspective, "
 LOOK = {"dusk": "sunset dusk, violet and pink sky, glowing orange windows, warm lights",
         "night": "deep night, dark blue moonlit sky, glowing orange windows, warm light spilling on the ground",
         "day": "clear bright day, blue sky, soft white clouds, crisp sunlight"}
-NEG = "photo, 3d render, cgi, lowres, blurry, flat colors, people, text, watermark, signature, frame, border, stars, moon, oversaturated"
+NEG = "photo, 3d render, cgi, lowres, blurry, flat colors, people, text, watermark, signature, frame, border, stars, moon, oversaturated, aerial view, crowded rooftops, cluttered, chaotic, crooked buildings, warped lines, scattered debris"
 def arr(im): return np.asarray(im.convert("RGB"), float) / 255
 def img(a): return Image.fromarray((np.clip(a, 0, 1) * 255).round().astype("uint8"))
 def lf(im, r): return arr(im.filter(ImageFilter.GaussianBlur(r))) + .02
@@ -42,12 +45,17 @@ def detail(im, prompt, seed, b=.33):
         if x + TW < 2560: k[-256:] = r[::-1]
         acc[:, x:x + TW] += np.asarray(t, float) * k[None, :, None]; wt[:, x:x + TW] += k[None, :, None]
     return Image.fromarray((acc / wt)[24:-24].round().astype("uint8"))
+def sketch(name, spec, n):
+    """Sketch n of 4, small and quick. 1 and 2 lean on the old scene's layout when there is one, 3 and 4 are free."""
+    g = guides(spec) if n < 3 else {}; pr = STYLE + spec["prompt"] + ", " + spec.get("dusk", LOOK["dusk"]); neg = ", ".join(filter(None, (NEG, spec.get("neg")))); size = (1536, 432); s = SEEDS[n - 1] + spec.get("seed", 0)
+    a = paint(g["dusk"], pr, .72, s, size=size, neg=neg) if g else paint(None, pr + ", wide panorama", 1, s, size=size, neg=neg, steps=10); a.save(DR / f"{name}-{n}.png"); print(time.strftime("%H:%M"), "sketch", name, n, flush=True)
 def make(name, spec, look, redo=False):
     out = OUT / f"{name}-{look}.png"
     if out.exists() and not redo: return
     t = time.time(); seed = spec.get("seed", 7); neg = ", ".join(filter(None, (NEG, spec.get("neg")))); g = guides(spec); pr = STYLE + spec["prompt"] + ", intricate detail, rich texture, " + spec.get(look, LOOK[look]); raw = OUT / f"{name}-master.png"
     if look == "dusk":
-        a = paint(g["dusk"], pr, spec.get("a", .6), seed, size=(2048, 576), neg=neg) if g else paint(None, pr + ", wide panorama", 1, seed, size=(2048, 576), neg=neg, steps=10); a.save(raw)
+        if spec.get("ok"): a = paint(Image.open(DR / f"{name}-{spec['ok']}.png").convert("RGB"), pr, .42, seed, size=(2048, 576), neg=neg)     # the chosen sketch, enlarged and finished
+        else: a = paint(g["dusk"], pr, spec.get("a", .6), seed, size=(2048, 576), neg=neg) if g else paint(None, pr + ", wide panorama", 1, seed, size=(2048, 576), neg=neg, steps=10); a.save(raw)
     else:
         if not raw.exists(): make(name, spec, "dusk", True)
         m = Image.open(raw).convert("RGB"); mv = json.loads((HERE / "moves.json").read_text()).get(name, {})
@@ -64,7 +72,9 @@ if __name__ == "__main__":
     while not done:   # reread the list each time, so scenes added meanwhile get painted too
         done = not (P / "keep-open").exists(); S = json.loads((HERE / "scenes.json").read_text())
         plan = json.loads((HERE.parent / "plan.json").read_text()); now = time.strftime("%Y-%m-%d"); soon = [n for d, n in sorted(plan.items()) if d >= now and n in S]
-        for n in a or [*soon, *(n for n in S if n not in soon)]:
+        todo = a or [*soon, *(n for n in S if n not in soon)]
+        for n in todo:
+            if not S[n].get("ok") and not (OUT / f"{n}-dusk.png").exists(): continue     # no sketch chosen yet
             for l in ("dusk", "night", "day"):
                 if l != "dusk" and n not in json.loads((HERE / "moves.json").read_text()): continue     # first say where its horizon, smoke and lamps are
                 if not (OUT / f"{n}-{l}.png").exists():
@@ -74,3 +84,12 @@ if __name__ == "__main__":
                     break
             else: continue
             break
+        else:     # nothing to finish: sketch ahead, one at a time
+            for n in todo:
+                k = next((k for k in (1, 2, 3, 4) if not (DR / f"{n}-{k}.png").exists()), None)
+                if S[n].get("ok") or (OUT / f"{n}-dusk.png").exists() or not k: continue
+                done = False
+                try: sketch(n, S[n], k)
+                except Exception as e: print("FAILED", n, "sketch", repr(e)[:300], flush=True); time.sleep(20)
+                break
+            else: time.sleep(20 if not done else 0)
