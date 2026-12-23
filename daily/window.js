@@ -104,9 +104,41 @@ html.win #toast{z-index:200}
 .w-side{padding-top:14px}
 .w-cond{font-size:40px;font-weight:500}
 .w-hl{font-size:24px;opacity:.88;margin-top:4px}
-.w-dry{display:inline-flex;gap:10px;align-items:center;margin-top:14px;font-size:22px;padding:8px 18px;
+/* 2026-12-15: the two pills share one row, so they line up */
+.w-pills{display:flex;gap:12px;margin-top:14px;align-items:center}
+.w-pills:has(> .w-dry:empty):has(> .w-next:empty){display:none}
+.w-dry{display:inline-flex;gap:10px;align-items:center;margin:0;font-size:22px;padding:8px 18px;
   border-radius:22px;background:rgba(14,20,34,.4)}
 .w-dry:empty{display:none}
+/* 2026-11-13: the next few hours under H/L, and when the lights change next */
+.w-hr{display:flex;gap:6px;margin-top:10px;width:max-content;padding:5px 8px;border-radius:16px;background:rgba(14,20,34,.32)}
+.w-hr:empty{display:none}
+.w-hr div{display:flex;flex-direction:column;align-items:center;min-width:56px;font-size:16px;opacity:.85;line-height:1.25}
+.w-hr b{font-size:20px;font-weight:600;opacity:1}
+.w-hr .wet b{color:#9fd8ff}
+.w-next{display:inline-flex;gap:10px;align-items:center;margin:0;font-size:22px;padding:8px 18px;
+  border-radius:22px;background:rgba(14,20,34,.4)}
+.w-next:empty{display:none}
+/* reminders: bottom left, unless the rain card or the player needs that corner */
+.w-rem{position:absolute;left:64px;bottom:44px;width:700px;padding:16px 22px 10px}
+.w-rem[hidden]{display:none}
+.w-rem .hd{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:600;letter-spacing:.14em;opacity:.8}
+.w-rem .hd span{display:inline-flex;gap:8px;align-items:center}
+.w-rem .hd small{letter-spacing:0;font-weight:400;font-size:17px;opacity:.85}
+.w-rem .r{display:grid;grid-template-columns:150px 1fr 48px;align-items:center;gap:12px;padding:8px 0;font-size:23px;
+  border-top:1px solid rgba(255,255,255,.12)}
+.w-rem .r:first-of-type{border-top:0}
+.w-rem .r .t{font-weight:600;font-variant-numeric:tabular-nums}
+.w-rem .r .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w-rem .r.due .t{color:#ffc56b}
+.w-rem .r.missed .t{color:#ff9a8a}
+.w-rem .r .x{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
+.w-rem .none{font-size:21px;opacity:.7;padding:8px 0 6px}
+.w-chips span.rem{background:rgba(255,160,40,.5);box-shadow:inset 0 0 0 1px rgba(255,200,120,.6)}
+.w-chips span.rem.due{background:rgba(255,140,20,.8)}
+html.win-narrow .w-rem{width:440px}
+html.win-narrow .w-rem .r{grid-template-columns:120px 1fr 44px}
+html.win-tall .w-rem{width:auto}
 /* food and weight: one small line beside the clock */
 .w-top{display:flex;align-items:center;gap:22px}
 .w-food{display:inline-flex;align-items:center;gap:12px;font-size:20px;font-weight:500;padding:5px 16px;
@@ -119,6 +151,13 @@ html.win #toast{z-index:200}
 .w-food .wt{font-weight:600}
 .w-food .burn{color:#ffa45c;font-weight:600}.w-food .burn .g{color:inherit;font-weight:500}
 .w-food .wt.down{color:#7ee49a}.w-food .wt.up{color:#ff8a7a}.w-food .wt.flat{opacity:.7}
+/* trash night (2026-12-20): from 19:00 a red pulse covers the bar and stays until tapped; louder than the food nudge */
+.w-trash{position:absolute;inset:0;z-index:62;display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;cursor:pointer;
+  background:rgba(60,0,0,.55);animation:w-trash .6s ease-in-out infinite alternate}
+.w-trash.on{display:flex}
+.w-trash b{font:800 64px Outfit,"Segoe UI",sans-serif;color:#fff;padding:22px 52px;border-radius:30px;background:rgba(190,20,20,.92);box-shadow:0 10px 60px rgba(0,0,0,.6)}
+.w-trash small{font:600 22px Outfit,"Segoe UI",sans-serif;color:#fff;opacity:.85}
+@keyframes w-trash{from{box-shadow:inset 0 0 60px 20px rgba(255,40,40,.35)}to{box-shadow:inset 0 0 200px 80px rgba(255,40,40,.95)}}
 /* the evening nudge: a pulse over the whole bar until enough is logged */
 .w-nag{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
   pointer-events:none;opacity:0;box-shadow:inset 0 0 0 0 rgba(255,140,40,0);transition:opacity .25s}
@@ -149,7 +188,7 @@ html.win #toast{z-index:200}
   background-size:var(--art-size, cover);background-position:var(--art-pos, center);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 12px 30px rgba(0,0,0,.4);transition:none}
 .w-player.has-art::before{content:"";position:absolute;inset:0;z-index:0;
-  background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 42%,rgba(0,0,0,.82) 100%)}
+  background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.64) 26%,rgba(0,0,0,.86) 100%)}
 .w-player > *{position:relative;z-index:1}
 .w-player.has-art .media-art{display:none}
 .w-player.has-art .media{text-shadow:0 2px 10px rgba(0,0,0,.7)}
@@ -214,15 +253,26 @@ html.win #toast{z-index:200}
 .w-dock .qb{flex:none!important}
 .w-dock .qb{width:150px!important;height:128px!important;min-height:0!important;border-radius:22px!important;
   overflow:hidden;position:relative;padding:0!important;margin:0!important;border:0;cursor:pointer;flex:none}
-.w-dock .qb .nm2{position:absolute;left:14px;bottom:10px;font-size:22px;font-weight:600;color:#fff;
-  text-shadow:0 2px 8px rgba(0,0,0,.65);z-index:2}
-.w-dock .qb .qstar{position:absolute;top:8px;right:10px;font-size:22px;z-index:2;color:#fff;
+.w-dock .qb .nm2{position:absolute;left:0;right:0;bottom:0;width:auto;padding:26px 12px 10px;text-align:left;
+  font-size:22px;font-weight:600;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.65);z-index:2}
+/* 2026-11-29: stars were faint 30px marks nobody could find or hit on the touch bar. */
+.w-dock .qb .qstar{position:absolute;top:6px;right:6px;width:48px;height:48px;display:grid;place-items:center;
+  font-size:28px;z-index:2;color:#fff;border-radius:50%;background:rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.55);
   text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.w-dock .qb .qstar.on{color:#ffd24a;border-color:rgba(255,210,74,.8)}
 .w-dock .qb .hero-art{position:absolute;inset:0}
+.w-dock .qempty{width:312px;height:128px;border-radius:22px;border:2px dashed rgba(255,255,255,.45);background:rgba(255,255,255,.08);
+  color:#fff;font:600 22px Outfit,"Segoe UI",sans-serif;cursor:pointer;padding:0 18px}
 .w-side2{display:flex;flex-direction:column;justify-content:space-between;width:330px;gap:10px;flex:none}
 .w-master{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:18px;background:rgba(255,255,255,.1)}
 .w-master .qa-k{font-size:15px;letter-spacing:.14em;font-weight:600;opacity:.8}
 .w-master input{flex:1;min-width:0;accent-color:#fff;height:30px}
+/* 2026-12-15: the fill follows the level (was blue even at "off"); same shape as the volume slider */
+html.win #q-master{appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;margin:0;height:44px}
+html.win #q-master::-webkit-slider-runnable-track{height:12px;border-radius:99px;border:0;
+  background:linear-gradient(90deg,#fff var(--fill,100%),rgba(255,255,255,.25) var(--fill,100%))}
+html.win #q-master::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:32px;height:32px;margin-top:-10px;
+  border-radius:50%;background:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.5)}
 .w-master .qa-v{font-size:22px;font-weight:600;width:62px;text-align:right}
 .w-more{position:relative}
 .w-more .row{display:flex;gap:8px;margin:0!important;align-items:center}
@@ -243,9 +293,9 @@ html.win #toast{z-index:200}
 .w-ask svg{width:52px;height:52px}
 .w-ask.rec{background:#ff5b5b;color:#fff}
 .w-menu{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:0;
-  background:rgba(14,20,34,.35);color:#fff;font-size:22px;cursor:pointer;opacity:.55}
+  background:rgba(14,20,34,.6);color:#fff;font-size:22px;cursor:pointer}
 .w-bgmode{position:absolute;right:8px;top:60px;width:44px;height:44px;border-radius:50%;border:0;padding:0;
-  background:rgba(14,20,34,.35);color:#fff;cursor:pointer;opacity:.55;display:grid;place-items:center}
+  background:rgba(14,20,34,.6);color:#fff;cursor:pointer;display:grid;place-items:center}
 .w-bgmode svg{width:24px;height:24px}
 .w-bgmode:hover,.w-menu:hover{opacity:.9}
 .w-bgtip{position:absolute;right:60px;top:66px;z-index:5;font-size:18px;padding:5px 12px;border-radius:14px;
@@ -254,6 +304,10 @@ html.win #toast{z-index:200}
 .w-tmr{position:absolute;right:8px;top:112px;width:44px;height:44px;border-radius:50%;border:0;padding:0;
   background:rgba(14,20,34,.35);color:#fff;cursor:pointer;opacity:.55;font:600 15px Outfit,"Segoe UI",sans-serif}
 .w-tmr:hover{opacity:.9}.w-tmr[hidden]{display:none}
+/* Upload: opens the LAN drop page (links, .torrent files, files to Share) in a new tab. 2026-11-23, user asked. */
+.w-up{position:absolute;right:8px;top:164px;width:44px;height:44px;border-radius:50%;border:0;padding:0;
+  background:rgba(14,20,34,.35);color:#fff;cursor:pointer;opacity:.55;display:grid;place-items:center;text-decoration:none}
+.w-up svg{width:24px;height:24px}.w-up:hover{opacity:.9}
 .w-timer{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:600;padding:5px 16px;border-radius:20px;
   background:rgba(14,20,34,.45);color:#9fd4ff;cursor:pointer;font-variant-numeric:tabular-nums}
 .w-timer[hidden]{display:none}
@@ -298,9 +352,9 @@ html.win #toast{z-index:200}
 @keyframes w-tile{from{opacity:0;transform:translateY(22px) scale(.92)}to{opacity:1;transform:none}}
 .w-pt svg{position:absolute;inset:0;width:100%;height:100%}
 .w-pt .nm{position:absolute;left:12px;bottom:9px;font-size:21px;font-weight:600;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7);z-index:2}
-.w-pt .st{position:absolute;right:8px;top:6px;width:34px;height:34px;display:grid;place-items:center;font-size:20px;z-index:2;
-  color:#fff;border-radius:50%;background:rgba(0,0,0,.28);opacity:.75}
-.w-pt .st.on{color:#ffd24a;opacity:1}
+.w-pt .st{position:absolute;right:6px;top:6px;width:52px;height:52px;display:grid;place-items:center;font-size:30px;z-index:2;
+  color:#fff;border-radius:50%;background:rgba(0,0,0,.5);border:1.5px solid rgba(255,255,255,.55);opacity:1}
+.w-pt .st.on{color:#ffd24a;border-color:rgba(255,210,74,.8)}
 .w-pt.busy::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.25);z-index:3}
 @media (prefers-reduced-motion:reduce){.w-pop.open,.w-pop.closing,.w-pt{animation:none}}
 
@@ -322,7 +376,7 @@ html.win #toast{z-index:200}
 /* ---- a board narrower than the bar: a phone on its side (see fit) */
 html.win-narrow .w-today{max-width:none;left:640px}
 html.win-narrow .w-title{font-size:64px}
-html.win-narrow .w-dock .qb:nth-child(n+5){display:none!important}
+html.win-narrow #w-quick{min-width:0;flex:0 1 auto;overflow-x:auto}
 html.win-narrow .w-dock .qb{width:118px!important;height:112px!important}
 html.win-narrow .w-side2{width:280px}
 html.win-narrow .w-player{width:440px}
@@ -337,6 +391,7 @@ html.win-narrow .w-menu,html.win-narrow .w-bgmode,html.win-narrow .w-tmr{width:6
 html.win-narrow .w-menu{top:12px;font-size:28px}
 html.win-narrow .w-bgmode{top:84px}
 html.win-narrow .w-tmr{top:156px;font-size:19px}
+html.win-narrow .w-up{width:62px;height:62px;right:10px;opacity:.75;top:228px}
 html.win-narrow .w-bgtip{right:84px;top:100px}
 html.win-narrow .w-today,html.win-narrow .w-con{right:90px}
 
@@ -373,6 +428,8 @@ html.win-tall .w-menu{top:calc(env(safe-area-inset-top,0px) / var(--k,1) + 30px)
 html.win-tall .w-bgmode{top:calc(env(safe-area-inset-top,0px) / var(--k,1) + 108px)}
 html.win-tall .w-bgmode svg{width:34px;height:34px}
 html.win-tall .w-tmr{top:calc(env(safe-area-inset-top,0px) / var(--k,1) + 186px);font-size:20px}
+html.win-tall .w-up{width:66px;height:66px;right:22px;opacity:.8;top:calc(env(safe-area-inset-top,0px) / var(--k,1) + 264px)}
+html.win-tall .w-up svg{width:34px;height:34px}
 html.win-tall .w-bgtip{right:100px;top:calc(env(safe-area-inset-top,0px) / var(--k,1) + 124px)}
 html.win-tall .w-pop{left:18px;right:18px;width:auto;overflow-y:auto;
   top:calc(env(safe-area-inset-top,0px) / var(--k,1) + 18px);bottom:calc(env(safe-area-inset-bottom,0px) / var(--k,1) + 18px)}
@@ -380,6 +437,43 @@ html.win-tall .w-pop-h span{display:block;margin:4px 0 0}
 html.win-tall .w-pop-grid{grid-template-columns:repeat(3,1fr);gap:12px}
 html.win-tall .w-pt{width:auto;height:112px}
 html.win-tall .w-close{width:60px;height:60px;font-size:26px}
+/* ---- Layout B, planner column (2026-12-15, apartment-bar handoff). Bar only: html.wb is set by fit()
+   for ?view=bar at full width. Player bottom-left, dock moved left, to-do panel bottom-right. */
+html.wb .w-player,html.wb .win-stage.has-cast .w-player{top:auto;bottom:44px;transition:none}
+html.wb .w-dock{right:488px}
+html.wb .w-dock .quick:has(> .qb:nth-child(6)) .qb{width:142px!important}
+html.wb .w-con{right:488px}
+html.wb .w-pop{right:488px;max-height:496px;overflow-y:auto}
+html.wb .w-today.slim{right:504px;width:500px;max-width:500px}
+html.wb .w-today.slim .w-title{font-size:var(--slim-title,56px)}
+html.wb .w-today.slim .w-detail{font-size:24px}
+.w-todo{display:none;position:absolute;right:64px;bottom:44px;width:400px;box-sizing:border-box;padding:18px 22px 14px;
+  flex-direction:column;gap:8px;background:rgba(14,20,34,.62)}
+html.wb .w-todo,html.win-tall .w-todo{display:flex}
+html.win-tall .w-todo{width:auto}
+.w-todo.full{top:40px}
+.w-todo .hd{display:flex;align-items:center;gap:14px;height:60px;flex:none}
+.w-todo h2{margin:0;font:600 28px Outfit,"Segoe UI",sans-serif;color:#fff;text-transform:none;letter-spacing:0;opacity:1}
+.w-todo .n{font-size:22px;color:#d5dcea;flex:1}
+.w-todo .add{width:60px;height:60px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.13);color:#fff;
+  display:grid;place-items:center;flex:none;cursor:pointer}
+.w-todo .rows{display:flex;flex-direction:column;min-height:0}
+.w-todo.all .rows{overflow-y:auto;flex:1}
+.w-todo .r{display:flex;align-items:center;gap:16px;width:100%;height:72px;border:0;border-top:1px solid rgba(255,255,255,.14);
+  background:transparent;color:#fff;padding:0;text-align:left;font:500 24px Outfit,"Segoe UI",sans-serif;cursor:pointer;flex:none}
+.w-todo.h88 .r{height:88px}.w-todo.h76 .r{height:76px}
+.w-todo .ck{width:38px;height:38px;box-sizing:border-box;border-radius:50%;border:2.5px solid rgba(255,255,255,.8);
+  display:grid;place-items:center;flex:none;color:transparent}
+.w-todo .r.rem .ck{border-style:dashed}
+.w-todo .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-todo .dt{flex:none;font-size:22px;color:#d5dcea}
+.w-todo .dt.today{color:#ffd08a}.w-todo .dt.late{color:#ff9a8a}
+.w-todo .r.done .tx{text-decoration:line-through;opacity:.6}
+.w-todo .r.done .ck{background:#8fe3a1;border-color:#8fe3a1;color:#141a26}
+.w-todo .undo{flex:none;font-size:20px;font-weight:600;padding:8px 16px;border-radius:14px;background:rgba(255,255,255,.2)}
+.w-todo .r.more{justify-content:center;color:#d5dcea;font-weight:600}
+.w-todo .none{display:flex;align-items:center;height:72px;font-size:24px;color:#d5dcea;border-top:1px solid rgba(255,255,255,.14)}
+.w-todo .note{font-size:18px;color:#ffd08a;flex:none}
 /* iPhone Safari cannot go fullscreen; a Home Screen icon can. Said once. */
 .w-a2hs{display:flex;gap:16px;align-items:center;padding:16px 18px;font-size:22px;line-height:1.3}
 .w-a2hs[hidden],html:not(.win-tall) .w-a2hs{display:none!important}
@@ -391,6 +485,10 @@ html.win-tall .w-close{width:60px;height:60px;font-size:26px}
 /* ------------------------------------------------------------ small bits */
 // index.html declares its state as a top-level `const S`, which is a global
 // binding but not a property of window - so it is read by name, guarded.
+// ?view=bar (and its old name ?view=window): the Xeneon strip. ?view=phone keeps the timer and Upload.
+const VIEW = new URLSearchParams(location.search).get("view") || "";
+const BAR = VIEW === "bar" || VIEW === "window";
+const WB = () => document.documentElement.classList.contains("wb");
 const ST = () => (typeof S !== "undefined" ? S : {});
 const q = s => document.querySelector(s);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; };
@@ -409,7 +507,7 @@ const ICON = {
 
 /* ---------------------------------------------------------------- scenes */
 const TEXT = {};
-const getText = u => TEXT[u] || (TEXT[u] = fetch(u, {cache: "no-store"}).then(r => r.ok ? r.text() : Promise.reject(new Error(u + " " + r.status))));
+const getText = u => TEXT[u] || (TEXT[u] = fetch(u, {cache: "no-store"}).then(r => r.ok ? r.text() : Promise.reject(new Error(u + " " + r.status))).catch(e => { delete TEXT[u]; throw e; }));   // a failed load is tried again next time
 async function sceneFn(spec){
   const code = await getText("/daily/" + spec.file);
   const helpers = await getText("/daily/reference/scene-helpers.js");
@@ -421,6 +519,12 @@ const BUILT = {};
 async function buildScene(spec){
   const key = JSON.stringify(spec);
   if(BUILT[key]) return BUILT[key];
+  // A pre-rendered scene (daily/hifi): pictures instead of drawing code.
+  if(spec.layers){
+    const out = {};
+    for(const part of ["sky", "clouds", "land"]) out[part] = `/daily/${spec.layers}-${part}.webp`;
+    return (BUILT[key] = out);
+  }
   const f = await sceneFn(spec);
   const out = {};
   for(const part of ["sky", "clouds", "land"]) out[part] = svgURL(f({...(spec.opts || {}), part}));
@@ -428,28 +532,77 @@ async function buildScene(spec){
 }
 
 /* ------------------------------------------------------------------ state */
-const WS = { day: null, key: "", shown: "", fx: [], mode: "clear", night: false, cycle: store.get("win-bg") === "cycle" };
+const WS = { day: null, key: "", shown: "", fx: [], mode: "clear", night: false, cycle: false };
+/* The background button lasts for the day it was tapped; each new day starts on its own scene. */
+const bgCycle = () => store.get("win-bg") === "cycle " + dateKey(new Date());
 
 async function loadDay(){
   const key = dateKey(new Date());
   let days = {};
-  try { days = await (await fetch("/daily/days.json", {cache: "no-store"})).json(); } catch {}
+  try { days = await (await fetch("/daily/days.json", {cache: "no-store"})).json(); }
+  catch { if(WS.day) return; }                       // server away for a moment: keep the picture, the 3 s tick asks again
   WS.day = Object.assign({}, FALLBACK, days[key] || {});
+  if(WS.key && WS.key !== key){ WS.cycle = false; if(WS.paintBg) WS.paintBg(); }
   WS.key = key; WS.shown = "";
   await pickCycle(false);
   paintToday();
   await paintScene();
+}
+/* A layered scene (daily/hifi): light plates mixed on a canvas, so it moves. If WebGL or a file is
+   missing this returns false and the scene's drawn version (spec.file) is used instead. */
+let LIVE = null;
+/* An anime loop (daily/anime): a seamless video for each light, day, dusk and night. Dusk runs from 75
+   minutes before sunset to 20 after. */
+function lookNow(){
+  const m = (ST().wx || {}).mins;
+  if(typeof m === "number" && m <= 75 && m > -20) return "dusk";
+  return ST().mood === "night" ? "night" : "day";
+}
+async function showLoop(name){
+  for(let i = 0; i < 40 && !ST().wx; i++) await new Promise(r => setTimeout(r, 150));   // the light is not known in the first moments
+  const look = lookNow(), alt = look === "dusk" ? [ST().mood === "night" ? "night" : "day"] : ["dusk"];
+  let r; for(const k of [look, ...alt]){ r = await fetch(`/daily/scenes/anime/${name}-${k}.webm.json`); if(r.ok) break; }
+  if(!r.ok) throw new Error("no loop for " + name);
+  const url = URL.createObjectURL(new Blob([await r.arrayBuffer()], {type: "video/webm"}));
+  const c = el("video", "wl"); Object.assign(c, {muted: true, loop: true, playsInline: true, autoplay: true, disablePictureInPicture: true, src: url});
+  c.style.cssText = "opacity:0;object-fit:cover;pointer-events:none;transition:opacity 1.2s ease,filter 1.5s ease";
+  q("#wl-land").after(c);
+  const kick = setInterval(() => { if(c.paused) c.play().catch(() => {}); }, 5000);
+  const stop = () => { clearInterval(kick); c.pause(); c.removeAttribute("src"); c.load(); URL.revokeObjectURL(url); };
+  c.defaultPlaybackRate = c.playbackRate = .5;   // calm: this is a background
+  try { await new Promise((ok, no) => { c.oncanplay = ok; c.onerror = () => no(new Error("cannot play")); setTimeout(() => no(new Error("too slow")), 30000); }); await c.play(); }
+  catch(e){ stop(); c.remove(); throw e; }
+  return {c, run: {stop}};
+}
+async function showLive(spec){
+  const want = WS.shown, old = LIVE; let next = null;
+  if(spec.loop) try { next = await showLoop(spec.loop); } catch(e){ console.warn("anime loop failed, drawing the scene instead", e); }
+  if(!next && spec.live) try {
+    if(!window.HifiLive) await new Promise((ok, no) => { const s = el("script"); s.src = "/daily/scenes/hifi/player.js"; s.onload = ok; s.onerror = () => no(new Error("player.js")); document.head.append(s); });
+    const c = el("canvas", "wl"); c.style.opacity = 0; c.style.transition = "opacity 1.2s ease, filter 1.5s ease";
+    q("#wl-land").after(c);
+    try { next = { c, run: await window.HifiLive(c, "/daily/" + spec.live) }; } catch(e){ c.remove(); throw e; }
+  } catch(e){ console.warn("live scene failed, drawing it instead", e); }
+  if(WS.shown !== want){ if(next){ next.run.stop(); next.c.remove(); } return null; }
+  LIVE = next;
+  if(next){ next.c.style.filter = q("#wl-land").style.filter; requestAnimationFrame(() => { next.c.style.opacity = 1; }); }
+  if(old) setTimeout(() => { old.run.stop(); old.c.remove(); }, next ? 1300 : 0);
+  return !!next;
 }
 async function paintScene(){
   if(!WS.day) return;
   const d = WS.cycle ? CYCLE : WS.day;               // the headline stays; only the picture changes
   const night = ST().mood === "night";
   const spec = d.art ? {art: d.art} : (night && d.night) ? d.night : d.scene;
-  const want = JSON.stringify(spec) + "|" + night;
+  const want = JSON.stringify(spec) + "|" + night + (spec.loop ? lookNow() : "");
   if(WS.shown === want) return;
-  WS.shown = want; WS.night = night;
+  WS.shown = want; WS.night = night; WS.indoor = !!spec.indoor;
   const art = q("#wl-art");
-  if(spec.art){
+  const live = await showLive(spec);
+  if(live === null) return;                          // another scene took over while this one loaded
+  if(live){
+    art.hidden = true; [art, "#wl-sky", "#wl-clouds", "#wl-land"].forEach(s => (s === art ? art : q(s)).removeAttribute("src"));
+  } else if(spec.art){
     art.hidden = false; art.src = "/daily/" + spec.art; art.style.objectPosition = d.focus || "center";
     ["#wl-sky", "#wl-clouds", "#wl-land"].forEach(s => q(s).removeAttribute("src"));
   } else {
@@ -499,20 +652,33 @@ function paintWeather(){
   q("#w-cond").textContent = word;
   const rows = (S_.fc || []).filter(r => r && r.temperature != null && new Date(r.time).toDateString() === now.toDateString());
   const bits = [];
-  if(rows.length > 1){ const t = rows.map(r => Math.round(r.temperature)); bits.push(`H ${Math.max(...t)}° · L ${Math.min(...t)}°`); }
+  // The hourly rows only run forward from now, so on their own the evening loses the day's real high.
+  const day = S_.fcDay || {}, t = rows.map(r => r.temperature).concat([day.high, day.low].filter(v => typeof v === "number")).map(Math.round);
+  if(t.length > 1) bits.push(`H ${Math.max(...t)}° · L ${Math.min(...t)}°`);
   if(typeof wx.mins === "number" && wx.mins > 0) bits.push("Sunset " + hm(new Date(now.getTime() + wx.mins * 60000)));
   q("#w-hl").textContent = bits.join(" · ");
 
   const mm = (c && Array.isArray(c.minutes)) ? c.minutes : [];
   const due = mm.some(b => b.mm >= 0.1) || (c && /starting|stopping|thunder|alert/.test(c.kind || ""));
   const card = q("#w-cast");
-  if(due){
+  // Layout B: the player owns the bottom-left corner, so while it plays the rain news rides in the pill row.
+  const pill = due && WB() && !q("#w-player").hidden;
+  if(pill){
+    card.hidden = true;
+    if(q("#win-stage").classList.contains("has-cast")){ q("#win-stage").classList.remove("has-cast"); setTimeout(frameArt, 0); }
+    const fam = family(c.kind === "thunder" ? "thunder" : wx.cond);
+    const ico = (c.kind === "alert" || fam === "storm" ? ICON.bolt : fam === "snow" ? ICON.snow : ICON.drop).replace('width="30" height="30"', 'width="22" height="22"');
+    const h = `${ico} ${escH(c.headline)}`;
+    if(q("#w-dry").innerHTML !== h) q("#w-dry").innerHTML = h;
+  } else if(due){
     const fam = family(c.kind === "thunder" ? "thunder" : wx.cond);
     const ico = c.kind === "alert" || fam === "storm" ? ICON.bolt : fam === "snow" ? ICON.snow : ICON.drop;
     card.innerHTML = `<div class="h">${ico}${escH(c.headline)}</div><div class="d">${escH(c.detail || "")}</div>${chart(c, fam === "snow" ? "#ffffff" : "#9fd8ff")}`;
     card.hidden = false;
     q("#w-dry").innerHTML = "";
-    if(!q("#win-stage").classList.contains("has-cast")){ q("#win-stage").classList.add("has-cast"); FRAME.url = ""; setTimeout(frameArt, 0); }
+    if(WB()){ const dl = q("#w-dock").offsetLeft; card.style.width = Math.min(720, dl - 80) + "px"; }
+    else card.style.width = "";
+    if(!WB() && !q("#win-stage").classList.contains("has-cast")){ q("#win-stage").classList.add("has-cast"); FRAME.url = ""; setTimeout(frameArt, 0); }
   } else {
     card.hidden = true;
     if(q("#win-stage").classList.contains("has-cast")){ q("#win-stage").classList.remove("has-cast"); setTimeout(frameArt, 0); }
@@ -522,12 +688,14 @@ function paintWeather(){
   // The animated layer follows the sky the page already decided on.
   let mode = family(wx.cond);
   if(c && c.kind === "thunder") mode = "storm";
+  if(WS.indoor) mode = "clear";                      // no rain or snow inside a room
   if(mode !== WS.mode){ WS.mode = mode; resetFx(); }
   const dim = { clear: "none", fog: "brightness(.92) saturate(.7) contrast(.9)", rain: "brightness(.74) saturate(.72)",
                 snow: "brightness(.9) saturate(.55)", storm: "brightness(.55) saturate(.6) contrast(1.05)" }[mode];
   const night = WS.graded ? " brightness(.42) saturate(.65) hue-rotate(-12deg)" : "";
   const f = (dim === "none" ? "" : dim) + night || "none";
   ["#wl-sky", "#wl-land", "#wl-clouds", "#wl-art"].forEach(s => q(s).style.filter = f);
+  if(LIVE) LIVE.c.style.filter = f;
   q("#wl-tint").style.background = {
     clear: WS.graded ? "rgba(10,20,60,.28)" : "transparent",
     fog: "linear-gradient(180deg,rgba(220,225,232,.25),rgba(220,225,232,.12))",
@@ -604,6 +772,10 @@ function makeBolt(){ let x = R(700, 1900), y = 0; const pts = [[x, y]], br = [];
     if(Math.random() < .12){ let bx = x, by = y; const b = [[bx, by]]; for(let k = 0; k < 5; k++){ bx += R(-40, 40); by += R(15, 30); b.push([bx, by]); } br.push(b); } }
   return {pts, br, t: 0}; }
 function step(dt){
+  // Nothing falling and no storm: leave the empty canvas alone instead of wiping it 60 times a second.
+  const idle = !FX.parts.length && !FX.splashes.length && WS.mode !== "storm" && !has("aurora");
+  if(idle && FX.idle) return;
+  FX.idle = idle;
   FX.T += dt; const T = FX.T, m = WS.mode, wind = m === "storm" ? .22 : .12;
   g.clearRect(0, 0, W, H);
   if(m === "storm"){
@@ -725,7 +897,7 @@ async function themeList(){
     const r = await fetch("/api/lightd/themes", {cache: "no-store"}), j = await r.json();
     const list = Array.isArray(j) ? j : (j.themes || []);
     THEMES = list.map(t => ({id: t.id, name: t.name || t.id})).sort((a, b) => a.name.localeCompare(b.name));
-  } catch { THEMES = []; }
+  } catch { return []; }        // not kept: the next tap asks again
   return THEMES;
 }
 const favList = () => { try { return typeof favs === "function" ? favs() : []; } catch { return []; } };
@@ -774,7 +946,7 @@ function setTall(on){
   let flow = q("#w-flow");
   if(!flow){ flow = el("div"); flow.id = "w-flow"; q("#wl-box").after(flow); }
   // Order matters only upright: it is the reading order of the column.
-  const ids = ["w-wx", "w-con", "w-today", "w-sp", "w-a2hs", "w-player", "w-cast", "w-dock"];
+  const ids = ["w-wx", "w-con", "w-today", "w-todo", "w-sp", "w-a2hs", "w-player", "w-cast", "w-rem", "w-dock"];
   if(!q("#w-sp")){ const sp = el("div", "w-sp"); sp.id = "w-sp"; flow.append(sp); }
   for(const id of ids){
     const n = id === "w-wx" ? q(".w-wx") : q("#" + id); if(!n) continue;
@@ -790,6 +962,7 @@ function fit(){
   const k = Math.min(vw / sw, vh / sh);
   setTall(tall);
   document.documentElement.classList.toggle("win-narrow", !tall && sw < 2200);
+  document.documentElement.classList.toggle("wb", BAR && !tall && sw >= 2200);
   st.style.width = sw + "px"; st.style.height = sh + "px";
   st.style.setProperty("--k", k);
   st.style.transform = `translate(${(vw - sw * k) / 2}px,${(vh - sh * k) / 2}px) scale(${k})`;
@@ -815,12 +988,14 @@ function windowLayout(){
     <canvas class="wl" id="wl-fx" width="${W}" height="${H}"></canvas>
     <div class="wl wl-shade"></div></div>
     <div class="w-wx ts">
-      <div class="w-top"><div class="w-clock" id="w-clock"></div><div class="w-food" id="w-food" hidden></div><div class="w-timer" id="w-timer" hidden></div></div>
+      <div class="w-top"><div class="w-clock" id="w-clock"></div><div class="w-food" id="w-food" hidden></div>${BAR ? "" : '<div class="w-timer" id="w-timer" hidden></div>'}</div>
       <div class="w-row"><div class="w-temp" id="w-temp">--</div>
-        <div class="w-side"><div class="w-cond" id="w-cond"></div><div class="w-hl" id="w-hl"></div></div></div>
-      <div class="w-dry" id="w-dry"></div>
+        <div class="w-side"><div class="w-cond" id="w-cond"></div><div class="w-hl" id="w-hl"></div><div class="w-hr" id="w-hr"></div></div></div>
+      <div class="w-pills"><div class="w-dry" id="w-dry"></div><span class="w-next" id="w-next"></span></div>
     </div>
     <div class="w-cast glass" id="w-cast" hidden></div>
+    <div class="w-rem glass" id="w-rem" hidden></div>
+    <div class="w-todo glass" id="w-todo"></div>
     <div class="w-today ts" id="w-today">
       <div class="w-kind" id="w-kind"></div><div class="w-title" id="w-title"></div>
       <div class="w-detail" id="w-detail"></div><div class="w-chips" id="w-chips"></div>
@@ -838,7 +1013,8 @@ function windowLayout(){
     </div>
     <button class="w-menu" id="w-menu" title="Full controls" aria-label="Full controls">☰</button>
     <button class="w-bgmode" id="w-bgmode"></button>
-    <button class="w-tmr" id="w-tmr" title="Start a 2 hour timer" aria-label="Start a 2 hour timer">2h</button>
+    ${BAR ? "" : `<button class="w-tmr" id="w-tmr" title="Start a 2 hour timer" aria-label="Start a 2 hour timer">2h</button>
+    <a class="w-up" id="w-up" href="http://${location.hostname}:8793/" target="_blank" rel="noopener" title="Upload links and files" aria-label="Upload links and files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg></a>`}
     <span class="w-bgtip" id="w-bgtip"></span>
   </div>`;
   document.body.appendChild(root);
@@ -904,6 +1080,7 @@ function windowLayout(){
   const openCon = () => { q("#w-con").hidden = false; q("#w-today").style.visibility = "hidden"; };
   const closeCon = () => { if(ST().run) return; q("#w-con").hidden = true; q("#w-today").style.visibility = ""; };
   q("#w-close").onclick = closeCon;
+  WS.openCon = openCon;
   q("#w-ask").onclick = () => {
     openCon();
     const mic = q("#mini-mic");
@@ -927,7 +1104,8 @@ function windowLayout(){
   const ICON_TODAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 15.3l2-.3z" fill="currentColor" stroke="none"/></svg>';
   const ICON_CYCLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="12" r="3.2"/><path d="M8 5v1.5M8 17.5V19M2.8 12h1.4M3.9 7.9l1 1M3.9 16.1l1-1"/><path d="M19.5 14.5A5 5 0 0 1 14 8a5 5 0 1 0 5.5 6.5z" fill="currentColor" stroke="none"/></svg>';
   const bg = q("#w-bgmode"), tip = q("#w-bgtip");
-  const paintBg = () => {
+  WS.cycle = bgCycle();
+  const paintBg = WS.paintBg = () => {
     bg.innerHTML = WS.cycle ? ICON_CYCLE : ICON_TODAY;
     const label = WS.cycle ? "Background: day/night cycle" : "Background: today's scene";
     bg.title = label + " (tap to switch)"; bg.setAttribute("aria-label", label + ", tap to switch");
@@ -937,7 +1115,7 @@ function windowLayout(){
   // Today -> a fresh random default; default -> back to today's scene.
   bg.onclick = async e => {
     e.stopPropagation();
-    WS.cycle = !WS.cycle; store.set("win-bg", WS.cycle ? "cycle" : "today");
+    WS.cycle = !WS.cycle; store.set("win-bg", WS.cycle ? "cycle " + dateKey(new Date()) : "today");
     if(WS.cycle) await pickCycle(true);
     paintBg(); WS.shown = ""; paintScene();
     tip.classList.add("on"); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove("on"), 1800);
@@ -977,25 +1155,255 @@ function windowLayout(){
   fc.fillStyle = gr; fc.fillRect(0, 0, 32, 32);
 
   wireFood();
-  wireTimer();
+  wireTrash();
+  // The bar has no timer (2026-12-15): clear one that was already running so it never goes off.
+  if(BAR){ try { localStorage.removeItem(TIMER_KEY); } catch(e){} } else wireTimer();
   addEventListener("resize", fit); fit();
   if(location.hash === "#cycle"){ WS.cycle = true; paintBg(); }      // preview the cycle without tapping
   loadDay();
   requestAnimationFrame(loop);
   // One slow tick for everything read from state the page keeps fresh.
+  wireRem(); wireTodo();
   setInterval(() => {
     paintWeather();
+    paintHours(); paintNext(); paintRem(); paintTodo();
     frameArt();
     if(dateKey(new Date()) !== WS.key) loadDay(); else paintScene();
     if(ST().run) openCon();
     const mic = q("#mini-mic"); q("#w-ask").classList.toggle("rec", !!(mic && mic.classList.contains("rec")));
   }, 3000);
+  // The night job finishes scenes and text while the bar is up: pick up today's entry when it changes.
+  let seen = null;
+  setInterval(async () => {
+    try {
+      const now = JSON.stringify((await (await fetch("/daily/days.json", {cache: "no-store"})).json())[dateKey(new Date())] || null);
+      if(seen !== null && now !== seen) loadDay();
+      seen = now;
+    } catch {}
+  }, 300000);
   setTimeout(paintWeather, 800);
   // #allthemes opens the pop-out on load: a preview for a panel nobody is
   // standing at.
   if(location.hash === "#allthemes") setTimeout(openPop, 1200);
 }
 window.windowLayout = windowLayout;
+
+/* ------------------------------------------- hours ahead, next change
+   Added 2026-11-13. Both read state the page already keeps fresh: S.fc (the
+   hourly rows loadForecast fetches) and S.today (the lightd /today payload). */
+function paintHours(){
+  const box = q("#w-hr"); if(!box) return;
+  const now = Date.now();
+  const rows = (ST().fc || []).filter(r => r && r.temperature != null && new Date(r.time).getTime() > now - 30 * 60000);
+  const pick = [], want = [1, 2, 3, 4, 6, 9];
+  for(const h of want){
+    const t = now + h * 3600000;
+    const r = rows.find(r => Math.abs(new Date(r.time).getTime() - t) < 31 * 60000);
+    if(r) pick.push(r);
+  }
+  const html = pick.map(r => {
+    const d = new Date(r.time); let h = d.getHours(); const ap = h >= 12 ? "P" : "A"; h = h % 12 || 12;
+    const wet = (r.probability || 0) >= 40 || (r.precipitation || 0) >= 0.2 || /rain|pour|snow|sleet/.test(r.condition || "");
+    return `<div class="${wet ? "wet" : ""}"><span>${h}${ap}</span><b>${wet ? "☂ " : ""}${Math.round(r.temperature)}°</b></div>`;
+  }).join("");
+  if(box.innerHTML !== html) box.innerHTML = html;
+}
+function paintNext(){
+  const box = q("#w-next"); if(!box) return;
+  const t = ST().today, dc = t && t.day_cycle, plan = (dc && dc.plan) || [];
+  const now = new Date(), cur = pad(now.getHours()) + ":" + pad(now.getMinutes());
+  const nx = plan.find(b => b.from > cur);
+  let txt = "";
+  if(nx){
+    const [H, M] = nx.from.split(":").map(Number), d = new Date(now); d.setHours(H, M, 0, 0);
+    const name = nx.power_on === false ? "Lights off" : (nx.theme || "").replace(/^./, c => c.toUpperCase());
+    txt = `Next: ${escH(name)} at ${hm(d).replace(":00", "")}`;
+  }
+  if(box.innerHTML !== txt) box.innerHTML = txt;
+}
+
+/* ------------------------------------------------------------- reminders
+   Stored and spoken by serve.py (/api/reminders); this only shows them. The
+   card owns the bottom-left corner when nothing else does; the rain card and
+   the player outrank it, and then the next reminder rides along as a chip. */
+const REM = { list: [], at: 0 };
+async function loadRem(){
+  try { const j = await (await fetch("/api/reminders", {cache: "no-store"})).json(); REM.list = j.reminders || []; }
+  catch { }
+  REM.at = Date.now(); paintRem();
+}
+function remWhen(it){
+  const at = it.due_at || it.missed_at || it.at; if(!at) return "";
+  const d = new Date(at.replace("T", " ") .replace(/-/g, "/"));
+  const now = new Date(), tm = hm(d).replace(":00 ", " ");
+  if(d.toDateString() === now.toDateString()) return tm;
+  const tom = new Date(now); tom.setDate(now.getDate() + 1);
+  if(d.toDateString() === tom.toDateString()) return "Tmrw " + tm;
+  if(d - now < 6 * 86400000 && d > now) return DAYN[d.getDay()] + " " + tm;
+  return `${MON[d.getMonth()]} ${d.getDate()}`;
+}
+function paintRem(){
+  const card = q("#w-rem"); if(!card) return;
+  if(Date.now() - REM.at > 20000 && !REM.busy){ REM.busy = true; loadRem().finally(() => REM.busy = false); }
+  const L = REM.list;
+  const cls = it => it.due_at ? "due" : it.state === "missed" ? "missed" : "";
+  const rows = L.slice(0, 3).map(it => `<div class="r ${cls(it)}"><span class="t">${escH(remWhen(it))}</span>`
+    + `<span class="tx">${escH(it.text)}</span><button class="x" data-id="${escH(it.id)}" aria-label="Done">✓</button></div>`).join("");
+  const more = L.length > 3 ? ` · ${L.length - 3} more` : "";
+  const html = `<div class="hd"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>REMINDERS${more}</span>`
+    + `<small>Ask: “remind me at 6 to …”</small></div>` + (rows || `<div class="none">Nothing coming up.</div>`);
+  if(card.innerHTML !== html) card.innerHTML = html;
+  const tall = document.documentElement.classList.contains("win-tall");
+  if(WB() || tall){                 // the to-do panel lists them (2026-12-15)
+    card.hidden = true;
+    const c = q("#w-chips .rem"); if(c) c.remove();
+    return;
+  }
+  const pl = q("#w-player"), busy = !q("#w-cast").hidden || (pl && !pl.hidden);
+  card.hidden = !tall && (busy || !L.length);
+  // The chip: only when the card is not showing and something is due or soon.
+  const chips = q("#w-chips"); if(!chips) return;
+  let chip = chips.querySelector(".rem");
+  const first = L[0];
+  const soon = first && (first.due_at || first.state === "missed" ||
+    new Date(first.at.replace(/-/g, "/").replace("T", " ")) - Date.now() < 12 * 3600000);
+  if(card.hidden && soon){
+    const t = `⏰ ${remWhen(first)} · ${first.text}`;
+    if(!chip){ chip = el("span", "rem"); chips.prepend(chip); }
+    if(chip.textContent !== t) chip.textContent = t;
+    chip.classList.toggle("due", !!first.due_at);
+  } else if(chip) chip.remove();
+}
+function wireRem(){
+  q("#w-rem").addEventListener("click", async e => {
+    const b = e.target.closest(".x"); if(!b) return;
+    e.stopPropagation(); b.disabled = true;
+    try { await fetch(`/api/reminders/${encodeURIComponent(b.dataset.id)}/done`, {method: "POST"}); } catch {}
+    loadRem();
+  });
+  loadRem();
+}
+
+/* ------------------------------------------------------------- to-do list
+   2026-12-15 (handoff Part 3/4). /api/tasks is Google Tasks via serve.py (tasks.py), or a local list until
+   Google is connected. Due and soon reminders come first. The whole row ticks it off; a task shows struck
+   through with Undo for 5 s. Nothing moves while a finger is down or an Undo is showing. */
+const TD = { st: null, at: 0, busy: false, down: false, undo: null, all: false };
+async function loadTodo(){
+  try { TD.st = await (await fetch("/api/tasks", {cache: "no-store"})).json(); }
+  catch { TD.st = Object.assign({tasks: []}, TD.st || {}, {ok: false, stale: true}); }
+  TD.at = Date.now(); paintTodo();
+}
+function dueLabel(d){
+  if(!d) return ["", ""];
+  const now = new Date(), today = dateKey(now), dt = new Date(d + "T00:00");
+  const tom = new Date(now); tom.setDate(now.getDate() + 1);
+  if(d < today) return [`${MON[dt.getMonth()]} ${dt.getDate()}`, "late"];
+  if(d === today) return ["Today", "today"];
+  if(d === dateKey(tom)) return ["Tomorrow", ""];
+  if(dt - now < 6 * 86400000) return [DAYN[dt.getDay()], ""];
+  return [`${MON[dt.getMonth()]} ${dt.getDate()}`, ""];
+}
+function todoItems(){
+  const out = [];
+  for(const it of REM.list){
+    const soon = it.due_at || it.state === "missed" || new Date(String(it.at).replace(/-/g, "/").replace("T", " ")) - Date.now() < 12 * 3600000;
+    if(soon) out.push({kind: "rem", id: it.id, title: it.text, when: remWhen(it), cls: (it.due_at || it.state === "missed") ? "late" : "today"});
+  }
+  const today = dateKey(new Date());
+  const rank = t => !t.due ? 3 : t.due < today ? 0 : t.due === today ? 1 : 2;
+  const ts = ((TD.st && TD.st.tasks) || []).slice().sort((a, b) => rank(a) - rank(b) || String(a.due || "").localeCompare(String(b.due || "")));
+  for(const t of ts){ const [w, c] = dueLabel(t.due); out.push({kind: "task", id: t.id, title: t.title, when: w, cls: c}); }
+  return out;
+}
+const CK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const PLUS = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+function todoRow(it){
+  return `<button class="r ${it.kind}" data-kind="${it.kind}" data-id="${escH(it.id)}" aria-label="Mark done: ${escH(it.title)}">`
+    + `<span class="ck">${CK}</span><span class="tx">${escH(it.title)}</span>`
+    + (it.when ? `<span class="dt ${it.cls}">${escH(it.when)}</span>` : "") + `</button>`;
+}
+function paintTodo(){
+  const card = q("#w-todo"); if(!card) return;
+  if(Date.now() - TD.at > 30000 && !TD.busy){ TD.busy = true; loadTodo().finally(() => TD.busy = false); }
+  if(TD.down || TD.undo) return;
+  const tall = document.documentElement.classList.contains("win-tall");
+  const items = todoItems(), n = items.length, st = TD.st || {};
+  let cls = "", shown = items, more = 0;
+  if(TD.all){ cls = "full all h76"; }
+  else if(n > 7){ shown = items.slice(0, 6); more = n - 6; cls = "full h76"; }
+  else if(n === 7){ cls = "full h76"; }
+  else if(n >= 5){ cls = "full h88"; }
+  if(tall) cls = cls.replace("full", "");
+  let rows = shown.map(todoRow).join("");
+  if(more) rows += `<button class="r more" data-more="1">${more} more</button>`;
+  if(!n) rows = `<div class="none">Nothing to do</div>`;
+  let note = "";
+  if(st.state === "signin") note = "Google sign-in needed";
+  else if(st.stale) note = st.updated ? `Last updated ${hm(new Date(st.updated * 1000))}` : "Can't reach Google Tasks";
+  const btn = TD.all ? `<button class="add" data-close="1" aria-label="Close the full list">✕</button>`
+                     : `<button class="add" aria-label="Add a to-do">${PLUS}</button>`;
+  const html = `<div class="hd"><h2>To do</h2><span class="n">${n ? n + " open" : ""}</span>${btn}</div>`
+    + `<div class="rows">${rows}</div>` + (note ? `<div class="note">${escH(note)}</div>` : "");
+  const want = "w-todo glass " + cls;
+  if(card.className.trim() !== want.trim()) card.className = want;
+  if(card.innerHTML !== html) card.innerHTML = html;
+  fitHeadline();
+}
+/* The headline narrows (right:504px, 500 wide, 56px title) when the panel is full height or would come
+   within 24px of it; up to three lines, then the title steps down. */
+function fitHeadline(){
+  const t = q("#w-today"), card = q("#w-todo"); if(!t || !card) return;
+  t.classList.remove("slim"); t.style.removeProperty("--slim-title");
+  if(!WB()) return;
+  const gap = card.offsetTop - (t.offsetTop + t.offsetHeight);
+  if(!card.classList.contains("full") && gap >= 24) return;
+  t.classList.add("slim");
+  const title = q("#w-title");
+  for(const px of [56, 48, 42, 36]){
+    t.style.setProperty("--slim-title", px + "px");
+    if(title.offsetHeight <= px * 3.1) break;
+  }
+}
+function wireTodo(){
+  const card = q("#w-todo");
+  card.addEventListener("pointerdown", () => { TD.down = true; });
+  addEventListener("pointerup", () => { if(TD.down){ TD.down = false; } });
+  addEventListener("pointercancel", () => { TD.down = false; });
+  card.addEventListener("click", async e => {
+    e.stopPropagation();
+    if(e.target.closest("[data-close]")){ TD.all = false; TD.down = false; return paintTodo(); }
+    if(e.target.closest(".add")){
+      if(WS.openCon) WS.openCon();
+      const t = q("#mini-prompt"); if(t){ t.focus(); }
+      return;
+    }
+    const r = e.target.closest(".r"); if(!r) return;
+    if(r.dataset.more){ TD.all = true; TD.down = false; return paintTodo(); }
+    const id = r.dataset.id, kind = r.dataset.kind;
+    if(TD.undo && TD.undo.id === id){                       // second tap = Undo
+      clearTimeout(TD.undo.t); TD.undo = null;
+      r.classList.remove("done"); const u = r.querySelector(".undo"); if(u) u.remove();
+      try { await fetch(`/api/tasks/${encodeURIComponent(id)}/undo`, {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"}); } catch {}
+      TD.at = 0; return;
+    }
+    if(TD.undo) return;                                    // one at a time
+    r.classList.add("done");
+    if(kind === "rem"){
+      try { await fetch(`/api/reminders/${encodeURIComponent(id)}/done`, {method: "POST"}); } catch {}
+      TD.undo = {id: "-", t: setTimeout(() => { TD.undo = null; loadRem(); }, 1200)};
+      return;
+    }
+    const dt = r.querySelector(".dt"); if(dt) dt.remove();
+    r.insertAdjacentHTML("beforeend", `<span class="undo">Undo</span>`);
+    TD.undo = {id, t: setTimeout(() => { TD.undo = null; loadTodo(); }, 5000)};
+    try {
+      const x = await fetch(`/api/tasks/${encodeURIComponent(id)}/done`, {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"});
+      if(!x.ok) throw 0;
+    } catch { clearTimeout(TD.undo && TD.undo.t); TD.undo = null; r.classList.remove("done"); const u = r.querySelector(".undo"); if(u) u.remove(); }
+  });
+  loadTodo();
+}
 
 /* ------------------------------------------------- food log and weight
    /api/vesync (serve.py) answers today's logged calories from VeSync, read
@@ -1063,6 +1471,29 @@ function wireFood(){
   setInterval(nagCheck, 15000);
 }
 
+/* ---------- trash night ----------
+   Every day from TRASH_AT until tapped: a red full-bar pulse that cannot be
+   missed, with a chime every TRASH_CHIME seconds. A tap marks today done
+   (kept in localStorage by date, so a reload does not bring it back). */
+const TRASH_AT = "19:00", TRASH_CHIME = 120, TRASH_KEY = "trash-done";
+const TRASH = { done: "", lastChime: 0 };
+function trashDay(){ const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
+function trashDone(){ try { return localStorage.getItem(TRASH_KEY) || TRASH.done; } catch(e){ return TRASH.done; } }
+function trashCheck(){
+  const n = q("#w-trash"), now = new Date(), [h, m] = TRASH_AT.split(":").map(Number);
+  const due = now.getHours() * 60 + now.getMinutes() >= h * 60 + m && trashDone() !== trashDay();
+  n.classList.toggle("on", due);
+  if(due && Date.now() - TRASH.lastChime > TRASH_CHIME * 1000){ TRASH.lastChime = Date.now(); chime(); }
+}
+function wireTrash(){
+  const n = el("div", "w-trash"); n.id = "w-trash";
+  n.innerHTML = "<b>🗑 Take out the trash</b><small>Tap when it's done</small>";
+  q("#win-stage").appendChild(n);
+  n.addEventListener("click", e => { e.stopPropagation(); TRASH.done = trashDay();
+    try { localStorage.setItem(TRASH_KEY, TRASH.done); } catch(e){} n.classList.remove("on"); });
+  trashCheck(); setInterval(trashCheck, 15000);
+}
+
 /* ---------- 2 hour timer ----------
    A small "2h" button under the background button starts it; while it runs a
    countdown sits beside the kcal line and the button hides. Tap the countdown
@@ -1073,7 +1504,8 @@ function timerEnd(){ try { return +localStorage.getItem(TIMER_KEY) || 0; } catch
 function timerSet(v){ TIMER.end = v; try { v ? localStorage.setItem(TIMER_KEY, String(v)) : localStorage.removeItem(TIMER_KEY); } catch(e){} }
 const TIMER = { end: 0, arm: 0 };
 function chime(){
-  try { const a = new (window.AudioContext || window.webkitAudioContext)();
+  // One for good: a browser allows only a handful, and a new one per chime went silent after a few.
+  try { const a = chime.ctx || (chime.ctx = new (window.AudioContext || window.webkitAudioContext)()); if(a.state === "suspended") a.resume();
     [0, .35, .7].forEach(t => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination);
       g.gain.setValueAtTime(.0001, a.currentTime + t); g.gain.exponentialRampToValueAtTime(.3, a.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + t + .3);
       o.start(a.currentTime + t); o.stop(a.currentTime + t + .32); }); } catch(e){}
