@@ -45,13 +45,13 @@ def detail(im, prompt, seed, b=.33):
 def make(name, spec, look, redo=False):
     out = OUT / f"{name}-{look}.png"
     if out.exists() and not redo: return
-    t = time.time(); seed = spec.get("seed", 7); g = guides(spec); pr = STYLE + spec["prompt"] + ", intricate detail, rich texture, " + spec.get(look, LOOK[look]); raw = OUT / f"{name}-master.png"
+    t = time.time(); seed = spec.get("seed", 7); neg = ", ".join(filter(None, (NEG, spec.get("neg")))); g = guides(spec); pr = STYLE + spec["prompt"] + ", intricate detail, rich texture, " + spec.get(look, LOOK[look]); raw = OUT / f"{name}-master.png"
     if look == "dusk":
-        a = paint(g["dusk"], pr, spec.get("a", .6), seed, size=(2048, 576), neg=NEG) if g else paint(None, pr + ", wide panorama", 1, seed, size=(2048, 576), neg=NEG, steps=10); a.save(raw)
+        a = paint(g["dusk"], pr, spec.get("a", .6), seed, size=(2048, 576), neg=neg) if g else paint(None, pr + ", wide panorama", 1, seed, size=(2048, 576), neg=neg, steps=10); a.save(raw)
     else:
         if not raw.exists(): make(name, spec, "dusk", True)
         m = Image.open(raw).convert("RGB"); mv = json.loads((HERE / "moves.json").read_text()).get(name, {})
-        if mv.get("indoor"): r = relight(m, g["dusk"], g[look]) if g else m; a = settle(paint(r, pr, spec.get("re", .42), seed, size=(2048, 576), neg=NEG, cfg=1.8), r)
+        if mv.get("indoor"): r = relight(m, g["dusk"], g[look]) if g else m; a = settle(paint(r, pr, spec.get("re", .42), seed, size=(2048, 576), neg=neg, cfg=1.8), r)
         else:
             import grade, masks
             d = Image.open(OUT / f"{name}-dusk.png").convert("RGB"); a = grade.grade(d, *masks.build(name, "dusk", True), look, mv, spec.get("seed") or sum(map(ord, name))); a.save(OUT / f"{name}-{look}.grade.png")
