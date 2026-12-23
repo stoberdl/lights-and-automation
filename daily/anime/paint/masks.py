@@ -27,7 +27,7 @@ def build(name, look, full=False):
     sky = np.zeros((H, W), np.float32); real = sky
     if not M.get("indoor"):
         s = (d < M.get("far", .022)).astype(np.uint8); s[int(M.get("horizon", 420)):] = 0
-        n, lab = cv2.connectedComponents(s); top = set(np.unique(lab[:6])) - {0}; s = np.isin(lab, list(top)).astype(np.uint8) if top else s
+        n, lab = cv2.connectedComponents(s); top = (set(np.unique(lab[:6])) | {lab[y, x] for x, y in M.get("skyat", [])}) - {0}; s = np.isin(lab, list(top)).astype(np.uint8) if top else s
         if not M.get("floats"):     # a patch hanging free in the sky is a cloud the depth model took for a thing; "floats" for balloons
             n, lab = cv2.connectedComponents(1 - s, connectivity=4); s = (~np.isin(lab, np.unique(lab[-1])) | (s > 0)).astype(np.uint8)
         s = cv2.erode(s, np.ones((3, 3), np.uint8))
