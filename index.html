@@ -6418,7 +6418,7 @@ async function loadToday(){
     const mins = Math.round(h.minutes_left);
     const left = mins >= 60 ? `${Math.floor(mins/60)}h ${mins%60}m` : `${mins}m`;
     return `<div class="row" style="padding:.25rem 0">
-      <span class="tag">${k}</span>
+      <span class="tag">${esc(k)}</span>
       <span class="note" style="margin:0;flex:1">Back on schedule in ${left}</span>
       <button class="btn sm" data-release="${encodeURIComponent(k)}">Release now</button></div>`;
   }).join("") : `<span class="empty">Nothing held — the schedule owns every light.</span>`;
@@ -6471,9 +6471,12 @@ async function paintBandPickers(plan){
 
     sel.onchange = async ()=>{
       const chosen = sel.value;
-      const next = JSON.parse(JSON.stringify(bands));
-      const target = next.find(b => b.name === bandName);
-      if(!target) return;
+      // From the file as it is now: the whole list is written back, and the copy
+      // this page loaded may be days old.
+      const got = await api("/daycycle/config");
+      const next = got.ok ? got.body.bands : null;
+      const target = next && next.find(b => b.name === bandName);
+      if(!target){ toast("could not save: lightd did not answer", true); return; }
       target.themes = [chosen];                   // pin it
       sel.disabled = true;
       const r = await api("/daycycle/config", {
@@ -6512,9 +6515,12 @@ async function paintBandPickers(plan){
 
     sel.onchange = async ()=>{
       const want = Number(sel.value);
-      const next = JSON.parse(JSON.stringify(bands));
-      const target = next.find(b => b.name === bandName);
-      if(!target) return;
+      // From the file as it is now: the whole list is written back, and the copy
+      // this page loaded may be days old.
+      const got = await api("/daycycle/config");
+      const next = got.ok ? got.body.bands : null;
+      const target = next && next.find(b => b.name === bandName);
+      if(!target){ toast("could not save: lightd did not answer", true); return; }
       target.brightness = want;
       sel.disabled = true;
       const r = await api("/daycycle/config", {
@@ -7043,6 +7049,9 @@ async function loadDevices(quiet){
   tray({link:true});
   syncMaster();                 // the bar's every-light slider is also a gauge
 
+  // A finger is on one of the sliders: rebuilding the cards would take it away.
+  if(document.querySelector(".card [data-br]:active")) return;
+
   // Sorted into what you can trust and what you cannot. Mixing them meant a
   // wall-switch bulb showing "off" looked identical to a light that really is
   // off, when one is a fact and the other is a guess.
@@ -7182,7 +7191,7 @@ async function loadDevices(quiet){
       if(now - last > 140){ last = now; push(+sl.value); }
       else { clearTimeout(queued); queued = setTimeout(()=>{ last = Date.now(); push(+sl.value); }, 150); }
     };
-    sl.onchange = ()=>{ clearTimeout(queued); push(+sl.value); loadDevices(true); };
+    sl.onchange = async ()=>{ clearTimeout(queued); await push(+sl.value); loadDevices(true); };
   });
 }
 
@@ -7199,7 +7208,8 @@ function nextLabel(s){
   if(!s) return "—";
   const m = String(s).match(/(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/);
   if(!m) return String(s).slice(0, 22);
-  const today = new Date().toISOString().slice(0,10);
+  const d = new Date(), two = n => String(n).padStart(2, "0");       // local date: in UTC it is already tomorrow by evening
+  const today = `${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`;
   return m[1] === today ? m[2] : `${m[1].slice(5)} ${m[2]}`;
 }
 
@@ -7215,7 +7225,7 @@ function autoCard(a, reactive){
   const ready = a.conditions_pass_now;
   return `<div class="auto ${runs?"":"paused"}" data-id="${a.id}">
     <div class="row">
-      <b style="flex:1">${a.name}</b>
+      <b style="flex:1">${esc(a.name)}</b>
       <span class="tag ${ready?"ok":"no"}"
             title="${ready ? "every condition on this rule is true right now"
                            : "a condition is false, so it would skip if it fired now"}"
@@ -7224,9 +7234,9 @@ function autoCard(a, reactive){
     </div>
     <div class="meta mono" style="margin:.3rem 0">
       ${reactive ? "watching " + esc(watchLabel(a)) : `next ${esc(nextLabel(a.next_run))}`}
-      · ${a.action.type}${a.last_run?` · last ${last}`:""}
+      · ${esc(a.action.type)}${a.last_run?` · last ${last}`:""}
     </div>
-    ${why?`<div class="note" style="margin:0 0 .4rem">${why}</div>`:""}
+    ${why?`<div class="note" style="margin:0 0 .4rem">${esc(why)}</div>`:""}
     <div class="row">
       <button class="btn sm" data-act="check">Why?</button>
       <button class="btn sm" data-act="run">Test</button>
@@ -7240,7 +7250,7 @@ function renderAutos(t){
   // you just pressed - its disabled state, its label, the result line - so
   // Test looked like it did nothing at all. Hold the DOM still while an
   // action is running.
-  if(S.autoBusy) return;
+  if(S.autoBusy || Date.now() < (S.autoHold || 0)) return;
 
   $("#a-timed").innerHTML = t.scheduled.length ? t.scheduled.map(a=>autoCard(a,false)).join("")
                                                : `<span class="empty">No timed rules yet.</span>`;
@@ -7305,6 +7315,7 @@ function renderAutos(t){
       b.disabled = false;
       if(b.textContent !== label) b.textContent = label;
       S.autoBusy = false;
+      if(act !== "toggle") S.autoHold = Date.now() + 10000;    // leave the answer up long enough to read
     }
   });
 }
@@ -8412,6 +8423,9 @@ function syncPicker(){
 function wireMaster(){
   const s = $("#q-master"); if(!s) return;
   paintMaster();
+  // A touch that moves nothing must send nothing: the slider shows the average,
+  // and sending that back would flatten every light to it.
+  const letGo = ()=> setTimeout(()=>{ MASTER.dragging = false; }, 60);   // after "change"
   s.addEventListener("pointerdown", ()=>{ MASTER.dragging = true; });
   s.addEventListener("input", ()=>{ MASTER.dragging = true; paintMaster(); });
   // On release only. Every step of a drag would otherwise be one HTTP request
@@ -8422,7 +8436,8 @@ function wireMaster(){
     await master(Number(s.value));
   };
   s.addEventListener("change", go);
-  s.addEventListener("pointerup", go);
+  s.addEventListener("pointerup", letGo);
+  s.addEventListener("pointercancel", letGo);
 }
 /* The slider reads back what the room is actually doing, so it is a gauge as
    well as a control - the average level of whatever is lit, or off when
@@ -8647,10 +8662,14 @@ $$("#c-chips .chip").forEach(c=>c.onclick = ()=>{
   $("#mini-prompt").focus();
 });
 
+let ticking = 0;
 async function tick(){
-  if(!S.live) return;
-  await loadDevices(true);
-  if($("#v-today").classList.contains("on") || $("#v-autos").classList.contains("on")) loadToday();
+  if(!S.live || Date.now() - ticking < 30000) return;   // a slow answer must not pile up more questions
+  const mine = ticking = Date.now();
+  try{
+    await loadDevices(true);
+    if($("#v-today").classList.contains("on") || $("#v-autos").classList.contains("on")) await loadToday();
+  } finally { if(ticking === mine) ticking = 0; }
 }
 sky(); mood(); loadToday(); loadDevices(); paintQuick();
 // The favourites come from the server, so the key row is built after they
@@ -8966,6 +8985,9 @@ function talkListen(){
     else if(e.error === "network")       toast("Voice needs the internet", true);
   };
   rec.onend = ()=>{
+    // Ended by hand, and perhaps already followed by a new conversation: a late
+    // goodbye from the old microphone must not close the new one.
+    if(TALK.rec !== rec) return;
     btn.classList.remove("rec"); TALK.rec = null;
     if(!TALK.on) return;
     const p = said.trim();
