@@ -54,7 +54,7 @@ def make(name, spec, look, redo=False):
         if mv.get("indoor"): r = relight(m, g["dusk"], g[look]) if g else m; a = settle(paint(r, pr, spec.get("re", .42), seed, size=(2048, 576), neg=NEG, cfg=1.8), r)
         else:
             import grade, masks
-            d = Image.open(OUT / f"{name}-dusk.png").convert("RGB"); a = grade.grade(d, *masks.build(name, "dusk", True), look, mv, seed); a.save(OUT / f"{name}-{look}.grade.png")
+            d = Image.open(OUT / f"{name}-dusk.png").convert("RGB"); a = grade.grade(d, *masks.build(name, "dusk", True), look, mv, spec.get("seed") or sum(map(ord, name))); a.save(OUT / f"{name}-{look}.grade.png")
             a = settle(detail(a, pr, seed, spec.get("nb", .24) if look == "night" else .34), a, .5); a.save(str(out) + ".part", "PNG"); Path(str(out) + ".part").rename(out); print(time.strftime("%H:%M"), "painted", name, look, f"{time.time() - t:.0f} s", flush=True); return
     a = detail(a, pr, seed); a.save(str(out) + ".part", "PNG"); Path(str(out) + ".part").rename(out); print(time.strftime("%H:%M"), "painted", name, look, f"{time.time() - t:.0f} s", flush=True)
 if __name__ == "__main__":
