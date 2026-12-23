@@ -1436,14 +1436,16 @@
           "scene": {
             "file": "scenes/christmas-eve-rooftops.js",
             "fn": "christmasEveRooftopsArt",
-            "opts": {}
+            "opts": {},
+            "loop": "christmas-eve-village"
           },
           "night": {
             "file": "scenes/christmas-eve-rooftops.js",
             "fn": "christmasEveRooftopsArt",
             "opts": {
               "time": "night"
-            }
+            },
+            "loop": "christmas-eve-village"
           },
           "fx": [],
           "nightFx": []
@@ -1706,14 +1708,16 @@
           "scene": {
             "file": "scenes/christmas-eve-rooftops.js",
             "fn": "christmasEveRooftopsArt",
-            "opts": {}
+            "opts": {},
+            "loop": "christmas-eve-village"
           },
           "night": {
             "file": "scenes/christmas-eve-rooftops.js",
             "fn": "christmasEveRooftopsArt",
             "opts": {
               "time": "night"
-            }
+            },
+            "loop": "christmas-eve-village"
           },
           "fx": [],
           "nightFx": []

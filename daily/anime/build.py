@@ -25,13 +25,21 @@ def recipe(s, k):
     for f in (brush / "masks.py", brush / "move.py", *sorted((brush / "glsl").iterdir())): h.update(f.read_bytes())
     return h.hexdigest()
 def moves(): return json.loads((brush / "moves.json").read_text())
+def crisped(p):
+    from PIL import Image
+    return Image.open(p).info.get("crisp") == "1"
 def due(s, k):
     if not painted(s): return not loop(s, k).exists() or stale(s, k)
     if not (art / f"{s}-{k}.png").exists() or s not in moves(): return False     # not painted, or nobody has said yet what moves
+    if not crisped(art / f"{s}-{k}.png"): return True
     try: return not loop(s, k).exists() or (store / f"{s}-{k}.src").read_text() != recipe(s, k)
     except OSError: return True
 def animate(s, k, tmp):
-    p = str(Path.home() / ".venvs/paint/bin/python"); was = recipe(s, k)
+    p = str(Path.home() / ".venvs/paint/bin/python")
+    if not crisped(art / f"{s}-{k}.png"):      # the last step of a painting: sharp edges (about 4 minutes on the processor)
+        r = subprocess.run([p, str(brush / "crisp.py"), str(art / f"{s}-{k}.png")], capture_output=True, text=True)
+        if r.returncode: print("  failed:", (r.stdout + r.stderr)[-400:], flush=True); return False
+    was = recipe(s, k)
     for c in ([p, str(brush / "masks.py"), s, k], [p, str(brush / "move.py"), s, k, str(tmp)]):
         r = subprocess.run(c, capture_output=True, text=True)
         if r.returncode: print("  failed:", (r.stdout + r.stderr)[-400:], flush=True); return False
