@@ -5,7 +5,7 @@ read(images, note)  Claude looks at the photos (no tools, no files, one answer),
 add(...)            writes one confirmed entry and reads the diary back
 undo(...)           takes back an entry that was added from here
 Nothing is written before the user taps Add."""
-import base64, binascii, datetime, io, json, subprocess, tempfile, threading, time
+import base64, binascii, datetime, io, json, subprocess, sys, tempfile, threading, time
 
 import vesync_food as vf
 
@@ -99,7 +99,16 @@ def read(images, note, exe):
         raise ValueError("still reading the last photos")
     try:
         code = scan(images)
-        got = look(images, (note or "")[:400], exe)
+        for last in (False, True):            # now and then an answer is not clean JSON: ask once more
+            try:
+                got = look(images, (note or "")[:400], exe)
+                break
+            except (ValueError, RuntimeError, subprocess.TimeoutExpired) as e:
+                print("food: reading failed:", type(e).__name__, str(e)[:200], file=sys.stderr, flush=True)
+                if last:
+                    if not code:
+                        raise RuntimeError("no usable answer") from None
+                    got = {}                  # the barcode alone is enough
         out = []
         items = [i for i in got.get("items") or [] if isinstance(i, dict)][:6]
         if code and not items:            # only the barcode in the picture: Claude sees no food, the database may know it
