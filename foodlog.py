@@ -6,13 +6,27 @@ add(...)            writes one confirmed entry and reads the diary back
 undo(...)           takes back an entry that was added from here
 Nothing is written before the user taps Add."""
 import base64, binascii, datetime, io, json, subprocess, sys, tempfile, threading, time
+from pathlib import Path
 
 import vesync_food as vf
 
 MODEL = "claude-sonnet-5-5"
 NUMS = ("caloriesKcal", "proteinG", "totalFatG", "saturatedFatG", "transFatG", "totalCarbsG", "dietaryFiberG", "sugarsG",
         "cholesterolMg", "sodiumMg", "potassiumMg", "calciumMg", "ironMg")
-DONE, DONE_LOCK = {}, threading.Lock()        # adds by the page's own id, so a double tap or a retry adds once
+DONE_LOCK = threading.Lock()
+DONE_FILE = Path(__file__).with_name("food_added.json")     # adds by the page's own id, so a double tap or a retry adds once
+try:
+    DONE = json.loads(DONE_FILE.read_text())
+except (OSError, ValueError):
+    DONE = {}
+
+
+def keep():
+    for k in list(DONE)[:-300]:
+        DONE.pop(k)
+    tmp = DONE_FILE.with_suffix(".part"); tmp.write_text(json.dumps(DONE)); tmp.chmod(0o600); tmp.replace(DONE_FILE)
+
+
 BUSY = threading.BoundedSemaphore(2)
 
 PROMPT = """You turn photos of food into food-diary entries. All photos show the same meal or product. Answer with JSON only, no fences:
@@ -70,7 +84,7 @@ def look(images, note, exe):
     args = [exe, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--model", MODEL,
             "--tools", "", "--strict-mcp-config", "--no-session-persistence", "--setting-sources", ""]
     with tempfile.TemporaryDirectory(prefix="food-") as d:
-        r = subprocess.run(args, input=msg, capture_output=True, text=True, timeout=150, cwd=d)
+        r = subprocess.run(args, input=msg, capture_output=True, text=True, timeout=100, cwd=d)
     text = ""
     for line in r.stdout.splitlines():
         try:
@@ -162,18 +176,28 @@ def add(req):
     date = str(req.get("date") or datetime.date.today())
     datetime.date.fromisoformat(date)
     with DONE_LOCK:
-        if key in DONE:
-            return DONE[key]
+        old = DONE.get(key)
+        if old and not old["seen"]:       # also when VeSync's answer got lost last time
+            old["seen"] = bool(find(old))
+        if old and (old["sent"] or old["seen"]):
+            old["sent"] = True; keep()
+            return old
         facts = {k: num(req["facts"].get(k)) or 0 for k in NUMS}
         e = vf.food(name, facts, servings, str(req.get("unit") or "serving")[:40], num(req.get("grams"), 5000) or 0, meal,
                     brand=req.get("brand") or None, gtin=valid_gtin(req.get("gtin")), food_id=req.get("food_id") or None)
+        DONE[key] = r = {"ok": True, "id": key, "date": date, "stamp": e["addTimestamp"], "name": e["foodName"], "kcal": e["caloriesKcal"], "seen": False, "sent": False}
+        keep()
         vf.add(e, date)
-        DONE[key] = r = {"ok": True, "id": key, "date": date, "stamp": e["addTimestamp"], "name": e["foodName"], "kcal": e["caloriesKcal"], "seen": False}
+        r["sent"] = True; keep()
         for wait in (1, 2, 3):
             time.sleep(wait)
-            if find(r):
-                r["seen"] = True
+            try:
+                r["seen"] = bool(find(r))
+            except Exception:
+                pass
+            if r["seen"]:
                 break
+        keep()
         return r
 
 
@@ -182,20 +206,22 @@ def find(r):
     return next(((d["dailyRecordID"], f) for f in d.get("foodList") or [] if f.get("addTimestamp") == r["stamp"] and f.get("foodName") == r["name"]), None)
 
 
-def undo(key):
+def undo(key, missing_ok=False):
     with DONE_LOCK:
         r = DONE.get(key)
+        if not r and missing_ok:
+            return {"ok": True}
         if not r:
             raise ValueError("that entry was not added from here")
         hit = find(r)
         if hit:
             vf.delete(*hit)
-        DONE.pop(key)
+        DONE.pop(key); keep()
         return {"ok": True}
 
 
-def today():
-    d = vf.day() or {}
+def today(date=None):
+    d = (vf.day(date) if date else vf.day()) or {}
     rows = [{"name": f.get("foodName"), "kcal": round(f.get("caloriesKcal") or 0), "meal": f.get("foodType")} for l in ("foodList", "quickFoodList") for f in d.get(l) or []]
     return {"items": rows}
 
@@ -207,7 +233,16 @@ def images_from(req):
             b = base64.b64decode(str(s).split(",")[-1], validate=True)
         except (binascii.Error, ValueError):
             raise ValueError("a photo arrived damaged")
-        if b[:3] != b"\xff\xd8\xff":
-            raise ValueError("photos must be JPEG")
-        out.append(b)
+        try:
+            from PIL import Image, ImageOps
+            try:
+                import pillow_heif; pillow_heif.register_heif_opener()
+            except ImportError:
+                pass
+            im = Image.open(io.BytesIO(b)); im.draft("RGB", (1800, 1800))
+            if im.width * im.height > 60_000_000: raise ValueError
+            im = ImageOps.exif_transpose(im).convert("RGB"); im.thumbnail((1800, 1800)); f = io.BytesIO(); im.save(f, "JPEG", quality=88)
+        except Exception:
+            raise ValueError("that file is not a photo I can open") from None
+        out.append(f.getvalue())
     return out
