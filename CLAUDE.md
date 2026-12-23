@@ -138,3 +138,48 @@ POST /context/facts/{key}   {"value": ..., "why": "how you know"}
 
 Read `LINUX_SWAP_CONTEXT.md` in this folder first (private, not in git). It is the full
 migration handoff. Commands above that use PowerShell need their Linux equivalents.
+
+## Which screen "the dashboard" means
+
+The user's dashboard is the bar view, `?view=bar`, on a 2560x720 touch strip. When asked
+for "the dashboard" or "today's render", render that (`daily/render.sh
+"http://127.0.0.1:8790/?view=bar" out.png 2560 720`), not the full page. More detail in
+`BAR_CONTEXT.md` (private, not in git).
+
+## Reminders
+
+"Remind me at 6 to take the trash out" from the Ask box means: save a reminder. serve.py
+stores it, shows it on the bar, and speaks it on the Google speakers when due (no Claude
+call at that time). Use curl through the dashboard, never a timer or a sleeping session:
+
+```bash
+curl -s -X POST http://127.0.0.1:8790/api/reminders -H 'Content-Type: application/json' \
+  -d '{"text":"Take the trash out","at":"18:00","repeat":"none"}'
+curl -s http://127.0.0.1:8790/api/reminders                    # what is pending or due
+curl -s -X POST http://127.0.0.1:8790/api/reminders/<id>/done   # tick one off (skips one repeat)
+curl -s -X DELETE http://127.0.0.1:8790/api/reminders/<id>       # remove it entirely
+```
+
+- `at` is `"HH:MM"` (next time that comes round) or `"YYYY-MM-DDTHH:MM"`, local time.
+  Work out relative times ("in 20 minutes", "Saturday morning") with `date` first.
+- `repeat`: `none`, `daily`, `weekdays`, `weekly`.
+- `text` is what gets read out after "Reminder.", so write it as a short spoken phrase.
+- Quiet hours 23:00-07:00: due reminders are shown on the bar but not spoken.
+- Confirm in one line with the day and time you saved, e.g. "Saved: trash out, today 6 PM."
+
+## To-do list
+
+"Add milk to my list" / "put X on my to-do list" from the Ask box means: add a to-do. It shows in the
+To do panel on the bar. The store is Google Tasks once connected (http://127.0.0.1:8790/tasks/connect),
+a local list until then; serve.py handles both, so always go through it:
+
+```bash
+curl -s -X POST http://127.0.0.1:8790/api/tasks -H 'Content-Type: application/json' -d '{"title":"Buy milk"}'
+curl -s -X POST http://127.0.0.1:8790/api/tasks -H 'Content-Type: application/json' -d '{"title":"Dentist","due":"2026-12-20"}'
+curl -s http://127.0.0.1:8790/api/tasks                      # what is open
+curl -s -X POST http://127.0.0.1:8790/api/tasks/<id>/done -H 'Content-Type: application/json' -d '{}'
+```
+
+- `due` is a date only (`YYYY-MM-DD`); Google Tasks cannot store a time. Something that must happen
+  at a time ("remind me at 6") is a reminder (above), not a to-do.
+- Confirm in one line, e.g. "Added: buy milk."

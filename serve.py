@@ -12,6 +12,7 @@ import urllib.request, urllib.error, urllib.parse
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import ipaddress
 
 HERE     = Path(__file__).resolve().parent
 CFG_PATH = HERE / "lightd.config.json"
@@ -60,6 +61,7 @@ RATE_MAX, RATE_WINDOW = 100, 60.0
 # /manifest and /themes change only when the hardware does. The briefing is
 # explicit about not re-fetching the manifest per request.
 CACHE, CACHE_LOCK = {}, threading.Lock()
+CACHE_GEN = [0]      # goes up with every write; a read begun before it is not kept
 CACHE_TTL = {"manifest": 600.0, "themes": 600.0, "daycycle": 600.0,
              # The three the page polls on a timer. Every screen showing the
              # dashboard asks for these every few seconds, and they all get the
@@ -228,6 +230,43 @@ BROWSER_TTL = 12.0          # no report for this long and nothing is playing
 BLOCKED_PREFIXES = ("192.168.159.", "192.168.247.")
 
 
+# ------------------------------------------------------------- Google Tasks sign-in page
+def tasks_connect_page(tasks, redirect):
+    st = tasks.mode()
+    if st == "google" and not tasks._secret().get("signin_needed"):
+        head = "<p class=ok>Connected. The bar shows your Google Tasks.</p>"
+    else:
+        head = "<p>Not connected yet. Until it is, the bar keeps to-dos on this dashboard; they are copied into Google Tasks once you connect.</p>"
+    url = tasks.auth_url(redirect) if tasks.has_client() else ""
+    return """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Connect Google Tasks</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:760px;margin:30px auto;padding:0 16px;background:#11151f;color:#eef}
+a{color:#9fd4ff}textarea,input{width:100%%;box-sizing:border-box;font:15px monospace;background:#1c2230;color:#eef;border:1px solid #445;border-radius:8px;padding:8px}
+button{font:600 17px system-ui;padding:10px 18px;border-radius:10px;border:0;background:#4b8df8;color:#fff;margin-top:8px}
+.ok{color:#8fe3a1;font-weight:600}li{margin:8px 0}code{background:#222a3a;padding:1px 5px;border-radius:5px}</style>
+<h1>Connect Google Tasks</h1>%s
+<ol>
+<li>At <a href="https://console.cloud.google.com/projectcreate" target=_blank>console.cloud.google.com</a>, create a project (any name).</li>
+<li>Enable the <a href="https://console.cloud.google.com/apis/library/tasks.googleapis.com" target=_blank>Google Tasks API</a> for it.</li>
+<li>Under <b>Google Auth Platform</b>: set up the consent screen (External, your own email), add the scope <code>.../auth/tasks</code>,
+then under <b>Audience</b> press <b>Publish app</b> so it is <b>In production</b>. In Testing, the sign-in stops working after 7 days.</li>
+<li>Under <b>Clients</b>, create a client of type <b>Desktop app</b> and press <b>Download JSON</b>.</li>
+<li>Open that file, copy everything in it, paste it here and press Save:<br>
+<textarea id=cj rows=5 placeholder='{"installed":{"client_id":...}}'></textarea><button onclick=save()>Save</button> <span id=m1></span></li>
+<li id=s6 %s>Press <a id=go href="%s" target=_blank>Sign in with Google</a> and allow access. Google will warn the app is unverified:
+press <b>Advanced</b>, then <b>Go to ... (unsafe)</b>; it is your own app.<br>
+If you do this on this laptop, it finishes by itself. On another computer the last page will fail to load:
+copy that page's address and paste it here:<input id=pu placeholder="http://127.0.0.1:8790/api/tasks/oauth?code=..."><button onclick=paste()>Finish</button> <span id=m2></span></li>
+</ol>
+<script>
+async function post(u,b){const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});return [r.ok,await r.json()];}
+async function save(){const [ok,j]=await post("/api/tasks/client",{json:document.getElementById("cj").value});
+ document.getElementById("m1").textContent=ok?"Saved.":j.detail; if(ok){const g=document.getElementById("go");g.href=j.url;document.getElementById("s6").hidden=false;}}
+async function paste(){const [ok,j]=await post("/api/tasks/oauth-paste",{url:document.getElementById("pu").value});
+ document.getElementById("m2").textContent=ok?"Connected. The bar will show your Google Tasks within a minute.":j.detail;}
+</script>""" % (head, "" if url else "hidden", url or "#")
+
+
 # ------------------------------------------------------------- favourites
 # Which four themes get a key on the launcher. This lived in the page's
 # localStorage first, which was wrong twice over: it is per browser profile, so
@@ -236,16 +275,19 @@ BLOCKED_PREFIXES = ("192.168.159.", "192.168.247.")
 # meant a screenshot of the board could never show what the board shows.
 FAV_PATH = HERE / "favourites.json"
 FAV_LOCK = threading.Lock()
-FAV_MAX = 4
+FAV_MAX = 6     # the bar's dock has room for six (2026-12-15)
 
 
 def favourites():
+    """None = never set (a browser may upload its cached list); [] = deliberately empty."""
     with FAV_LOCK:
+        if not FAV_PATH.exists():
+            return None
         try:
             v = json.loads(FAV_PATH.read_text(encoding="utf-8"))
         except Exception:
-            return []
-    return [str(x) for x in v][:FAV_MAX] if isinstance(v, list) else []
+            return None
+    return [str(x) for x in v][:FAV_MAX] if isinstance(v, list) else None
 
 
 def save_favourites(ids):
@@ -262,6 +304,215 @@ def save_favourites(ids):
         except Exception as e:
             print("!! could not save favourites (%s)" % e)
     return keep
+
+
+# ------------------------------------------------------------- reminders
+# Asked for on 2026-11-13 (VOICE_PLAN.md part 1). Stored next to this file,
+# fired by a small thread inside this same service: no system timer, no Claude
+# call at fire time. Due reminders are spoken on the Google speakers through
+# lightd's /ha/service (media_player.play_media of an MP3 this server makes in
+# the talk-mode voice), and stay on the bar, highlighted, until ticked.
+# reminders.json holds the user's own text, so it is in .gitignore.
+REM_PATH = HERE / "reminders.json"
+REM_LOCK = threading.Lock()
+REM_AUDIO = {}                       # id -> mp3 bytes for the speakers to fetch
+REM_GRACE = 15 * 60                  # fired late by up to this much, else "missed"
+REM_DUE_KEEP = 12 * 3600             # a ticked-never one-off stops showing after this
+REM_REPEATS = ("none", "daily", "weekdays", "weekly")
+
+
+def _rem_load():
+    try:
+        v = json.loads(REM_PATH.read_text(encoding="utf-8"))
+        return v if isinstance(v, dict) and isinstance(v.get("items"), list) else {"items": []}
+    except Exception:
+        return {"items": []}
+
+
+def _rem_save(d):
+    tmp = REM_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(d, indent=2), encoding="utf-8")
+    os.replace(tmp, REM_PATH)
+
+
+def _rem_ts(at):
+    return time.mktime(time.strptime(at, "%Y-%m-%dT%H:%M"))
+
+
+def _rem_fmt(ts):
+    return time.strftime("%Y-%m-%dT%H:%M", time.localtime(ts))
+
+
+def _rem_next(at, repeat, after):
+    """The first occurrence of a repeating reminder strictly after `after`."""
+    t = _rem_ts(at)
+    while t <= after:
+        lt = time.localtime(t)
+        step = 7 if repeat == "weekly" else 1
+        t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday + step,
+                         lt.tm_hour, lt.tm_min, 0, 0, 0, -1))
+        if repeat == "weekdays":
+            while time.localtime(t).tm_wday >= 5:
+                lt = time.localtime(t)
+                t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday + 1,
+                                 lt.tm_hour, lt.tm_min, 0, 0, 0, -1))
+    return _rem_fmt(t)
+
+
+def _rem_parse_at(at):
+    """'HH:MM' (next time it comes round) or 'YYYY-MM-DDTHH:MM' / 'YYYY-MM-DD HH:MM'."""
+    at = (at or "").strip().replace(" ", "T")
+    if re.fullmatch(r"\d{1,2}:\d{2}", at):
+        h, m = map(int, at.split(":"))
+        lt = time.localtime()
+        t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, h, m, 0, 0, 0, -1))
+        if t <= time.time():
+            t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday + 1, h, m, 0, 0, 0, -1))
+        return _rem_fmt(t)
+    at = at[:16]
+    _rem_ts(at)                      # raises ValueError if malformed
+    return at
+
+
+def _rem_quiet(now):
+    a, b = CFG.get("reminder_quiet") or ["23:00", "07:00"]
+    hm = time.strftime("%H:%M", time.localtime(now))
+    return (a <= hm or hm < b) if a > b else (a <= hm < b)
+
+
+def _rem_lan_ip():
+    if CFG.get("lan_ip"):
+        return CFG["lan_ip"]
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("192.0.2.1", 80))      # any outside address: nothing is sent, it only picks our own
+        ip = s.getsockname()[0]
+        s.close()
+        return ip
+    except Exception:
+        return "127.0.0.1"
+
+
+def _rem_speak(item):
+    """Say one reminder on the speakers. Returns a short result string."""
+    try:
+        REM_AUDIO[item["id"]] = tts_mp3("Reminder. " + item["text"])
+    except Exception as e:
+        return "no audio (%s)" % e
+    url = "http://%s:%d/api/reminders/say/%s.mp3?t=%d" % (
+        _rem_lan_ip(), CFG.get("port", 8790), item["id"], int(time.time()))
+    out = []
+    for sp in CFG.get("reminder_speakers") or ["media_player.living_room_display",
+                                               "media_player.bedroom_speaker"]:
+        body = json.dumps({"service": "media_player.play_media", "entity": sp,
+                           "data": {"media_content_id": url,
+                                    "media_content_type": "music"}}).encode()
+        st, data, _ = lightd("POST", "/ha/service", body=body)
+        out.append("%s %s" % (sp.split(".", 1)[-1], "ok" if st < 300 else st))
+        if st >= 300:
+            sys.stderr.write("reminder speak %s: %s %s\n" % (sp, st, data[:200]))
+    return ", ".join(out)
+
+
+def reminders_tick():
+    now = time.time()
+    fire = []
+    with REM_LOCK:
+        d = _rem_load()
+        changed = False
+        for it in d["items"]:
+            if it.get("state") == "done":
+                continue
+            if it.get("due_at") and it.get("repeat", "none") == "none" \
+                    and now - _rem_ts(it["due_at"]) > REM_DUE_KEEP:
+                it["state"] = "done"; changed = True
+                continue
+            if it.get("state") != "pending":
+                continue
+            t = _rem_ts(it["at"])
+            if t > now:
+                continue
+            late = now - t
+            if late <= REM_GRACE:
+                it["due_at"] = it["at"]
+                fire.append(dict(it))
+            else:
+                it["missed_at"] = it["at"]
+            if it.get("repeat", "none") == "none":
+                it["state"] = "due" if late <= REM_GRACE else "missed"
+            else:
+                it["at"] = _rem_next(it["at"], it["repeat"], now)
+            changed = True
+        if changed:
+            _rem_save(d)
+    for it in fire:
+        res = "quiet hours, not spoken" if _rem_quiet(now) else _rem_speak(it)
+        sys.stderr.write("reminder fired: %s (%s)\n" % (it["id"], res))
+        with REM_LOCK:
+            d = _rem_load()
+            for x in d["items"]:
+                if x["id"] == it["id"]:
+                    x["spoken"] = res
+            _rem_save(d)
+
+
+def reminders_loop():
+    while True:
+        try:
+            reminders_tick()
+        except Exception as e:
+            sys.stderr.write("reminders tick failed: %s\n" % e)
+        time.sleep(20)
+
+
+def reminders_list():
+    with REM_LOCK:
+        items = [i for i in _rem_load()["items"] if i.get("state") != "done"]
+    def key(i):
+        return (0, i["due_at"]) if i.get("due_at") else \
+               (1, i.get("missed_at") or "") if i.get("state") == "missed" else (2, i["at"])
+    return sorted(items, key=key)
+
+
+def reminders_add(req):
+    text = re.sub(r"\s+", " ", str(req.get("text") or "")).strip()[:200]
+    if not text:
+        raise ValueError("empty text")
+    repeat = req.get("repeat") or "none"
+    if repeat not in REM_REPEATS:
+        raise ValueError("repeat must be one of %s" % ", ".join(REM_REPEATS))
+    at = _rem_parse_at(req.get("at"))
+    if repeat == "weekdays" and time.localtime(_rem_ts(at)).tm_wday >= 5:
+        at = _rem_next(at, "weekdays", _rem_ts(at))
+    it = {"id": "r" + time.strftime("%Y%m%d%H%M%S") + "%03d" % (int(time.time() * 1000) % 1000),
+          "text": text, "at": at, "repeat": repeat, "state": "pending",
+          "created": time.strftime("%Y-%m-%dT%H:%M")}
+    with REM_LOCK:
+        d = _rem_load(); d["items"].append(it); _rem_save(d)
+    return it
+
+
+def reminders_done(rid, delete=False):
+    with REM_LOCK:
+        d = _rem_load()
+        for it in d["items"]:
+            if it["id"] != rid:
+                continue
+            if delete:
+                d["items"].remove(it)
+            elif it.get("due_at") or it.get("state") == "missed":
+                it.pop("due_at", None); it.pop("missed_at", None)
+                if it.get("repeat", "none") == "none":
+                    it["state"] = "done"
+                else:
+                    it["state"] = "pending"
+            elif it.get("repeat", "none") != "none":
+                it["at"] = _rem_next(it["at"], it["repeat"], _rem_ts(it["at"]))   # skip one
+            else:
+                it["state"] = "done"
+            _rem_save(d)
+            return True
+    return False
 
 
 def browser_state():
@@ -282,10 +533,12 @@ def cached(path):
         hit = CACHE.get(key)
         if hit and time.time() - hit[0] < ttl:
             return hit[1]
+        gen = CACHE_GEN[0]
     got = lightd("GET", path)
     if got[0] == 200:
         with CACHE_LOCK:
-            CACHE[key] = (time.time(), got)
+            if gen == CACHE_GEN[0]:
+                CACHE[key] = (time.time(), got)
     return got
 
 
@@ -524,7 +777,7 @@ def bulk(req):
     with ThreadPoolExecutor(max_workers=24) as ex:
         results = list(ex.map(one, pick))
     with CACHE_LOCK:
-        CACHE.clear()
+        CACHE.clear(); CACHE_GEN[0] += 1
     return 200, {"instance": instance, "value": req["value"],
                  "accepted": sum(r["ok"] for r in results), "of": len(results),
                  "note": "accepted is not the same as lit: the usual 6 wall-switched "
@@ -544,9 +797,12 @@ def bulk(req):
 # one model turn plus whatever it actually has to do. Each turn also carries a
 # fresh /live, so "which lights are on" needs no tool call at all.
 #
-# The conversation lives as long as the process. After WARM_IDLE seconds
-# without a message it is replaced (and re-primed) in the background, so the
-# next "hey" starts clean but still starts warm.
+# The conversation lives as long as the process. WARM_IDLE seconds after the
+# last message a used conversation is replaced (and re-primed) in the background,
+# so the next "hey" starts clean but still starts warm. An unused one just waits:
+# refreshing it on a timer cost about 144 model calls a day for nothing, because
+# each request carries a fresh /live. It is re-primed at the next request only if
+# /context or /levers changed.
 WARM_IDLE = 600
 WARM_MODEL_DEFAULT = "claude-sonnet-5-5"
 WARM_SYSTEM = """You are the voice and chat assistant for this apartment's lights,
@@ -612,6 +868,8 @@ class Warm:
         self.run = None                     # the Run currently receiving events
         self.last = 0.0
         self.gen = 0
+        self.used = False                   # has this conversation had a request yet?
+        self.brief = None                   # /context + /levers it was primed with
 
     def _spawn(self):
         exe = CFG.get("claude_exe") or ""
@@ -632,10 +890,11 @@ class Warm:
             stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
             errors="replace", bufsize=1, creationflags=flags)
         threading.Thread(target=self._read, args=(self.proc, self.gen), daemon=True).start()
+        context, levers = _lightd_text("/context"), _lightd_text("/levers")
+        self.used, self.brief = False, (context, levers)
         prime = ("Briefing for this session. Read it now; do not reply with more "
                  "than the word ready.\n\n=== /context ===\n%s\n\n=== /levers ===\n%s\n\n"
-                 "=== /live (compact) ===\n%s\n" % (
-                     _lightd_text("/context"), _lightd_text("/levers"), _compact_live()))
+                 "=== /live (compact) ===\n%s\n" % (context, levers, _compact_live()))
         self._write(prime)
         self.last = time.time()
 
@@ -667,9 +926,12 @@ class Warm:
                     run.finish("error" if obj.get("is_error") else None)
                     self.last = time.time()
                     self.lock.release()
-        # The process ended. Whatever was waiting on it learns so.
-        if gen == self.gen:
-            self.ready.clear()
+        # The process ended. Whatever was waiting on it learns so. If another one
+        # has been started since, what is waiting now is waiting on that one.
+        if gen != self.gen:
+            return
+        self.ready.clear()
+        if self.proc is proc:
             self.proc = None
         run = self.run
         if run:
@@ -677,6 +939,15 @@ class Warm:
             run.emit({"type": "dashboard_error", "text": "Claude stopped."})
             run.finish("stopped")
             self.lock.release()
+
+    def _stale_now(self):
+        """Used and idle too long, or never used but its briefing has since changed."""
+        if self.proc is None:
+            return False
+        if self.used:
+            return time.time() - self.last > WARM_IDLE
+        now = (_lightd_text("/context"), _lightd_text("/levers"))
+        return now != self.brief and not any(t.startswith("(") for t in now)
 
     def ensure(self):
         if self.proc is None or self.proc.poll() is not None:
@@ -686,7 +957,7 @@ class Warm:
         if not self.lock.acquire(blocking=False):
             return None, "Claude is still answering the last one"
         try:
-            if self.proc is not None and time.time() - self.last > WARM_IDLE:
+            if self._stale_now():
                 self.kill()                 # stale conversation: start over
             self.ensure()
             if not self.ready.wait(timeout=60):
@@ -705,6 +976,7 @@ class Warm:
                 text += VOICE_NOTE
             self.run = run
             self._write(text)
+            self.used = True
             self.last = time.time()
             return run, None
         except Exception as e:
@@ -722,13 +994,13 @@ class Warm:
                 pass
 
     def keeper(self):
-        """Keep one primed and waiting; refresh an idle conversation."""
+        """Keep one primed and waiting; replace a used conversation once it goes idle."""
         while True:
             try:
                 idle = time.time() - self.last
                 if self.run is None and self.lock.acquire(blocking=False):
                     try:
-                        if self.proc is not None and idle > WARM_IDLE:
+                        if self.proc is not None and self.used and idle > WARM_IDLE:
                             self.kill()
                         self.ensure()
                     finally:
@@ -756,7 +1028,9 @@ class Server(ThreadingHTTPServer):
     # Windows will happily let a second process bind the same port when this is
     # on, and then requests land on whichever instance answers first - half of
     # them on stale code. Fail loudly instead.
-    allow_reuse_address = False
+    # On Linux SO_REUSEADDR never allows two listeners; it only stops a closing connection
+    # (FIN-WAIT from the bar) blocking a restart for minutes (2026-12-17).
+    allow_reuse_address = os.name != "nt"
     daemon_threads = True
 
 
@@ -789,8 +1063,7 @@ def vesync_state():
             elif time.time() - VS["relogin"] > 1800:
                 # The saved session was refused: the hourly script logs in again.
                 VS["relogin"] = time.time()
-                subprocess.Popen(["powershell.exe", "-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy",
-                                  "Bypass", "-File", str(HERE / "vesync-daily.ps1")], creationflags=0x08000000)
+                subprocess.Popen([str(HERE / "vesync-daily.sh")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except Exception as e:
             out = {"ok": False, "error": type(e).__name__}
         try:
@@ -826,15 +1099,97 @@ class Handler(BaseHTTPRequestHandler):
         # server is cross-origin readable.
         if self.path.startswith("/api/media/browser"):
             self.send_header("Access-Control-Allow-Origin", self.headers.get("Origin", "*"))
-        self.end_headers()
         try:
+            self.end_headers()
             self.wfile.write(data)
-        except (BrokenPipeError, ConnectionAbortedError):
-            pass
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+            self.close_connection = True
 
     def read_body(self):
         n = int(self.headers.get("Content-Length") or 0)
         return self.rfile.read(n) if n else None
+
+    # ---- to-do list (tasks.py, 2026-12-15) -----------------------------
+    # These change the user's Google account, so: LAN/loopback/Tailscale only, and no cross-site requests.
+    def tasks_ok(self):
+        try:
+            ip = ipaddress.ip_address(self.client_address[0])
+            near = ip.is_private or ip.is_loopback or ip in ipaddress.ip_network("100.64.0.0/10")
+        except ValueError:
+            near = False
+        return near and self.ours()
+
+    # Every write on this server, not only the to-dos (2026-12-23). A page on any
+    # website can POST here from a browser in this apartment without being able to
+    # read the answer, and /api/claude runs Claude on this machine. curl and the
+    # phone send no Origin and pass. The Host check stops a website that points its
+    # own name at this address.
+    def ours(self):
+        host = (self.headers.get("Host") or "").lower()
+        name = re.sub(r":\d+$", "", host).strip("[]")
+        try:
+            ipaddress.ip_address(name)
+        except ValueError:
+            mine = socket.gethostname().lower()
+            if name not in ("localhost", mine) and not re.fullmatch(
+                    re.escape(mine) + r"\.(local|lan|home|[a-z0-9-]+\.ts\.net)", name):
+                return False
+        origin = self.headers.get("Origin")
+        if origin and urllib.parse.urlsplit(origin).netloc.lower() != host:
+            return False
+        return self.headers.get("Sec-Fetch-Site") not in ("cross-site", "same-site")
+
+    def refused(self):
+        """True if this write came from somewhere else, and was answered."""
+        if self.ours():
+            return False
+        self.close_connection = True        # its body was not read
+        sys.stderr.write("refused %s %s from %s (origin %s)\n" % (
+            self.command, self.path, self.client_address[0], self.headers.get("Origin")))
+        self.send_json(403, {"detail": "not from here"})
+        return True
+
+    def tasks_route(self, method, p, q, body):
+        import tasks
+        if not self.tasks_ok():
+            return self.send_json(403, {"detail": "not from here"})
+        redirect = "http://127.0.0.1:%d/api/tasks/oauth" % self.server.server_address[1]
+        try:
+            if method == "GET" and p == "/api/tasks":
+                return self.send_json(200, tasks.get())
+            if method == "GET" and p == "/tasks/connect":
+                return self.send_bytes(200, tasks_connect_page(tasks, redirect).encode(), "text/html; charset=utf-8")
+            if method == "GET" and p == "/api/tasks/oauth":
+                qs = urllib.parse.parse_qs(q)
+                if "code" not in qs:
+                    return self.send_bytes(400, b"No code from Google.", "text/plain")
+                tasks.exchange(qs["code"][0], redirect)
+                return self.send_bytes(200, b"<h2 style='font-family:sans-serif'>Google Tasks connected. You can close this tab.</h2>", "text/html")
+            if method != "POST":
+                return self.send_json(405, {"detail": "method"})
+            if (self.headers.get("Content-Type") or "").split(";")[0].strip() != "application/json":
+                return self.send_json(415, {"detail": "json only"})
+            req = json.loads(body or b"{}")
+            if p == "/api/tasks":
+                return self.send_json(200, {"ok": True, "task": tasks.add(req.get("title"), req.get("due"))})
+            if p == "/api/tasks/client":
+                tasks.set_client(req.get("json") or "")
+                return self.send_json(200, {"ok": True, "url": tasks.auth_url(redirect)})
+            if p == "/api/tasks/oauth-paste":
+                qs = urllib.parse.parse_qs(urllib.parse.urlsplit((req.get("url") or "").strip()).query)
+                if "code" not in qs:
+                    return self.send_json(400, {"detail": "that address has no code= in it"})
+                tasks.exchange(qs["code"][0], redirect)
+                return self.send_json(200, {"ok": True})
+            m = re.fullmatch(r"/api/tasks/([A-Za-z0-9_-]{1,200})/(done|undo)", p)
+            if m:
+                return self.send_json(200, {"ok": tasks.set_done(m.group(1), m.group(2) == "done")})
+            return self.send_json(404, {"detail": "no such route"})
+        except ValueError as e:
+            return self.send_json(400, {"detail": str(e)})
+        except Exception as e:
+            sys.stderr.write("tasks: %s %s\n" % (type(e).__name__, e))
+            return self.send_json(502, {"detail": "Google Tasks: %s" % type(e).__name__})
 
     # ---- routing -------------------------------------------------------
     def do_GET(self):
@@ -898,6 +1253,17 @@ class Handler(BaseHTTPRequestHandler):
         # The launcher's four keys. No token, like everything else the page
         # reads: this is a preference, and anyone who can load the page can
         # already drive every light in the flat.
+        if p == "/api/tasks" or p.startswith("/api/tasks/") or p == "/tasks/connect":
+            return self.tasks_route("GET", p, q, None)
+        if p == "/api/reminders":
+            return self.send_json(200, {"reminders": reminders_list()})
+        m = re.fullmatch(r"/api/reminders/say/(r\d+)\.mp3", p)
+        if m:
+            audio = REM_AUDIO.get(m.group(1))
+            if not audio:
+                return self.send_json(404, {"detail": "no audio"})
+            return self.send_bytes(200, audio, "audio/mpeg")
+
         if p == "/api/favourites":
             return self.send_json(200, {"favourites": favourites()})
 
@@ -981,16 +1347,16 @@ class Handler(BaseHTTPRequestHandler):
         try:
             while True:
                 with run.cond:
-                    while len(run.events) <= sent and not run.done:
+                    if len(run.events) <= sent and not run.done:
                         run.cond.wait(timeout=10.0)
-                        if len(run.events) <= sent and not run.done:
-                            # Keep-alive: a long tool call looks idle, and an
-                            # idle stream gets dropped by phone browsers.
-                            self.wfile.write(b": keepalive\n\n")
-                            self.wfile.flush()
                     batch = run.events[sent:]
                     finished = run.done
                     sent += len(batch)
+                if not batch and not finished:
+                    # Keep-alive: a long tool call looks idle, and an idle stream
+                    # gets dropped by phone browsers. Written with the lock free,
+                    # so one sleeping tablet cannot stall the run itself.
+                    self.wfile.write(b": keepalive\n\n")
                 for obj in batch:
                     payload = json.dumps(obj, ensure_ascii=False)
                     self.wfile.write(("data: %s\n\n" % payload).encode("utf-8"))
@@ -1007,6 +1373,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         parts = urllib.parse.urlsplit(self.path)
         p, q = parts.path, parts.query
+        # The browser bridge is posted by an extension and has its own token.
+        if p != "/api/media/browser" and self.refused():
+            return
         body = self.read_body()
 
         if p == "/api/claude":
@@ -1027,6 +1396,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(409, {"ok": False, "detail": err})
             return self.send_json(200, {"ok": True, "id": run.id,
                                         "stream": "/api/claude/stream?id=" + run.id})
+
+        if p == "/api/tasks" or p.startswith("/api/tasks/"):
+            return self.tasks_route("POST", p, q, body)
+        if p == "/api/reminders":
+            try:
+                return self.send_json(200, {"ok": True, "reminder": reminders_add(json.loads(body or b"{}"))})
+            except Exception as e:
+                return self.send_json(400, {"detail": str(e)})
+        m = re.fullmatch(r"/api/reminders/(r\d+)/done", p)
+        if m:
+            ok = reminders_done(m.group(1))
+            return self.send_json(200 if ok else 404, {"ok": ok})
 
         if p == "/api/bulk":
             try:
@@ -1164,19 +1545,29 @@ class Handler(BaseHTTPRequestHandler):
         # Was missing, so PUT /themes/{id} and PUT /daycycle/config - the two
         # ways the dashboard writes rather than reads - came back 501 from
         # BaseHTTPRequestHandler before ever reaching lightd.
+        if self.refused():
+            return
         parts = urllib.parse.urlsplit(self.path)
         if parts.path.startswith("/api/lightd/"):
             return self.proxy("PUT", parts.path[len("/api/lightd"):], parts.query, self.read_body())
         return self.send_json(404, {"detail": "no route"})
 
     def do_PATCH(self):
+        if self.refused():
+            return
         parts = urllib.parse.urlsplit(self.path)
         if parts.path.startswith("/api/lightd/"):
             return self.proxy("PATCH", parts.path[len("/api/lightd"):], parts.query, self.read_body())
         return self.send_json(404, {"detail": "no route"})
 
     def do_DELETE(self):
+        if self.refused():
+            return
         parts = urllib.parse.urlsplit(self.path)
+        m = re.fullmatch(r"/api/reminders/(r\d+)", parts.path)
+        if m:
+            ok = reminders_done(m.group(1), delete=True)
+            return self.send_json(200 if ok else 404, {"ok": ok})
         if parts.path.startswith("/api/lightd/"):
             return self.proxy("DELETE", parts.path[len("/api/lightd"):], parts.query, self.read_body())
         return self.send_json(404, {"detail": "no route"})
@@ -1196,7 +1587,7 @@ class Handler(BaseHTTPRequestHandler):
             sys.stderr.write("     %s\n" % data[:300].decode("utf-8", "replace"))
         if method != "GET":
             with CACHE_LOCK:
-                CACHE.clear()
+                CACHE.clear(); CACHE_GEN[0] += 1
         self.send_bytes(status, data, ctype)
 
 
@@ -1230,6 +1621,7 @@ def main():
     print("lightd     %s  (actor %s)" % (CFG["lightd_url"], CFG["actor"]))
     print("claude     %s" % (CFG.get("claude_exe") or "not found"))
     threading.Thread(target=WARM_CLAUDE.keeper, daemon=True).start()
+    threading.Thread(target=reminders_loop, daemon=True).start()
     if not a.no_browser:
         threading.Timer(0.4, lambda: webbrowser.open(url)).start()
     try:

@@ -1024,6 +1024,11 @@ html[data-mood="night"]{--orb-a:#2b5f78; --orb-b:#08202f; --orb-glow:rgba(90,220
   overflow-x:auto; scrollbar-width:none;
 }
 .navwrap::-webkit-scrollbar{display:none}
+.quicklinks{position:relative; z-index:10; display:flex; flex-wrap:wrap; gap:.4rem;
+  padding:.55rem clamp(.7rem,2vw,1.3rem) 0}
+.quicklinks a{color:var(--ink); text-decoration:none; cursor:pointer}
+.quicklinks a:hover{border-color:var(--rim)}
+html.bar .quicklinks{display:none}
 nav{
   display:inline-flex; gap:.25rem; padding:.3rem; border-radius:16px;
   background:
@@ -3788,9 +3793,9 @@ html.bar #media-vol::-webkit-slider-thumb{width:1.6rem; height:1.6rem; margin-to
 /* --- quick apply: four favourites at a size you can hit without aiming --- */
 html.bar .bar-quick .quick{
   flex:1; min-height:0; display:grid;
-  grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:.6rem;
+  grid-template-columns:1fr 1fr; grid-auto-rows:calc((100% - .6rem) / 2); gap:.6rem;
+  overflow-y:auto;   /* 2026-12-15: up to six favourites; keys 5-6 scroll instead of hiding */
 }
-html.bar .bar-quick .quick > *:nth-child(n+5){display:none}
 html.bar .bar-quick .quick > *{height:auto; min-height:0}
 
 /* The day has no column of its own any more - it is the lower half of the
@@ -4153,6 +4158,7 @@ html.bar #mini-console #mini-send{width:2.9rem; height:2.9rem}
 html.bar #mini-console .type-row textarea{padding:.4rem 0; min-height:0}
 </style>
 <script src="/daily/window.js"></script>
+<!-- window.js 2026-11-13: reminders card, hourly row, next-change pill. A change to this file is what reloads the bar. 2026-12-21: live scenes, speed report, anime loops, calendar re-read, one-day background choice, half-speed loops, indoor today. -->
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -4196,6 +4202,34 @@ html.bar #mini-console .type-row textarea{padding:.4rem 0; min-height:0}
        places and made the nav longer for no gain. Today's console is now the
        console: taller, with the prompt chips under it. -->
 </nav></div>
+
+<!-- Quick links to the other pages on this laptop (user request, 2026-12-09).
+     Full page only; hidden on the bar. Built from location.hostname so no LAN
+     address is written into this (public) file. -->
+<div class="quicklinks" id="quicklinks" aria-label="Links"></div>
+<script>
+(function(){
+  const h = location.hostname, loop = /^(127\.|localhost$)/.test(h);
+  const ha = "__HA_URL__";
+  const links = [
+    ["Download page",   `http://${h}:8793/`],
+    ["Download history",`http://${h}:8793/history`],
+    ["Library & downloads",`http://${h}:8793/library`],
+    ["Download alerts", `http://${h}:8794/dl`],
+    ["Jellyfin",        `http://${h}:8096/`],
+    ["Home Assistant",  /^https?:/.test(ha) ? ha : null],
+    ["qBittorrent",     loop ? "http://127.0.0.1:8080/" : null],   // only reachable on the laptop itself
+  ];
+  const box = document.getElementById("quicklinks");
+  for (const [name, url] of links) {
+    if (!url) continue;
+    const a = document.createElement("a");
+    a.className = "pill"; a.href = url; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = name + " \u2197";
+    box.appendChild(a);
+  }
+})();
+</script>
 
 <main>
   <!-- ------------------------------------------------------------- TODAY -->
@@ -7997,7 +8031,12 @@ const QUICK_SLOTS = 6;
 /* Seeded with the cold-start row so the first paint is a full six keys.
    Starting from the two pinned ones flashed a half-empty panel for as long as
    the two theme requests took. */
-let QUICK = QUICK_PINNED.concat(QUICK_COLD.map(id => quickSwatch(id, null)));
+/* 2026-12-15: the quick row is the starred themes and nothing else, so the first paint is the
+   cached stars, not filler that flashes and then vanishes. */
+let QUICK = cachedFavs().map(id => {
+  const p = QUICK_PINNED.find(x => x.id === id);
+  return p ? {...p} : quickSwatch(id, id.charAt(0).toUpperCase() + id.slice(1));
+});
 
 /* A theme with no hand-picked swatch still needs one. sceneArt already turns a
    name into the palette its lights will actually show, so the row stays
@@ -8016,7 +8055,7 @@ function quickSwatch(id, name){
    Kept in localStorage, which is per-screen on purpose - the bar by the door
    and a phone in the kitchen do not want the same four - and read defensively,
    because a panel in a private window has no storage at all. */
-const FAV_MAX = 4, FAV_KEY = "quick.favourites";
+const FAV_MAX = 6, FAV_KEY = "quick.favourites";
 /* Held on the dashboard server, not in this browser.
    localStorage was the wrong home for them twice over: it is per profile, so
    the panel by the door and a phone in the kitchen disagreed about which four
@@ -8045,10 +8084,13 @@ async function loadFavs(){
   const r = await fetch("/api/favourites").then(x => x.ok ? x.json() : null).catch(()=>null);
   const remote = (r && Array.isArray(r.favourites)) ? r.favourites : null;
   const local = cachedFavs();
-  if(remote && remote.length){ S.favs = remote.slice(0, FAV_MAX);
-                               try{ localStorage.setItem(FAV_KEY, JSON.stringify(S.favs)); }catch(e){} }
-  else if(local.length && remote){ setFavs(local); }
-  else S.favs = remote || local;
+  // null = the server has never been given a list, so this browser's cached stars go up.
+  // [] = someone cleared them on purpose; never bring old ones back from a cache.
+  const unset = !!(r && r.favourites === null);
+  if(remote){ S.favs = remote.slice(0, FAV_MAX);
+              try{ localStorage.setItem(FAV_KEY, JSON.stringify(S.favs)); }catch(e){} }
+  else if(unset && local.length){ setFavs(local); }
+  else S.favs = local;
   return S.favs;
 }
 function toggleFav(id, name){
@@ -8057,11 +8099,11 @@ function toggleFav(id, name){
     l.splice(i, 1);
     toast(`${name || id} is no longer a favourite`);
   } else {
+    // Six keys on the dock. A seventh is refused rather than silently dropping
+    // the oldest one (2026-12-15).
+    if(l.length >= FAV_MAX){ toast(`Six favourites already. Unstar one first`); return; }
     l.push(id);
-    // Four keys, so the oldest star gives way rather than the press being
-    // refused - a full list that just says no is a dead control.
-    const dropped = l.length > FAV_MAX ? l.shift() : null;
-    toast(dropped ? `${name || id} starred — ${dropped} made way` : `${name || id} starred`);
+    toast(`${name || id} starred`);
   }
   setFavs(l);
   loadThemeList();
@@ -8076,6 +8118,17 @@ function paintQuick(){
   // button is not a thing, and on a touch panel the two need their own hit
   // areas anyway.
   const starred = favs();
+  // No favourites: one wide key that opens the theme list, so the row is never a dead gap (2026-12-15).
+  if(!QUICK.length){
+    $("#quick").innerHTML = `<button class="qempty" type="button">☆ Star themes in All themes</button>`;
+    $("#quick .qempty").onclick = e => {
+      e.stopPropagation();
+      const all = document.querySelector("#w-alltheme");
+      if(all) return all.click();
+      const sel = $("#q-more"); if(sel){ sel.focus(); if(sel.showPicker) try{ sel.showPicker(); }catch(_){} }
+    };
+    return;
+  }
   $("#quick").innerHTML = QUICK.map(t => {
     const art = sceneArt(t.nm || t.id);
     const vars = art.colors.slice(0,4).map((c,i)=>`--sc${i+1}:${c}`).join(";");
@@ -8260,10 +8313,7 @@ $("#q-fav").onclick = ()=>{
 /* Builds the row and the dropdown together, because they partition one list:
    whatever earns a key must not also be buried in "more themes". */
 async function loadThemeList(){
-  const [all, pop] = await Promise.all([
-    api("/themes"),
-    api("/themes/popular?limit=12"),
-  ]);
+  const all = await api("/themes");
   if(!all.ok) return;
 
   const names = {};
@@ -8279,20 +8329,7 @@ async function loadThemeList(){
     row.push(pin ? {...pin, nm: names[id]} : quickSwatch(id, names[id]));
     taken.add(id);
   }
-  for(const p of QUICK_PINNED){
-    // Skip a pinned theme that no longer exists rather than offering a key
-    // that 404s - these two are files on disk and can be deleted.
-    if(!names[p.id] || taken.has(p.id)) continue;
-    row.push({...p, nm: names[p.id]});
-    taken.add(p.id);
-  }
-  const ranked = (pop.ok ? pop.body.themes.map(t => t.theme) : []).concat(QUICK_COLD);
-  for(const id of ranked){
-    if(row.length >= QUICK_SLOTS) break;
-    if(taken.has(id) || !names[id]) continue;
-    row.push(quickSwatch(id, names[id]));
-    taken.add(id);
-  }
+  // Only starred themes get a key (2026-12-15). Everything else is in "More themes".
   QUICK = row;
   paintQuick();
 
@@ -8403,38 +8440,24 @@ function syncMaster(){
   s.value = avg;
   paintMaster();
 }
+/* One call, carried out by lightd: real lights only (going through every device
+   here also switched on the fan and the aroma diffuser), all at once, scenes
+   left running, and a light that cannot be reached is counted as that. */
+async function allLights(pct, doing){
+  toast(doing);
+  const r = await post(`/lights/level?pct=${pct}`);
+  if(!r.ok) return toast("the lights did not change", true);
+  const n = r.body.summary || {}, miss = (n.unreachable || 0) + (n.failed || 0);
+  toast(`${n.ok || 0} changed${miss ? `, ${miss} did not answer` : ""}`);
+}
 async function master(pct){
   MASTER.busy = true;
-  toast(pct ? `every light to ${pct}%…` : "switching everything off…");
-  let ok = 0, fail = 0;
-  for(const d of S.devs){
-    const url = `/devices/${encodeURIComponent(d.device)}/command`;
-    let r;
-    if(!pct){
-      r = await post(url, {action:"power", value:false});
-    } else {
-      // Power first, and only when it is needed: a light that is off cannot
-      // show a brightness, and a light already on does not need telling twice.
-      if(!d.power) await post(url, {action:"power", value:true});
-      r = await post(url, {action:"brightness", value:pct});
-    }
-    (r && r.ok) ? ok++ : fail++;
-  }
-  MASTER.busy = false;
-  // Six of nineteen lights here are usually on wall switches and unreachable;
-  // that is normal, and worth saying rather than claiming success.
-  toast(`${ok} changed${fail ? `, ${fail} did not answer` : ""}`);
-  setTimeout(()=> loadDevices(true), 900);
+  try{ await allLights(pct, pct ? `every light to ${pct}%…` : "switching everything off…"); }
+  finally{ setTimeout(()=>{ MASTER.busy = false; loadDevices(true); }, 900); }
 }
 
 async function bulk(on){
-  toast(on ? "switching everything on…" : "switching everything off…");
-  let ok = 0, fail = 0;
-  for(const d of S.devs){
-    const r = await post(`/devices/${encodeURIComponent(d.device)}/command`, {action:"power", value:on});
-    r.ok ? ok++ : fail++;
-  }
-  toast(`${ok} changed${fail?`, ${fail} did not answer`:""}`);
+  await allLights(on ? 100 : 0, on ? "switching everything on…" : "switching everything off…");
   loadDevices(true);
 }
 $("#b-panic").onclick = async ()=>{
@@ -9035,12 +9058,17 @@ function wireMic(){
                     document.activeElement === $("#mini-prompt");
   async function look(){
     try{
-      const r = await fetch(location.pathname, {cache:"no-store"});
-      if(!r.ok) return;
-      const body = await r.text();
-      const len = String(body.length);
-      if(known === null){ known = len; return; }
-      if(len !== known && !busy()) location.reload();
+      // The page and the bar's own script, compared whole: by length alone an
+      // edit that kept the size, or any edit to window.js, never arrived.
+      const got = [];
+      for(const u of [location.pathname, "/daily/window.js"]){
+        const r = await fetch(u, {cache:"no-store"});
+        if(!r.ok) return;
+        got.push(await r.text());
+      }
+      const seen = got.join("");
+      if(known === null){ known = seen; return; }
+      if(seen !== known && !busy()) location.reload();
     }catch{ /* server restarting; the next look will do */ }
   }
   setInterval(look, 60000);
