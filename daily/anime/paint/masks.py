@@ -28,6 +28,8 @@ def build(name, look, full=False):
     if not M.get("indoor"):
         s = (d < M.get("far", .022)).astype(np.uint8); s[int(M.get("horizon", 420)):] = 0
         n, lab = cv2.connectedComponents(s); top = set(np.unique(lab[:6])) - {0}; s = np.isin(lab, list(top)).astype(np.uint8) if top else s
+        if not M.get("floats"):     # a patch hanging free in the sky is a cloud the depth model took for a thing; "floats" for balloons
+            n, lab = cv2.connectedComponents(1 - s, connectivity=4); s = (~np.isin(lab, np.unique(lab[-1])) | (s > 0)).astype(np.uint8)
         s = cv2.erode(s, np.ones((3, 3), np.uint8))
         sky = cv2.GaussianBlur(s.astype(np.float32), (0, 0), 1.3); real = sky.copy()
         for x0, y0, x1, y1 in M.get("notsky", []): b = np.zeros((H, W), np.float32); b[max(0, y0):y1, x0:x1] = 1; sky *= 1 - cv2.GaussianBlur(b, (0, 0), 28)     # soft, or the edge shows
