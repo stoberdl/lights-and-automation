@@ -1149,6 +1149,35 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json(403, {"detail": "not from here"})
         return True
 
+    # ---- photos of food into the VeSync diary (foodlog.py, 2026-12-23) ---
+    def food_route(self, method, p, body):
+        if not self.tasks_ok():
+            return self.send_json(403, {"detail": "not from here"})
+        try:
+            if method == "GET" and p == "/food":
+                return self.send_bytes(200, (HERE / "food.html").read_bytes(), "text/html; charset=utf-8")
+            import foodlog
+            if method == "GET" and p == "/api/food/day":
+                return self.send_json(200, foodlog.today())
+            if method != "POST":
+                return self.send_json(404, {"detail": "no such route"})
+            if (self.headers.get("Content-Type") or "").split(";")[0].strip() != "application/json":
+                return self.send_json(415, {"detail": "json only"})
+            req = json.loads(body or b"{}")
+            if p == "/api/food/read":
+                exe = CFG.get("claude_exe") or shutil.which("claude")
+                return self.send_json(200, foodlog.read(foodlog.images_from(req), req.get("note"), exe))
+            if p in ("/api/food/add", "/api/food/undo"):
+                r = foodlog.add(req) if p.endswith("add") else foodlog.undo(str(req.get("id")))
+                VS["at"] = 0                       # the bar's calorie line reads afresh
+                return self.send_json(200, r)
+            return self.send_json(404, {"detail": "no such route"})
+        except (ValueError, KeyError, AttributeError) as e:
+            return self.send_json(400, {"detail": str(e) or "bad request"})
+        except Exception as e:
+            sys.stderr.write("food: %s %s\n" % (type(e).__name__, str(e)[:300]))
+            return self.send_json(502, {"detail": "Could not reach %s. Try again." % ("VeSync" if p.endswith(("add", "undo", "day")) else "Claude")})
+
     def tasks_route(self, method, p, q, body):
         import tasks
         if not self.tasks_ok():
@@ -1255,6 +1284,8 @@ class Handler(BaseHTTPRequestHandler):
         # already drive every light in the flat.
         if p == "/api/tasks" or p.startswith("/api/tasks/") or p == "/tasks/connect":
             return self.tasks_route("GET", p, q, None)
+        if p == "/food" or p.startswith("/api/food/"):
+            return self.food_route("GET", p, None)
         if p == "/api/reminders":
             return self.send_json(200, {"reminders": reminders_list()})
         m = re.fullmatch(r"/api/reminders/say/(r\d+)\.mp3", p)
@@ -1399,6 +1430,8 @@ class Handler(BaseHTTPRequestHandler):
 
         if p == "/api/tasks" or p.startswith("/api/tasks/"):
             return self.tasks_route("POST", p, q, body)
+        if p.startswith("/api/food/"):
+            return self.food_route("POST", p, body)
         if p == "/api/reminders":
             try:
                 return self.send_json(200, {"ok": True, "reminder": reminders_add(json.loads(body or b"{}"))})

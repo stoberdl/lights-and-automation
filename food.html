@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Log food</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#11151f">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11151f;color:#eef1f8;font:17px/1.45 system-ui,-apple-system,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:auto}h1{font-size:24px;margin:4px 0 14px}.dim{color:#a3adc2;font-size:15px}
+button,.pick{font:600 17px system-ui;border:0;border-radius:14px;min-height:50px;padding:0 18px;color:#fff;background:#2a3348;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.go{background:#3f7ff0;width:100%}.go:disabled{opacity:.45}.row{display:flex;gap:10px}.row>*{flex:1}
+input,select{font:17px system-ui;color:inherit;background:#1b2233;border:1px solid #36415a;border-radius:12px;min-height:48px;padding:0 12px;width:100%}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}.pick:focus-within,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8db6ff;outline-offset:2px}
+#thumbs{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}#thumbs button{padding:0;min-height:0;border-radius:12px;overflow:hidden;position:relative}#thumbs img{height:92px;display:block}#thumbs span{position:absolute;right:4px;top:4px;background:#000b;border-radius:99px;width:26px;height:26px;line-height:26px}
+.card{background:#1a2030;border-radius:18px;padding:16px;margin:14px 0}.tag{display:inline-block;font-size:14px;font-weight:600;border-radius:99px;padding:3px 11px;background:#24513a;color:#a9efc4}.tag.est{background:#574318;color:#ffdc8f}
+.kcal{font-size:38px;font-weight:700;line-height:1.1;margin:10px 0 2px}.mac{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}label{display:block;font-size:14px;color:#a3adc2}label input,label select{margin-top:4px;color:#eef1f8}
+details{margin:10px 0}summary{cursor:pointer;color:#a9c6ff;min-height:40px;line-height:40px}.opt{width:100%;justify-content:flex-start;text-align:left;margin:6px 0;padding:10px 14px;font-weight:500}.opt small{color:#a3adc2;display:block}
+.ok{color:#a9efc4;font-weight:600}.bad{color:#ffb0a6}#list div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #2a3348;gap:12px}
+</style><main><h1>Log food</h1>
+<div class="row"><label class="pick go">Take photo<input type="file" id="cam" accept="image/*" capture="environment"></label><label class="pick">From library<input type="file" id="lib" accept="image/*" multiple></label></div>
+<p class="dim">The barcode or nutrition label is the most exact. For a plate, include a fork or your hand.</p>
+<div id="thumbs"></div><input id="note" placeholder="Optional: “ate half”, “two bowls”" maxlength="300" aria-label="Note">
+<p><button class="go" id="read" disabled>Read photos</button></p><p id="msg" role="status" class="dim"></p><div id="cards"></div>
+<h2 style="font-size:18px">Today</h2><div id="list" class="dim">…</div></main>
+<script>
+const $=s=>document.querySelector(s),pics=[],MEALS=["breakfast","lunch","dinner","snack"];
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null));return e;};
+const h=new Date().getHours(),mealNow=h<11?"breakfast":h<16?"lunch":h<22&&h>=17?"dinner":"snack";
+async function api(u,b){const r=await fetch(u,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{cache:"no-store"});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||"No answer from the laptop");return j;}
+async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1800/Math.max(i.naturalWidth,i.naturalHeight)),c=el("canvas",{width:i.naturalWidth*k,height:i.naturalHeight*k});c.getContext("2d").drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.86);}finally{URL.revokeObjectURL(u);}}
+async function take(e){for(const f of[...e.target.files].slice(0,4-pics.length)){try{pics.push(await shrink(f));}catch{$("#msg").textContent="That file is not a picture this phone can open.";}}e.target.value="";thumbs();}
+function thumbs(){$("#thumbs").replaceChildren(...pics.map((p,i)=>el("button",{ariaLabel:"Remove photo "+(i+1),onclick(){pics.splice(i,1);thumbs();}},el("img",{src:p,alt:""}),el("span",{textContent:"✕"}))));$("#read").disabled=!pics.length;}
+$("#cam").onchange=$("#lib").onchange=take;
+$("#read").onclick=async()=>{const b=$("#read");b.disabled=true;$("#cards").replaceChildren();const t0=Date.now(),t=setInterval(()=>$("#msg").textContent="Reading… "+Math.round((Date.now()-t0)/1000)+" s",500);
+ try{const r=await api("/api/food/read",{images:pics,note:$("#note").value});clearInterval(t);$("#msg").textContent=r.items.length?"Check it, then tap Add.":(r.problem||"No food found in the photo.");$("#cards").append(...r.items.map(card));}
+ catch(e){clearInterval(t);$("#msg").textContent=e.message;}finally{b.disabled=!pics.length;}};
+const SRC={label:"From the label",barcode:"Exact product, by barcode",estimate:"Estimate",search:"Pick the product",db:"From VeSync’s database"};
+const MAIN=[["proteinG","Protein g"],["totalCarbsG","Carbs g"],["totalFatG","Fat g"]],MORE=[["saturatedFatG","Saturated fat g"],["transFatG","Trans fat g"],["dietaryFiberG","Fibre g"],["sugarsG","Sugar g"],["cholesterolMg","Cholesterol mg"],["sodiumMg","Sodium mg"],["potassiumMg","Potassium mg"],["calciumMg","Calcium mg"],["ironMg","Iron mg"]];
+function card(x){const c=el("div",{className:"card"});let id=crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random();x.servings=x.servings||1;
+ function draw(){c.replaceChildren(el("span",{className:"tag"+(x.source==="estimate"||x.source==="search"?" est":""),textContent:SRC[x.source]}));
+  if(x.source==="search"){c.append(el("p",{textContent:x.name}));if(!x.options.length)c.append(el("p",{className:"dim",textContent:"Nothing found. Photograph the nutrition label or barcode instead."}));
+   c.append(...x.options.map(o=>el("button",{className:"opt",onclick(){Object.assign(x,o,{source:"db"});draw();}},el("span",{},(o.brand?o.brand+" ":"")+o.name,el("small",{textContent:Math.round(o.facts.caloriesKcal||0)+" kcal per "+o.unit+(o.grams?" ("+o.grams+" g)":"")})))));return;}
+  const total=el("div",{className:"kcal"}),per=el("div",{className:"dim"}),sum=()=>{const k=(+x.facts.caloriesKcal||0)*(+x.servings||0);total.textContent=Math.round(k)+" kcal";per.textContent=x.source==="estimate"&&x.high?"Likely "+Math.round(x.low*x.servings)+" to "+Math.round(x.high*x.servings):Math.round(x.facts.caloriesKcal||0)+" per "+x.unit+(x.grams?" ("+x.grams+" g)":"");};
+  const f=(k,l)=>el("label",{},l,el("input",{type:"number",inputMode:"decimal",min:0,step:"any",value:x.facts[k]??"",oninput(e){x.facts[k]=e.target.value===""?null:+e.target.value;sum();}}));
+  const add=el("button",{className:"go",textContent:"Add to VeSync"}),out=el("p",{role:"status"});let meal=mealNow;
+  add.onclick=async()=>{add.disabled=true;out.className="dim";out.textContent="Saving…";try{const r=await api("/api/food/add",{id,meal,name:x.name,brand:x.brand,gtin:x.gtin,food_id:x.food_id,unit:x.unit,grams:x.grams,servings:+x.servings,facts:x.facts});
+    const un=el("button",{textContent:"Undo",onclick:async()=>{un.disabled=true;try{await api("/api/food/undo",{id});id+="x";out.className="dim";out.textContent="Taken back.";add.disabled=false;today();}catch(e){un.disabled=false;out.append(" "+e.message);}}});
+    out.className=r.seen?"ok":"dim";out.replaceChildren(r.seen?"In your VeSync diary: "+Math.round(r.kcal)+" kcal. ":"Sent, but VeSync does not show it yet. ",un);today();}catch(e){out.className="bad";out.textContent=e.message;add.disabled=false;}};
+  c.append(total,per,el("label",{},"Name",el("input",{value:x.name,oninput(e){x.name=e.target.value;}})),
+   el("div",{className:"row",style:"margin-top:10px"},el("label",{},"Servings",el("input",{type:"number",inputMode:"decimal",min:0,step:"any",value:x.servings,oninput(e){x.servings=e.target.value;sum();}})),
+    el("label",{},"Meal",el("select",{onchange(e){meal=e.target.value;}},...MEALS.map(m=>el("option",{value:m,textContent:m[0].toUpperCase()+m.slice(1),selected:m===mealNow}))))),
+   el("div",{className:"mac"},...MAIN.map(a=>f(...a))),el("details",{},el("summary",{textContent:"All nutrition facts, per serving"}),el("div",{className:"mac"},f("caloriesKcal","Calories"),...MORE.map(a=>f(...a)))),
+   x.note?el("p",{className:"dim",textContent:x.note}):"",add,out);sum();}
+ draw();return c;}
+async function today(){try{const d=await api("/api/food/day");$("#list").replaceChildren(...(d.items.length?d.items.map(i=>el("div",{},el("span",{textContent:i.name}),el("b",{textContent:i.kcal}))):["Nothing logged yet."]));}catch{$("#list").textContent="VeSync did not answer.";}}
+today();
+</script></html>

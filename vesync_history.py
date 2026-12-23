@@ -15,8 +15,8 @@ def item_kcal(f):
     # dailyServing is what was eaten, in dailyFoodUnit.
     if f.get("dailyFoodUnit") == "g" and f.get("foodWeightG") and f.get("dailyServing") is not None:
         return k * f["dailyServing"] / f["foodWeightG"]
-    if f.get("dailyServing") is not None and f.get("serving"):
-        return k * f["dailyServing"] / f["serving"]
+    # Any other unit: the stored kcal is already the whole amount eaten (checked 2026-12-23
+    # against VeSync's own day totals; multiplying again made 2026-10-28 1568 instead of 1297).
     return k
 
 def day_kcal(rec):
