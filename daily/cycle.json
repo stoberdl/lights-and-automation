@@ -1242,14 +1242,16 @@
           "scene": {
             "file": "scenes/christmas-market-square.js",
             "fn": "christmasMarketSquareArt",
-            "opts": {}
+            "opts": {},
+            "loop": "christmas-market"
           },
           "night": {
             "file": "scenes/christmas-market-square.js",
             "fn": "christmasMarketSquareArt",
             "opts": {
               "time": "night"
-            }
+            },
+            "loop": "christmas-market"
           },
           "fx": [],
           "nightFx": []
@@ -1692,6 +1694,26 @@
               "time": "night"
             }
           }
+        },
+        {
+          "id": "toy-shop-street",
+          "name": "Toy shop street",
+          "scene": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {},
+            "loop": "toy-shop-street"
+          },
+          "night": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "toy-shop-street"
+          },
+          "fx": [],
+          "nightFx": []
         }
       ]
     },
@@ -2099,6 +2121,26 @@
           },
           "fx": [],
           "nightFx": []
+        },
+        {
+          "id": "toy-shop-street",
+          "name": "Toy shop street",
+          "scene": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {},
+            "loop": "toy-shop-street"
+          },
+          "night": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "toy-shop-street"
+          },
+          "fx": [],
+          "nightFx": []
         }
       ]
     },
@@ -2353,6 +2395,26 @@
           "nightFx": [
             "stars-twinkle"
           ]
+        },
+        {
+          "id": "frozen-lake-cabin",
+          "name": "Frozen lake cabin",
+          "scene": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {},
+            "loop": "frozen-lake-cabin"
+          },
+          "night": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "frozen-lake-cabin"
+          },
+          "fx": [],
+          "nightFx": []
         }
       ]
     },
@@ -2772,6 +2834,26 @@
           "nightFx": [
             "stars-twinkle"
           ]
+        },
+        {
+          "id": "frozen-lake-cabin",
+          "name": "Frozen lake cabin",
+          "scene": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {},
+            "loop": "frozen-lake-cabin"
+          },
+          "night": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "frozen-lake-cabin"
+          },
+          "fx": [],
+          "nightFx": []
         }
       ]
     },
