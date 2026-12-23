@@ -6,9 +6,8 @@ short headline that answers "what's going on today". Work in
 `%USERPROFILE%\Desktop\Lights\daily\`. Run unattended: nobody will answer
 questions, so decide and log your reasons.
 
-Read `..\CLAUDE.md` first for how the dashboard and lightd work. Do not edit
-`..\index.html`, and never rewrite any file through PowerShell
-`Get-Content`/`Set-Content`. Use your file tools.
+Read `../CLAUDE.md` first for how the dashboard and lightd work. Do not edit
+`../index.html`. Use your file tools to change files.
 
 ---
 
@@ -104,6 +103,32 @@ anything else at the top level; the page evaluates the file together with
 `rng()` and `mix()` from the helpers. `scenes\hunters-moon-lake.js` has the
 mountain shading that fixed the "vertical seams" fault; copy its approach.
 
+**d. A painted scene (the normal choice since 2026-12-23).** The user chose
+this look: a hand-painted anime background with gentle movement, as a video
+loop for day, dusk and night. Read `anime/paint/README.md` first.
+- `anime/plan.json` says which date shows which scene. Keep every entry that
+  is there. A date in the plan is finished as far as pictures go: write only
+  its text, and give `scene` and `night` a fitting existing drawn scene from
+  `scenes/` as the fallback (the usual shape). Never write `loop` yourself;
+  `anime/build.py` adds it when the video exists.
+- For a date you were told to fill, first look through `anime/paint/scenes.json`
+  for a place that fits the season and that day's headline and has not been
+  shown within fourteen days. `anime/paint/paint.sh wait <scene> dusk` answers
+  "ready" at once when it is already painted. Put `"<date>": "<scene>"` in
+  `anime/plan.json` and that date is done.
+- Only when nothing there fits, add one new scene: an entry in `scenes.json`
+  with `"guide": "none"`, a prompt and `pools`; put the date in `plan.json` so
+  it is painted first; run `anime/paint/paint.sh start`, then
+  `anime/paint/paint.sh wait <scene> dusk` again and again until it says
+  "ready" (about 16 minutes, longer if another picture is in progress).
+  `paint.sh view <scene> dusk calendar/<scene>.png`, open it, and hold it
+  against the list at the end of the README. One second try with another
+  `seed` is allowed. If it is still not good, take the scene out again and
+  plan the best fitting existing one, and say so in the review.
+- When it is good, write its `moves.json` entry from the grid. Night, day and
+  the videos are then made after you finish.
+- Do not edit the Python, shell or shader files.
+
 **Day and night.** The bar is on around the clock and switches to its night
 look after sunset. Every illustrated day needs a night version: either the
 same function drawing night when `opts.time === "night"` (moon for sun, lit
@@ -194,7 +219,7 @@ built.
 ## 6. Check your own work
 
 For every new scene:
-1. Render it with `render.ps1 <test-page> <out.png>`. Write a small HTML page that loads the helpers and your scene and renders `part` unset.
+1. Render it with `render.sh <test-page> <out.png>`. Write a small HTML page that loads the helpers and your scene and renders `part` unset.
 2. Open the PNG and check it against every rule in section 5, one line per rule, in `calendar\YYYY-Www.review.md`.
 3. Also check it next to `reference\autumn-valley.png`. Would the two sit on the same wall? If not, say what differs and fix it.
 4. Composition check: the scene must not read as a hard-edged rectangle or flat front-on slab (the covered-bridge lesson). Things recede, overlap and sit in perspective.
@@ -242,7 +267,7 @@ reads (`daily\window.js`), so keep to these field names:
 - `fx` and `nightFx` are what the bar animates on top: `"leaves"` (optionally `{"leaves": [x0, y0, x1, y1]}`, the box they fall from, usually the tree crown) and `"aurora"`. Put any effect the bar doesn't have yet in the review under "Effects to build".
 - `confidence` is `"confirmed"` (date checked at the source) or `"approximate"` (nature items only).
 - `detail` is one plain sentence under 90 characters. `title` is under 32 characters.
-- Write the file as UTF-8 JSON with your file tools, never through PowerShell.
+- Write the file as UTF-8 JSON with your file tools.
 
 ## 8b. The default backgrounds (cycle.json)
 
