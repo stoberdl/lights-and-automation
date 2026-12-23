@@ -690,7 +690,7 @@ function paintWeather(){
   if(c && c.kind === "thunder") mode = "storm";
   if(WS.indoor) mode = "clear";                      // no rain or snow inside a room
   if(mode !== WS.mode){ WS.mode = mode; resetFx(); }
-  const dim = { clear: "none", fog: "brightness(.92) saturate(.7) contrast(.9)", rain: "brightness(.74) saturate(.72)",
+  const dim = { clear: "none", fog: "brightness(.92) saturate(.7) contrast(.9)", rain: "brightness(.72) saturate(.5) contrast(.93)",
                 snow: "brightness(.9) saturate(.55)", storm: "brightness(.55) saturate(.6) contrast(1.05)" }[mode];
   const night = WS.graded ? " brightness(.42) saturate(.65) hue-rotate(-12deg)" : "";
   const f = (dim === "none" ? "" : dim) + night || "none";
@@ -699,7 +699,7 @@ function paintWeather(){
   q("#wl-tint").style.background = {
     clear: WS.graded ? "rgba(10,20,60,.28)" : "transparent",
     fog: "linear-gradient(180deg,rgba(220,225,232,.25),rgba(220,225,232,.12))",
-    rain: "linear-gradient(180deg,rgba(40,60,90,.28),rgba(20,30,50,.18))",
+    rain: "linear-gradient(180deg,rgba(70,80,96,.5),rgba(62,72,88,.34) 42%,rgba(30,38,52,.16) 70%,rgba(20,28,42,.2))",
     snow: "linear-gradient(180deg,rgba(200,215,235,.22),rgba(220,230,240,.1))",
     storm: "linear-gradient(180deg,rgba(20,24,40,.45),rgba(10,14,24,.25))" }[mode];
 }
@@ -748,6 +748,52 @@ function chart(c, col){
 /* ---------------------------------------------------------------- effects */
 const FX = { parts: [], splashes: [], flash: 0, bolt: null, nextBolt: 3, T: 0, t0: performance.now() };
 let g, ga;
+/* Rain as a painter would do it (2026-12-23): sheets of soft strokes at three distances, in the colours of the
+   picture behind them. Hard white lines on a soft painting looked pasted on. Each sheet is drawn once and then only
+   slides, so this is also cheaper than moving hundreds of drops. */
+function rainSheets(storm){
+  const lean = storm ? .24 : .15, k = storm ? 1.6 : 1;
+  return [ {n: 520, len: [26, 60], w: 1, a: .30, blur: .7, v: 620, tw: 1100}, {n: 170, len: [60, 130], w: 1.5, a: .30, blur: 1.1, v: 1050, tw: 1390},
+           {n: 26, len: [150, 270], w: 2.6, a: .22, blur: 2.4, v: 1650, tw: 1730} ].map((l, i) => {
+    const th = 960, tw = l.tw, c = document.createElement("canvas"); c.width = tw; c.height = th;
+    const x = c.getContext("2d"); x.filter = `blur(${l.blur}px)`; x.lineCap = "round"; x.lineWidth = l.w;
+    for(let n = 0; n < l.n * k; n++){
+      const px = R(0, tw), py = R(0, th), len = R(...l.len), a = l.a * R(.35, 1);
+      for(const ox of [-tw, 0, tw]) for(const oy of [-th, 0, th]){       // wraps at every edge
+        const X = px + ox, Y = py + oy; if(X < -90 || X > tw + 90 || Y < -20 || Y > th + 300) continue;
+        const gr = x.createLinearGradient(X, Y, X + len * lean, Y - len); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(1, "rgba(255,255,255,0)");
+        x.strokeStyle = gr; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + len * lean, Y - len); x.stroke();
+      }
+    }
+    return {c, tw, th, v: l.v, lean, ink: null, i};
+  });
+}
+/* The average colour of the picture, lightened: what rain in that light looks like. */
+function sceneTone(){
+  try{
+    const v = document.querySelector("#wl-art video, video.wl") || (LIVE && LIVE.c); if(!v || (v.tagName === "VIDEO" && v.readyState < 2)) return null;
+    const c = document.createElement("canvas"); c.width = 16; c.height = 5; const x = c.getContext("2d", {willReadFrequently: true}); x.drawImage(v, 0, 0, 16, 5);
+    const d = x.getImageData(0, 0, 16, 5).data, s = [0, 0, 0]; for(let i = 0; i < d.length; i += 4) for(let j = 0; j < 3; j++) s[j] += d[i + j] / 80;
+    const m = (s[0] + s[1] + s[2]) / 3; return s.map(z => Math.round(Math.min(255, (z * .45 + m * .55) * .55 + 112)));
+  }catch{ return null; }
+}
+function rainFall(T, storm){
+  if(!FX.tone || T - FX.toneAt > 60){
+    const t = sceneTone(); FX.toneAt = t ? T : T - 58; if(t || !FX.tone){ FX.tone = t || [190, 202, 220]; FX.rain.forEach(l => l.ink = null); }
+  }
+  const [r, gn, b] = FX.tone;
+  // The air itself: distance goes grey, and mist lies where the drops land.
+  const air = g.createLinearGradient(0, 0, 0, H), z = storm ? 1.3 : 1;
+  air.addColorStop(0, `rgba(${r},${gn},${b},${.10 * z})`); air.addColorStop(.5, `rgba(${r},${gn},${b},${.17 * z})`); air.addColorStop(.72, `rgba(${r},${gn},${b},${.07 * z})`); air.addColorStop(1, `rgba(${r},${gn},${b},${.13 * z})`);
+  g.fillStyle = air; g.fillRect(0, 0, W, H);
+  for(const l of FX.rain){
+    if(!l.ink){ l.ink = document.createElement("canvas"); l.ink.width = l.tw; l.ink.height = l.th; const x = l.ink.getContext("2d"); x.drawImage(l.c, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = `rgb(${r},${gn},${b})`; x.fillRect(0, 0, l.tw, l.th); }
+    const oy = (T * l.v) % l.th, ox = -((T * l.v * l.lean) % l.tw);
+    g.globalAlpha = [.9, .85, .8][l.i] * (.86 + .14 * Math.sin(T * .37 + l.i * 2));        // it comes in waves
+    for(let y = oy - l.th; y < H; y += l.th) for(let x = ox - ((y - oy) / l.th) * 0; x < W; x += l.tw) g.drawImage(l.ink, x, y);
+  }
+  g.globalAlpha = 1;
+}
 const LEAF = ["#c4461f", "#e0662a", "#ee8a30", "#f6b24a", "#ac3520", "#fcd97e"];
 let flake;
 function mkRain(d, top){ const sp = [700, 1150, 1700][d];
@@ -761,7 +807,7 @@ const has = name => (WS.fx || []).some(x => x === name || (typeof x === "object"
 function resetFx(){
   FX.parts = []; FX.splashes = [];
   const m = WS.mode;
-  if(m === "rain" || m === "storm"){ (m === "storm" ? [260, 200, 60] : [180, 130, 34]).forEach((c, d) => { for(let i = 0; i < c; i++) FX.parts.push(mkRain(d, false)); }); }
+  FX.rain = m === "rain" || m === "storm" ? rainSheets(m === "storm") : null; FX.tone = null;
   if(m === "snow") [220, 120, 26].forEach((c, d) => { for(let i = 0; i < c; i++) FX.parts.push(mkSnow(d, false)); });
   if(has("leaves") && m !== "snow") for(let i = 0; i < 14; i++) FX.parts.push(mkLeaf(i % 3 !== 0));
   FX.flash = 0; FX.bolt = null; FX.nextBolt = 2.5;
@@ -773,7 +819,7 @@ function makeBolt(){ let x = R(700, 1900), y = 0; const pts = [[x, y]], br = [];
   return {pts, br, t: 0}; }
 function step(dt){
   // Nothing falling and no storm: leave the empty canvas alone instead of wiping it 60 times a second.
-  const idle = !FX.parts.length && !FX.splashes.length && WS.mode !== "storm" && !has("aurora");
+  const idle = !FX.parts.length && !FX.rain && !FX.splashes.length && WS.mode !== "storm" && !has("aurora");
   if(idle && FX.idle) return;
   FX.idle = idle;
   FX.T += dt; const T = FX.T, m = WS.mode, wind = m === "storm" ? .22 : .12;
@@ -788,6 +834,7 @@ function step(dt){
       [[FX.bolt.pts, 4], ...FX.bolt.br.map(b => [b, 2])].forEach(([pts, w]) => { g.lineWidth = w; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }); g.restore(); }
   }
   const groundY = 600;
+  if(FX.rain) rainFall(T, m === "storm");
   for(const p of FX.parts){
     if(p.k === "rain"){
       p.y += p.vy * dt; p.x -= p.vy * wind * dt;
