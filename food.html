@@ -22,6 +22,7 @@ details{margin:10px 0}summary{cursor:pointer;color:#a9c6ff;min-height:40px;line-
 const $=s=>document.querySelector(s),pics=[],MEALS=["breakfast","lunch","dinner","snack"];
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null));return e;};
 const h=new Date().getHours(),mealNow=h<11?"breakfast":h<16?"lunch":h<22&&h>=17?"dinner":"snack";
+const day=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 async function api(u,b){const r=await fetch(u,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{cache:"no-store"});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||"No answer from the laptop");return j;}
 async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1800/Math.max(i.naturalWidth,i.naturalHeight)),c=el("canvas",{width:i.naturalWidth*k,height:i.naturalHeight*k});c.getContext("2d").drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.86);}finally{URL.revokeObjectURL(u);}}
 async function take(e){for(const f of[...e.target.files].slice(0,4-pics.length)){try{pics.push(await shrink(f));}catch{$("#msg").textContent="That file is not a picture this phone can open.";}}e.target.value="";thumbs();}
@@ -38,13 +39,14 @@ function card(x){const c=el("div",{className:"card"});let id=crypto.randomUUID?c
    c.append(...x.options.map(o=>el("button",{className:"opt",onclick(){Object.assign(x,o,{source:"db"});draw();}},el("span",{},(o.brand?o.brand+" ":"")+o.name,el("small",{textContent:Math.round(o.facts.caloriesKcal||0)+" kcal per "+o.unit+(o.grams?" ("+o.grams+" g)":"")})))));return;}
   const total=el("div",{className:"kcal"}),per=el("div",{className:"dim"}),sum=()=>{const k=(+x.facts.caloriesKcal||0)*(+x.servings||0);total.textContent=Math.round(k)+" kcal";per.textContent=x.source==="estimate"&&x.high?"Likely "+Math.round(x.low*x.servings)+" to "+Math.round(x.high*x.servings):Math.round(x.facts.caloriesKcal||0)+" per "+x.unit+(x.grams?" ("+x.grams+" g)":"");};
   const f=(k,l)=>el("label",{},l,el("input",{type:"number",inputMode:"decimal",min:0,step:"any",value:x.facts[k]??"",oninput(e){x.facts[k]=e.target.value===""?null:+e.target.value;sum();}}));
-  const add=el("button",{className:"go",textContent:"Add to VeSync"}),out=el("p",{role:"status"});let meal=mealNow;
-  add.onclick=async()=>{add.disabled=true;out.className="dim";out.textContent="Saving…";try{const r=await api("/api/food/add",{id,meal,name:x.name,brand:x.brand,gtin:x.gtin,food_id:x.food_id,unit:x.unit,grams:x.grams,servings:+x.servings,facts:x.facts});
+  const add=el("button",{className:"go",textContent:"Add to VeSync"}),out=el("p",{role:"status"});let meal=mealNow,ago=0;
+  add.onclick=async()=>{add.disabled=true;out.className="dim";out.textContent="Saving…";try{const r=await api("/api/food/add",{id,meal,date:day(ago),name:x.name,brand:x.brand,gtin:x.gtin,food_id:x.food_id,unit:x.unit,grams:x.grams,servings:+x.servings,facts:x.facts});
     const un=el("button",{textContent:"Undo",onclick:async()=>{un.disabled=true;try{await api("/api/food/undo",{id});id+="x";out.className="dim";out.textContent="Taken back.";add.disabled=false;today();}catch(e){un.disabled=false;out.append(" "+e.message);}}});
     out.className=r.seen?"ok":"dim";out.replaceChildren(r.seen?"In your VeSync diary: "+Math.round(r.kcal)+" kcal. ":"Sent, but VeSync does not show it yet. ",un);today();}catch(e){out.className="bad";out.textContent=e.message;add.disabled=false;}};
   c.append(total,per,el("label",{},"Name",el("input",{value:x.name,oninput(e){x.name=e.target.value;}})),
-   el("div",{className:"row",style:"margin-top:10px"},el("label",{},"Servings",el("input",{type:"number",inputMode:"decimal",min:0,step:"any",value:x.servings,oninput(e){x.servings=e.target.value;sum();}})),
-    el("label",{},"Meal",el("select",{onchange(e){meal=e.target.value;}},...MEALS.map(m=>el("option",{value:m,textContent:m[0].toUpperCase()+m.slice(1),selected:m===mealNow}))))),
+   el("div",{className:"row",style:"margin-top:10px"},el("label",{style:"flex:.7"},"Servings",el("input",{type:"number",inputMode:"decimal",min:0,step:"any",value:x.servings,oninput(e){x.servings=e.target.value;sum();}})),
+    el("label",{},"Meal",el("select",{onchange(e){meal=e.target.value;}},...MEALS.map(m=>el("option",{value:m,textContent:m[0].toUpperCase()+m.slice(1),selected:m===mealNow})))),
+    el("label",{style:"flex:1.25"},"Day",el("select",{onchange(e){ago=+e.target.value;}},...["Today","Yesterday","2 days ago"].map((t,i)=>el("option",{value:i,textContent:t}))))),
    el("div",{className:"mac"},...MAIN.map(a=>f(...a))),el("details",{},el("summary",{textContent:"All nutrition facts, per serving"}),el("div",{className:"mac"},f("caloriesKcal","Calories"),...MORE.map(a=>f(...a)))),
    x.note?el("p",{className:"dim",textContent:x.note}):"",add,out);sum();}
  draw();return c;}
