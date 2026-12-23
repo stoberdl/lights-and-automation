@@ -1,1767 +1,2822 @@
 {
-    "about":  "Default day/night backgrounds by time of year. Every pool whose from..to (MM-DD, wraps the new year if from \u003e to) covers today goes into the draw; holiday pools count twice. Each scene needs day (scene) and night versions. Written by hand and by the daily script (WEEKLY_PROMPT.md section 8).",
-    "pools":  [
-                  {
-                      "id":  "fall",
-                      "label":  "Fall",
-                      "from":  "09-22",
-                      "to":  "11-30",
-                      "scenes":  [
-                                     {
-                                         "id":  "autumn-valley",
-                                         "name":  "Autumn valley",
-                                         "scene":  {
-                                                       "file":  "reference/autumn-valley.js",
-                                                       "fn":  "fallArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "fx":  [
-                                                    {
-                                                        "leaves":  [
-                                                                       1000,
-                                                                       160,
-                                                                       1500,
-                                                                       520
-                                                                   ]
-                                                    }
-                                                ]
-                                     },
-                                     {
-                                         "id":  "covered-bridge-creek",
-                                         "name":  "Covered bridge creek",
-                                         "scene":  {
-                                                       "file":  "scenes/covered-bridge-creek.js",
-                                                       "fn":  "coveredBridgeCreekArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/covered-bridge-creek.js",
-                                                       "fn":  "coveredBridgeCreekArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-                                                    {
-                                                        "leaves":  [
-                                                                       460,
-                                                                       280,
-                                                                       660,
-                                                                       440
-                                                                   ]
-                                                    }
-                                                ]
-                                     },
-                                     {
-                                         "id":  "harbor-lighthouse-fall",
-                                         "name":  "Harbor lighthouse",
-                                         "scene":  {
-                                                       "file":  "scenes/harbor-lighthouse-fall.js",
-                                                       "fn":  "harborLighthouseFallArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/harbor-lighthouse-fall.js",
-                                                       "fn":  "harborLighthouseFallArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-                                                    "leaves"
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "golden-aspen-lake",
-                                         "name":  "Golden aspen lake",
-                                         "scene":  {
-                                                       "file":  "scenes/golden-aspen-lake.js",
-                                                       "fn":  "goldenAspenLakeArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/golden-aspen-lake.js",
-                                                       "fn":  "goldenAspenLakeArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-                                                    "leaves"
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "hunters-moon-lake",
-                                         "name":  "Hunter\u0027s moon lake",
-                                         "scene":  {
-                                                       "file":  "scenes/hunters-moon-lake.js",
-                                                       "fn":  "huntersMoonLakeArt",
-                                                       "opts":  {
-                                                                    "time":  "day"
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/hunters-moon-lake.js",
-                                                       "fn":  "huntersMoonLakeArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "orchard-barn-lane",
-                                         "name":  "Orchard barn lane",
-                                         "scene":  {
-                                                       "file":  "scenes/orchard-barn-lane.js",
-                                                       "fn":  "orchardBarnLaneArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/orchard-barn-lane.js",
-                                                       "fn":  "orchardBarnLaneArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-                                                    {
-                                                        "leaves":  [
-                                                                       900,
-                                                                       300,
-                                                                       1050,
-                                                                       420
-                                                                   ]
-                                                    }
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "mosel-vineyard-bend",
-                                         "name":  "Mosel vineyard bend",
-                                         "scene":  { "file":  "scenes/mosel-vineyard-bend.js", "fn":  "moselVineyardBendArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/mosel-vineyard-bend.js", "fn":  "moselVineyardBendArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "stone-viaduct-gorge",
-                                         "name":  "Stone viaduct gorge",
-                                         "scene":  { "file":  "scenes/stone-viaduct-gorge.js", "fn":  "stoneViaductGorgeArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/stone-viaduct-gorge.js", "fn":  "stoneViaductGorgeArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "blue-ridge-switchbacks",
-                                         "name":  "Blue Ridge switchbacks",
-                                         "scene":  { "file":  "scenes/blue-ridge-switchbacks.js", "fn":  "blueRidgeSwitchbacksArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/blue-ridge-switchbacks.js", "fn":  "blueRidgeSwitchbacksArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "rio-grande-balloons",
-                                         "name":  "Rio Grande balloons",
-                                         "scene":  { "file":  "scenes/rio-grande-balloons.js", "fn":  "rioGrandeBalloonsArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/rio-grande-balloons.js", "fn":  "rioGrandeBalloonsArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "dune-bluff-storm",
-                                         "name":  "Dune bluff storm",
-                                         "scene":  { "file":  "scenes/dune-bluff-storm.js", "fn":  "duneBluffStormArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/dune-bluff-storm.js", "fn":  "duneBluffStormArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "great-circle-earthworks",
-                                         "name":  "Great Circle earthworks",
-                                         "scene":  { "file":  "scenes/great-circle-earthworks.js", "fn":  "greatCircleEarthworksArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/great-circle-earthworks.js", "fn":  "greatCircleEarthworksArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 1400, 270, 2500, 400 ] } ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "hocking-hills-falls",
-                                         "name":  "Hocking Hills falls",
-                                         "scene":  { "file":  "scenes/hocking-hills-falls.js", "fn":  "hockingHillsFallsArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/hocking-hills-falls.js", "fn":  "hockingHillsFallsArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 780, 60, 1640, 330 ] } ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "guggenheim-fifth-avenue",
-                                         "name":  "Guggenheim, Fifth Avenue",
-                                         "scene":  { "file":  "scenes/guggenheim-fifth-avenue.js", "fn":  "guggenheimFifthAvenueArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/guggenheim-fifth-avenue.js", "fn":  "guggenheimFifthAvenueArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 660, 270, 900, 420 ] } ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "fox-squirrel-stump",
-                                         "name":  "Squirrel's Nut Stash",
-                                         "scene":  { "file":  "scenes/fox-squirrel-stump.js", "fn":  "foxSquirrelStumpArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/fox-squirrel-stump.js", "fn":  "foxSquirrelStumpArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 700, 0, 1900, 200 ] } ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "capistrano-mission-swallows",
-                                         "name":  "Capistrano mission",
-                                         "scene":  { "file":  "scenes/capistrano-mission-swallows.js", "fn":  "capistranoMissionSwallowsArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/capistrano-mission-swallows.js", "fn":  "capistranoMissionSwallowsArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "courthouse-clock-dusk",
-                                         "name":  "Courthouse square clock",
-                                         "scene":  { "file":  "scenes/courthouse-clock-dusk.js", "fn":  "courthouseClockDuskArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/courthouse-clock-dusk.js", "fn":  "courthouseClockDuskArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 0, 250, 820, 460 ] } ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "badlands-fossil-dig",
-                                         "name":  "Badlands fossil dig",
-                                         "scene":  { "file":  "scenes/badlands-fossil-dig.js", "fn":  "badlandsFossilDigArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/badlands-fossil-dig.js", "fn":  "badlandsFossilDigArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "statue-of-liberty-harbor",
-                                         "name":  "Liberty in New York Harbor",
-                                         "scene":  { "file":  "scenes/statue-of-liberty-harbor.js", "fn":  "statueOfLibertyHarborArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/statue-of-liberty-harbor.js", "fn":  "statueOfLibertyHarborArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "grovers-mill-martians",
-                                         "name":  "Martians at Grovers Mill",
-                                         "scene":  { "file":  "scenes/grovers-mill-martians.js", "fn":  "groversMillMartiansArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/grovers-mill-martians.js", "fn":  "groversMillMartiansArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "janitzio-noche-de-muertos",
-                                         "name":  "Janitzio candle vigil",
-                                         "scene":  { "file":  "scenes/janitzio-noche-de-muertos.js", "fn":  "janitzioNocheDeMuertosArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/janitzio-noche-de-muertos.js", "fn":  "janitzioNocheDeMuertosArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-{
-  "id": "marblehead-lighthouse",
-  "name": "Marblehead lighthouse",
-  "scene": {
-    "file": "scenes/marblehead-lighthouse.js",
-    "fn": "marbleheadLighthouseArt",
-    "opts": {}
-  },
-  "night": {
-    "file": "scenes/marblehead-lighthouse.js",
-    "fn": "marbleheadLighthouseArt",
-    "opts": {
-      "time": "night"
-    }
-  }
-},
-{
-  "id": "perkins-observatory",
-  "name": "Perkins observatory",
-  "scene": {
-    "file": "scenes/perkins-observatory.js",
-    "fn": "perkinsObservatoryArt",
-    "opts": {}
-  },
-  "night": {
-    "file": "scenes/perkins-observatory.js",
-    "fn": "perkinsObservatoryArt",
-    "opts": {
-      "time": "night"
-    }
-  }
-},
-                                     {
-                                         "id":  "nachos-especiales-terrace",
-                                         "name":  "Nachos on the terrace",
-                                         "scene":  { "file":  "scenes/nachos-especiales-terrace.js", "fn":  "nachosEspecialesTerraceArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/nachos-especiales-terrace.js", "fn":  "nachosEspecialesTerraceArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "ridge-trailhead-overlook",
-                                         "name":  "Ridge trail overlook",
-                                         "scene":  { "file":  "scenes/ridge-trailhead-overlook.js", "fn":  "ridgeTrailheadOverlookArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/ridge-trailhead-overlook.js", "fn":  "ridgeTrailheadOverlookArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "birds" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "first-free-flight-paris",
-                                         "name":  "First balloon flight",
-                                         "scene":  { "file":  "scenes/first-free-flight-paris.js", "fn":  "firstFreeFlightParisArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/first-free-flight-paris.js", "fn":  "firstFreeFlightParisArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "smoke" ],
-                                         "nightFx":  [ "stars-twinkle", "smoke" ]
-                                     },
-                                     {
-                                         "id":  "marcescent-woods-trail",
-                                         "name":  "Marcescent woods trail",
-                                         "scene":  { "file":  "scenes/marcescent-woods-trail.js", "fn":  "marcescentWoodsTrailArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/marcescent-woods-trail.js", "fn":  "marcescentWoodsTrailArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "leaves" ],
-                                         "nightFx":  []
-                                     }
-                                 ]
-                  },
-                  {
-                      "id":  "halloween",
-                      "label":  "Halloween",
-                      "holiday":  true,
-                      "from":  "10-10",
-                      "to":  "11-01",
-                      "scenes":  [
-                                     {
-                                         "id":  "haunted-hill-manor",
-                                         "name":  "Haunted hill manor",
-                                         "scene":  {
-                                                       "file":  "scenes/haunted-hill-manor.js",
-                                                       "fn":  "hauntedHillManorArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/haunted-hill-manor.js",
-                                                       "fn":  "hauntedHillManorArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "pumpkin-patch-farm",
-                                         "name":  "Pumpkin patch farm",
-                                         "scene":  {
-                                                       "file":  "scenes/pumpkin-patch-farm.js",
-                                                       "fn":  "pumpkinPatchFarmArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/pumpkin-patch-farm.js",
-                                                       "fn":  "pumpkinPatchFarmArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-                                                    "leaves"
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "bayou-witch-cottage",
-                                         "name":  "Bayou witch cottage",
-                                         "scene":  {
-                                                       "file":  "scenes/bayou-witch-cottage.js",
-                                                       "fn":  "bayouWitchCottageArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/bayou-witch-cottage.js",
-                                                       "fn":  "bayouWitchCottageArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "trick-or-treat-lane",
-                                         "name":  "Trick-or-treat lane",
-                                         "scene":  {
-                                                       "file":  "scenes/trick-or-treat-lane.js",
-                                                       "fn":  "trickOrTreatLaneArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/trick-or-treat-lane.js",
-                                                       "fn":  "trickOrTreatLaneArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-                                                    "leaves"
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "halloween-hollow",
-                                         "name":  "Halloween hollow",
-                                         "scene":  {
-                                                       "file":  "scenes/halloween-hollow.js",
-                                                       "fn":  "halloweenHollowArt",
-                                                       "opts":  {
-                                                                    "time":  "day"
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/halloween-hollow.js",
-                                                       "fn":  "halloweenHollowArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "hollow-mill-pond",
-                                         "name":  "Hollow mill pond",
-                                         "scene":  {
-                                                       "file":  "scenes/hollow-mill-pond.js",
-                                                       "fn":  "hollowMillPondArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/hollow-mill-pond.js",
-                                                       "fn":  "hollowMillPondArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "roadside-pumpkin-stand",
-                                         "name":  "Roadside pumpkin stand",
-                                         "scene":  { "file":  "scenes/roadside-pumpkin-stand.js", "fn":  "roadsidePumpkinStandArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/roadside-pumpkin-stand.js", "fn":  "roadsidePumpkinStandArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "hunters-moon-lake",
-                                         "name":  "Hunter's moon lake",
-                                         "scene":  { "file":  "scenes/hunters-moon-lake.js", "fn":  "huntersMoonLakeArt", "opts":  { "time":  "day" } },
-                                         "night":  { "file":  "scenes/hunters-moon-lake.js", "fn":  "huntersMoonLakeArt", "opts":  {} },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "sleepy-hollow-church",
-                                         "name":  "Sleepy Hollow church",
-                                         "scene":  { "file":  "scenes/sleepy-hollow-church.js", "fn":  "sleepyHollowChurchArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/sleepy-hollow-church.js", "fn":  "sleepyHollowChurchArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 860, 150, 1200, 390 ] } ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "carpathian-castle-crag",
-                                         "name":  "Carpathian castle",
-                                         "scene":  { "file":  "scenes/carpathian-castle-crag.js", "fn":  "carpathianCastleCragArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/carpathian-castle-crag.js", "fn":  "carpathianCastleCragArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "candy-shop-main-street",
-                                         "name":  "Main Street candy shop",
-                                         "scene":  { "file":  "scenes/candy-shop-main-street.js", "fn":  "candyShopMainStreetArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/candy-shop-main-street.js", "fn":  "candyShopMainStreetArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 780, 250, 1060, 420 ] } ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "frost-on-the-pumpkin",
-                                         "name":  "Frost on the pumpkin",
-                                         "scene":  { "file":  "scenes/frost-on-the-pumpkin.js", "fn":  "frostOnThePumpkinArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/frost-on-the-pumpkin.js", "fn":  "frostOnThePumpkinArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "bodie-ghost-town",
-                                         "name":  "Bodie ghost town",
-                                         "scene":  { "file":  "scenes/bodie-ghost-town.js", "fn":  "bodieGhostTownArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/bodie-ghost-town.js", "fn":  "bodieGhostTownArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     }
-                                 ]
-                  },
-                  {
-                      "id":  "thanksgiving",
-                      "label":  "Thanksgiving",
-                      "holiday":  true,
-                      "from":  "11-14",
-                      "to":  "11-29",
-                      "scenes":  [
-                                     {
-                                         "id":  "harvest-farm-thanksgiving",
-                                         "name":  "Harvest farm",
-                                         "scene":  {
-                                                       "file":  "scenes/harvest-farm-thanksgiving.js",
-                                                       "fn":  "harvestFarmThanksgivingArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/harvest-farm-thanksgiving.js",
-                                                       "fn":  "harvestFarmThanksgivingArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-                                                    "leaves"
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "main-street-thanksgiving",
-                                         "name":  "Village green, Thanksgiving",
-                                         "scene":  { "file":  "scenes/main-street-thanksgiving.js", "fn":  "mainStreetThanksgivingArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/main-street-thanksgiving.js", "fn":  "mainStreetThanksgivingArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "goose-pond-sundown",
-                                         "name":  "Goose pond sundown",
-                                         "scene":  { "file":  "scenes/goose-pond-sundown.js", "fn":  "goosePondSundownArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/goose-pond-sundown.js", "fn":  "goosePondSundownArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "marcescent-woods-trail",
-                                         "name":  "Marcescent woods trail",
-                                         "scene":  { "file":  "scenes/marcescent-woods-trail.js", "fn":  "marcescentWoodsTrailArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/marcescent-woods-trail.js", "fn":  "marcescentWoodsTrailArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "leaves" ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "beaver-moon-pond",
-                                         "name":  "Beaver moon pond",
-                                         "scene":  { "file":  "scenes/beaver-moon-pond.js", "fn":  "beaverMoonPondArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/beaver-moon-pond.js", "fn":  "beaverMoonPondArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "cranberry-bog-harvest",
-                                         "name":  "Cranberry bog harvest",
-                                         "scene":  { "file":  "scenes/cranberry-bog-harvest.js", "fn":  "cranberryBogHarvestArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/cranberry-bog-harvest.js", "fn":  "cranberryBogHarvestArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "frost-on-the-pumpkin-harvest",
-                                         "name":  "Frost on the pumpkin",
-                                         "scene":  { "file":  "scenes/frost-on-the-pumpkin.js", "fn":  "frostOnThePumpkinArt", "opts":  { "carved":  false } },
-                                         "night":  { "file":  "scenes/frost-on-the-pumpkin.js", "fn":  "frostOnThePumpkinArt", "opts":  { "time":  "night", "carved":  false } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "harvest-porch-cat",
-                                         "name":  "Harvest porch cat",
-                                         "scene":  { "file":  "scenes/harvest-porch-cat.js", "fn":  "harvestPorchCatArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/harvest-porch-cat.js", "fn":  "harvestPorchCatArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "stone-viaduct-gorge",
-                                         "name":  "Over the river viaduct",
-                                         "scene":  { "file":  "scenes/stone-viaduct-gorge.js", "fn":  "stoneViaductGorgeArt", "opts":  { "late":  true } },
-                                         "night":  { "file":  "scenes/stone-viaduct-gorge.js", "fn":  "stoneViaductGorgeArt", "opts":  { "time":  "night", "late":  true } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "mayflower-plymouth-harbor",
-                                         "name":  "Mayflower at Plymouth",
-                                         "scene":  { "file":  "scenes/mayflower-plymouth-harbor.js", "fn":  "mayflowerPlymouthHarborArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/mayflower-plymouth-harbor.js", "fn":  "mayflowerPlymouthHarborArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "guggenheim-fifth-avenue",
-                                         "name":  "Fifth Avenue, November",
-                                         "scene":  { "file":  "scenes/guggenheim-fifth-avenue.js", "fn":  "guggenheimFifthAvenueArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/guggenheim-fifth-avenue.js", "fn":  "guggenheimFifthAvenueArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 660, 270, 900, 420 ] } ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "vineyard-harvest-table",
-                                         "name":  "Vineyard harvest table",
-                                         "scene":  { "file":  "scenes/vineyard-harvest-table.js", "fn":  "vineyardHarvestTableArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/vineyard-harvest-table.js", "fn":  "vineyardHarvestTableArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 1040, 160, 1330, 380 ] } ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "brownstone-corner-bakery",
-                                         "name":  "Brownstone corner bakery",
-                                         "scene":  { "file":  "scenes/brownstone-corner-bakery.js", "fn":  "brownstoneCornerBakeryArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/brownstone-corner-bakery.js", "fn":  "brownstoneCornerBakeryArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 1540, 260, 2000, 420 ] } ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "cades-cove-turkeys",
-                                         "name":  "Cades Cove turkeys",
-                                         "scene":  { "file":  "scenes/cades-cove-turkeys.js", "fn":  "cadesCoveTurkeysArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/cades-cove-turkeys.js", "fn":  "cadesCoveTurkeysArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 830, 100, 1240, 330 ] } ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "fox-squirrel-stump",
-                                         "name":  "Squirrel's Nut Stash",
-                                         "scene":  { "file":  "scenes/fox-squirrel-stump.js", "fn":  "foxSquirrelStumpArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/fox-squirrel-stump.js", "fn":  "foxSquirrelStumpArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 700, 0, 1900, 200 ] } ],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "courthouse-clock-dusk",
-                                         "name":  "County square, November",
-                                         "scene":  { "file":  "scenes/courthouse-clock-dusk.js", "fn":  "courthouseClockDuskArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/courthouse-clock-dusk.js", "fn":  "courthouseClockDuskArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ { "leaves":  [ 0, 250, 820, 460 ] } ],
-                                         "nightFx":  []
-                                     },
-{
-  "id": "beaver-moon-pond",
-  "name": "Beaver moon pond",
-  "scene": {
-    "file": "scenes/beaver-moon-pond.js",
-    "fn": "beaverMoonPondArt",
-    "opts": {}
-  },
-  "night": {
-    "file": "scenes/beaver-moon-pond.js",
-    "fn": "beaverMoonPondArt",
-    "opts": {
-      "time": "night"
-    }
-  }
-},
-{
-  "id": "small-business-saturday",
-  "name": "Small business saturday",
-  "scene": {
-    "file": "scenes/small-business-saturday.js",
-    "fn": "smallBusinessSaturdayArt",
-    "opts": {}
-  },
-  "night": {
-    "file": "scenes/small-business-saturday.js",
-    "fn": "smallBusinessSaturdayArt",
-    "opts": {
-      "time": "night"
-    }
-  }
-}
-                                 ]
-                  },
-                  {
-                      "id":  "christmas-season",
-                      "label":  "Christmas season",
-                      "holiday":  true,
-                      "from":  "11-28",
-                      "to":  "12-23",
-                      "scenes":  [
-                                     {
-                                         "id":  "christmas-market-square",
-                                         "name":  "Christmas market",
-                                         "scene":  {
-                                                       "file":  "scenes/christmas-market-square.js",
-                                                       "fn":  "christmasMarketSquareArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/christmas-market-square.js",
-                                                       "fn":  "christmasMarketSquareArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "tree-farm-snow",
-                                         "name":  "Tree farm in snow",
-                                         "scene":  {
-                                                       "file":  "scenes/tree-farm-snow.js",
-                                                       "fn":  "treeFarmSnowArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/tree-farm-snow.js",
-                                                       "fn":  "treeFarmSnowArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "city-ice-rink",
-                                         "name":  "City ice rink",
-                                         "scene":  {
-                                                       "file":  "scenes/city-ice-rink.js",
-                                                       "fn":  "cityIceRinkArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/city-ice-rink.js",
-                                                       "fn":  "cityIceRinkArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "snowy-pines-lodge",
-                                         "name":  "Snowy pines lodge",
-                                         "scene":  {
-                                                       "file":  "scenes/snowy-pines-lodge.js",
-                                                       "fn":  "snowyPinesLodgeArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/snowy-pines-lodge.js",
-                                                       "fn":  "snowyPinesLodgeArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "village-skating-pond",
-                                         "name":  "Village skating pond",
-                                         "scene":  {
-                                                       "file":  "scenes/village-skating-pond.js",
-                                                       "fn":  "villageSkatingPondArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/village-skating-pond.js",
-                                                       "fn":  "villageSkatingPondArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-                                                    "smoke"
-                                                ],
-                                         "nightFx":  [
-                                                         "stars-twinkle"
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "winter-aurora-cabin",
-                                         "name":  "Aurora cabin",
-                                         "scene":  {
-                                                       "file":  "scenes/winter-aurora-cabin.js",
-                                                       "fn":  "winterAuroraCabinArt",
-                                                       "opts":  {
-                                                                    "time":  "day"
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/winter-aurora-cabin.js",
-                                                       "fn":  "winterAuroraCabinArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "christmas-depot-express",
-                                         "name":  "Christmas depot express",
-                                         "scene":  {
-                                                       "file":  "scenes/christmas-depot-express.js",
-                                                       "fn":  "christmasDepotExpressArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/christmas-depot-express.js",
-                                                       "fn":  "christmasDepotExpressArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-                                                    "smoke"
-                                                ],
-                                         "nightFx":  [
-                                                         "stars-twinkle"
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "christmas-morning-farm",
-                                         "name":  "Snowy farm",
-                                         "scene":  { "file":  "scenes/christmas-morning-farm.js", "fn":  "christmasMorningFarmArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/christmas-morning-farm.js", "fn":  "christmasMorningFarmArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "bundt-cake-porch",
-                                         "name":  "Bundt on the porch",
-                                         "scene":  { "file":  "scenes/bundt-cake-porch.js", "fn":  "bundtCakePorchArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/bundt-cake-porch.js", "fn":  "bundtCakePorchArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "smoke" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "ice-fishing-shanties",
-                                         "name":  "Ice-fishing shanties",
-                                         "scene":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "smoke" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "christmas-eve-rooftops",
-                                         "name":  "Christmas Eve rooftops",
-                                         "scene":  { "file":  "scenes/christmas-eve-rooftops.js", "fn":  "christmasEveRooftopsArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/christmas-eve-rooftops.js", "fn":  "christmasEveRooftopsArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "leonid-watch-field-snow",
-                                         "name":  "Snowy meteor field",
-                                         "scene":  { "file":  "scenes/leonid-watch-field.js", "fn":  "leonidWatchFieldArt", "opts":  { "snow":  true } },
-                                         "night":  { "file":  "scenes/leonid-watch-field.js", "fn":  "leonidWatchFieldArt", "opts":  { "snow":  true, "time":  "night" } },
-                                         "fx":  [ "birds" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "frozen-falls-pass",
-                                         "name":  "Frozen falls pass",
-                                         "scene":  { "file":  "scenes/frozen-falls-pass.js", "fn":  "frozenFallsPassArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/frozen-falls-pass.js", "fn":  "frozenFallsPassArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "smoke" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "small-business-saturday",
-                                         "name":  "Shop small street",
-                                         "scene":  { "file":  "scenes/small-business-saturday.js", "fn":  "smallBusinessSaturdayArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/small-business-saturday.js", "fn":  "smallBusinessSaturdayArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "menorah-brownstone-ledge",
-                                         "name":  "Hanukkah window ledge",
-                                         "scene":  { "file":  "scenes/menorah-brownstone-ledge.js", "fn":  "menorahBrownstoneLedgeArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/menorah-brownstone-ledge.js", "fn":  "menorahBrownstoneLedgeArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "sinterklaas-canal-eve",
-                                         "name":  "Amsterdam canal Sinterklaas",
-                                         "scene":  { "file":  "scenes/sinterklaas-canal-eve.js", "fn":  "sinterklaasCanalEveArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/sinterklaas-canal-eve.js", "fn":  "sinterklaasCanalEveArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "alpine-chapel-alpenglow",
-                                         "name":  "Alpine chapel alpenglow",
-                                         "scene":  { "file":  "scenes/alpine-chapel-alpenglow.js", "fn":  "alpineChapelAlpenglowArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/alpine-chapel-alpenglow.js", "fn":  "alpineChapelAlpenglowArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "winter-palm-house",
-                                         "name":  "Winter palm house",
-                                         "scene":  { "loop": "winter-palm-house", "live":  "scenes/hifi/winter-palm-house-day", "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
-                                         "night":  { "loop": "winter-palm-house", "live":  "scenes/hifi/winter-palm-house-night", "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "llama-snow-paddock",
-                                         "name":  "Llama snow paddock",
-                                         "scene":  { "file":  "scenes/llama-snow-paddock.js", "fn":  "llamaSnowPaddockArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/llama-snow-paddock.js", "fn":  "llamaSnowPaddockArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "stadshuset-nobel-dusk",
-                                         "name":  "Stockholm City Hall",
-                                         "scene":  { "file":  "scenes/stadshuset-nobel-dusk.js", "fn":  "stadshusetNobelDuskArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/stadshuset-nobel-dusk.js", "fn":  "stadshusetNobelDuskArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-{
-  "id": "las-posadas-lane",
-  "name": "Posada lane farolitos",
-  "scene": { "file": "scenes/las-posadas-lane.js", "fn": "lasPosadasLaneArt", "opts": {} },
-  "night": { "file": "scenes/las-posadas-lane.js", "fn": "lasPosadasLaneArt", "opts": { "time": "night" } },
-  "fx": [],
-  "nightFx": [ "stars-twinkle" ]
-},
-{
-  "id": "amundsen-pole-tent",
-  "name": "Amundsen pole tent",
-  "scene": {
-    "file": "scenes/amundsen-pole-tent.js",
-    "fn": "amundsenPoleTentArt",
-    "opts": {}
-  },
-  "night": {
-    "file": "scenes/amundsen-pole-tent.js",
-    "fn": "amundsenPoleTentArt",
-    "opts": {
-      "time": "night"
-    }
-  }
-},
-{
-  "id": "cookie-stack-hearth",
-  "name": "Cookie stack hearth",
-  "scene": {
-    "file": "scenes/cookie-stack-hearth.js",
-    "fn": "cookieStackHearthArt",
-    "opts": {}
-  },
-  "night": {
-    "file": "scenes/cookie-stack-hearth.js",
-    "fn": "cookieStackHearthArt",
-    "opts": {
-      "time": "night"
-    }
-  }
-}
-                                 ]
-                  },
-                  {
-                      "id":  "christmas-week",
-                      "label":  "Christmas",
-                      "holiday":  true,
-                      "from":  "12-20",
-                      "to":  "12-26",
-                      "scenes":  [
-                                     {
-                                         "id":  "christmas-eve-rooftops",
-                                         "name":  "Christmas Eve rooftops",
-                                         "scene":  {
-                                                       "file":  "scenes/christmas-eve-rooftops.js",
-                                                       "fn":  "christmasEveRooftopsArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/christmas-eve-rooftops.js",
-                                                       "fn":  "christmasEveRooftopsArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "christmas-morning-farm",
-                                         "name":  "Christmas morning farm",
-                                         "scene":  {
-                                                       "file":  "scenes/christmas-morning-farm.js",
-                                                       "fn":  "christmasMorningFarmArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/christmas-morning-farm.js",
-                                                       "fn":  "christmasMorningFarmArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "christmas-depot-express",
-                                         "name":  "Christmas depot express",
-                                         "scene":  {
-                                                       "file":  "scenes/christmas-depot-express.js",
-                                                       "fn":  "christmasDepotExpressArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/christmas-depot-express.js",
-                                                       "fn":  "christmasDepotExpressArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-                                                    "smoke"
-                                                ],
-                                         "nightFx":  [
-                                                         "stars-twinkle"
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "tree-farm-snow",
-                                         "name":  "Tree farm in snow",
-                                         "scene":  { "file":  "scenes/tree-farm-snow.js", "fn":  "treeFarmSnowArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/tree-farm-snow.js", "fn":  "treeFarmSnowArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "lofoten-rorbu-advent",
-                                         "name":  "Lofoten Advent cabins",
-                                         "scene":  { "file":  "scenes/lofoten-rorbu-advent.js", "fn":  "lofotenRorbuAdventArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/lofoten-rorbu-advent.js", "fn":  "lofotenRorbuAdventArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "apple-pie-porch",
-                                         "name":  "Apple pie porch",
-                                         "scene":  { "file":  "scenes/apple-pie-porch.js", "fn":  "applePiePorchArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/apple-pie-porch.js", "fn":  "applePiePorchArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "smoke" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "sinterklaas-canal-eve",
-                                         "name":  "Amsterdam canal Sinterklaas",
-                                         "scene":  { "file":  "scenes/sinterklaas-canal-eve.js", "fn":  "sinterklaasCanalEveArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/sinterklaas-canal-eve.js", "fn":  "sinterklaasCanalEveArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "snowy-pines-lodge",
-                                         "name":  "Snowy pines lodge",
-                                         "scene":  { "file":  "scenes/snowy-pines-lodge.js", "fn":  "snowyPinesLodgeArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/snowy-pines-lodge.js", "fn":  "snowyPinesLodgeArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "smoke" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "alpine-chapel-alpenglow",
-                                         "name":  "Alpine chapel alpenglow",
-                                         "scene":  { "file":  "scenes/alpine-chapel-alpenglow.js", "fn":  "alpineChapelAlpenglowArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/alpine-chapel-alpenglow.js", "fn":  "alpineChapelAlpenglowArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "winter-palm-house",
-                                         "name":  "Winter palm house",
-                                         "scene":  { "loop": "winter-palm-house", "live":  "scenes/hifi/winter-palm-house-day", "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  {} },
-                                         "night":  { "loop": "winter-palm-house", "live":  "scenes/hifi/winter-palm-house-night", "file":  "scenes/winter-palm-house.js", "fn":  "winterPalmHouseArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "llama-snow-paddock",
-                                         "name":  "Llama snow paddock",
-                                         "scene":  { "file":  "scenes/llama-snow-paddock.js", "fn":  "llamaSnowPaddockArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/llama-snow-paddock.js", "fn":  "llamaSnowPaddockArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "stadshuset-nobel-dusk",
-                                         "name":  "Stockholm City Hall",
-                                         "scene":  { "file":  "scenes/stadshuset-nobel-dusk.js", "fn":  "stadshusetNobelDuskArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/stadshuset-nobel-dusk.js", "fn":  "stadshusetNobelDuskArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "las-posadas-lane",
-                                         "name":  "Posada lane farolitos",
-                                         "scene":  { "file":  "scenes/las-posadas-lane.js", "fn":  "lasPosadasLaneArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/las-posadas-lane.js", "fn":  "lasPosadasLaneArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "cookie-stack-hearth",
-                                         "name":  "Cookie stack hearth",
-                                         "scene":  { "file":  "scenes/cookie-stack-hearth.js", "fn":  "cookieStackHearthArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/cookie-stack-hearth.js", "fn":  "cookieStackHearthArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-{
-  "id": "stonehenge-solstice-sunset",
-  "name": "Stonehenge solstice sunset",
-  "scene": {
-    "file": "scenes/stonehenge-solstice-sunset.js",
-    "fn": "stonehengeSolsticeSunsetArt",
-    "opts": {}
-  },
-  "night": {
-    "file": "scenes/stonehenge-solstice-sunset.js",
-    "fn": "stonehengeSolsticeSunsetArt",
-    "opts": {
-      "time": "night"
-    }
-  },
-  "fx": ["birds"],
-  "nightFx": ["stars-twinkle"]
-},
-{
-  "id": "anime-christmas-market",
-  "name": "Christmas market",
-  "scene": {
-    "file": "scenes/leonid-watch-field.js",
-    "fn": "leonidWatchFieldArt",
-    "opts": {
-      "leonids": false
-    },
-    "loop": "christmas-market"
-  },
-  "night": {
-    "file": "scenes/leonid-watch-field.js",
-    "fn": "leonidWatchFieldArt",
-    "opts": {
-      "time": "night",
-      "leonids": false
-    },
-    "loop": "christmas-market"
-  },
-  "fx": [],
-  "nightFx": []
-},
-{
-  "id": "anime-christmas-express",
-  "name": "Christmas express",
-  "scene": {
-    "file": "scenes/christmas-depot-express.js",
-    "fn": "christmasDepotExpressArt",
-    "opts": {},
-    "loop": "christmas-express"
-  },
-  "night": {
-    "file": "scenes/christmas-depot-express.js",
-    "fn": "christmasDepotExpressArt",
-    "opts": {
-      "time": "night"
-    },
-    "loop": "christmas-express"
-  },
-  "fx": [],
-  "nightFx": []
-},
-{
-  "id": "anime-christmas-morning-room",
-  "name": "Christmas morning room",
-  "scene": {
-    "file": "scenes/leonid-watch-field.js",
-    "fn": "leonidWatchFieldArt",
-    "opts": {
-      "leonids": false
-    },
-    "loop": "christmas-morning-room",
-    "v": 1797924151,
-    "indoor": true
-  },
-  "night": {
-    "file": "scenes/leonid-watch-field.js",
-    "fn": "leonidWatchFieldArt",
-    "opts": {
-      "time": "night",
-      "leonids": false
-    },
-    "loop": "christmas-morning-room",
-    "v": 1797924151,
-    "indoor": true
-  },
-  "fx": [],
-  "nightFx": []
-},
-{
-  "id": "anime-christmas-eve-village",
-  "name": "Christmas eve village",
-  "scene": {
-    "file": "scenes/christmas-eve-rooftops.js",
-    "fn": "christmasEveRooftopsArt",
-    "opts": {},
-    "loop": "christmas-eve-village",
-    "v": 1797958175
-  },
-  "night": {
-    "file": "scenes/christmas-eve-rooftops.js",
-    "fn": "christmasEveRooftopsArt",
-    "opts": {
-      "time": "night"
-    },
-    "loop": "christmas-eve-village",
-    "v": 1797958175
-  },
-  "fx": [],
-  "nightFx": []
-}
-                                 ]
-                  },
-                  {
-                      "id":  "new-year",
-                      "label":  "New Year",
-                      "holiday":  true,
-                      "from":  "12-27",
-                      "to":  "01-03",
-                      "scenes":  [
-                                     {
-                                         "id":  "new-years-skyline",
-                                         "name":  "New Year\u0027s skyline",
-                                         "scene":  {
-                                                       "file":  "scenes/new-years-skyline.js",
-                                                       "fn":  "newYearsSkylineArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/new-years-skyline.js",
-                                                       "fn":  "newYearsSkylineArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "city-ice-rink",
-                                         "name":  "City ice rink",
-                                         "scene":  {
-                                                       "file":  "scenes/city-ice-rink.js",
-                                                       "fn":  "cityIceRinkArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/city-ice-rink.js",
-                                                       "fn":  "cityIceRinkArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "first-sunrise-lake",
-                                         "name":  "First sunrise lake",
-                                         "scene":  { "file":  "scenes/first-sunrise-lake.js", "fn":  "firstSunriseLakeArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/first-sunrise-lake.js", "fn":  "firstSunriseLakeArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "smoke", "birds" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "fuji-pagoda-snow",
-                                         "name":  "Fuji pagoda",
-                                         "scene":  { "file":  "scenes/fuji-pagoda-snow.js", "fn":  "fujiPagodaSnowArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/fuji-pagoda-snow.js", "fn":  "fujiPagodaSnowArt", "opts":  { "time":  "night", "fireworks":  true } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "marconi-signal-hill",
-                                         "name":  "Signal Hill kite",
-                                         "scene":  { "file":  "scenes/marconi-signal-hill.js", "fn":  "marconiSignalHillArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/marconi-signal-hill.js", "fn":  "marconiSignalHillArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "geminid-boulder-desert",
-                                         "name":  "Geminid desert camp",
-                                         "scene":  { "file":  "scenes/geminid-boulder-desert.js", "fn":  "geminidBoulderDesertArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/geminid-boulder-desert.js", "fn":  "geminidBoulderDesertArt", "opts":  { "time":  "night", "meteors":  false } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "village-skating-pond",
-                                         "name":  "Village skating pond",
-                                         "scene":  { "file":  "scenes/village-skating-pond.js", "fn":  "villageSkatingPondArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/village-skating-pond.js", "fn":  "villageSkatingPondArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "smoke" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "winter-aurora-cabin",
-                                         "name":  "Aurora cabin",
-                                         "scene":  { "file":  "scenes/winter-aurora-cabin.js", "fn":  "winterAuroraCabinArt", "opts":  { "time":  "day" } },
-                                         "night":  { "file":  "scenes/winter-aurora-cabin.js", "fn":  "winterAuroraCabinArt", "opts":  {} },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "snowy-pines-lodge",
-                                         "name":  "Snowy pines lodge",
-                                         "scene":  { "file":  "scenes/snowy-pines-lodge.js", "fn":  "snowyPinesLodgeArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/snowy-pines-lodge.js", "fn":  "snowyPinesLodgeArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "jackson-square-purchase",
-                                         "name":  "Jackson Square, New Orleans",
-                                         "scene":  { "file":  "scenes/jackson-square-purchase.js", "fn":  "jacksonSquarePurchaseArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/jackson-square-purchase.js", "fn":  "jacksonSquarePurchaseArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "birds" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "ice-fishing-shanties",
-                                         "name":  "Ice-fishing shanties",
-                                         "scene":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "smoke" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "stonehenge-solstice-sunset",
-                                         "name":  "Stonehenge solstice sunset",
-                                         "scene":  { "file":  "scenes/stonehenge-solstice-sunset.js", "fn":  "stonehengeSolsticeSunsetArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/stonehenge-solstice-sunset.js", "fn":  "stonehengeSolsticeSunsetArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "birds" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     }
-                                 ]
-                  },
-                  {
-                      "id":  "winter",
-                      "label":  "Winter",
-                      "from":  "12-01",
-                      "to":  "03-19",
-                      "scenes":  [
-                                     {
-                                         "id":  "fuji-pagoda-snow",
-                                         "name":  "Fuji pagoda",
-                                         "scene":  { "file":  "scenes/fuji-pagoda-snow.js", "fn":  "fujiPagodaSnowArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/fuji-pagoda-snow.js", "fn":  "fujiPagodaSnowArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "winter-aurora-cabin",
-                                         "name":  "Aurora cabin",
-                                         "scene":  {
-                                                       "file":  "scenes/winter-aurora-cabin.js",
-                                                       "fn":  "winterAuroraCabinArt",
-                                                       "opts":  {
-                                                                    "time":  "day"
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/winter-aurora-cabin.js",
-                                                       "fn":  "winterAuroraCabinArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "christmas-morning-farm",
-                                         "name":  "Snowy farm",
-                                         "scene":  {
-                                                       "file":  "scenes/christmas-morning-farm.js",
-                                                       "fn":  "christmasMorningFarmArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/christmas-morning-farm.js",
-                                                       "fn":  "christmasMorningFarmArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "snowy-pines-lodge",
-                                         "name":  "Snowy pines lodge",
-                                         "scene":  {
-                                                       "file":  "scenes/snowy-pines-lodge.js",
-                                                       "fn":  "snowyPinesLodgeArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/snowy-pines-lodge.js",
-                                                       "fn":  "snowyPinesLodgeArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-
-                                                ],
-                                         "nightFx":  [
-
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "village-skating-pond",
-                                         "name":  "Village skating pond",
-                                         "scene":  {
-                                                       "file":  "scenes/village-skating-pond.js",
-                                                       "fn":  "villageSkatingPondArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/village-skating-pond.js",
-                                                       "fn":  "villageSkatingPondArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   },
-                                         "fx":  [
-                                                    "smoke"
-                                                ],
-                                         "nightFx":  [
-                                                         "stars-twinkle"
-                                                     ]
-                                     },
-                                     {
-                                         "id":  "ice-fishing-shanties",
-                                         "name":  "Ice-fishing shanties",
-                                         "scene":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/ice-fishing-shanties.js", "fn":  "iceFishingShantiesArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "smoke" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "ridge-trailhead-overlook-snow",
-                                         "name":  "Snowy ridge trail",
-                                         "scene":  { "file":  "scenes/ridge-trailhead-overlook.js", "fn":  "ridgeTrailheadOverlookArt", "opts":  { "snow":  true } },
-                                         "night":  { "file":  "scenes/ridge-trailhead-overlook.js", "fn":  "ridgeTrailheadOverlookArt", "opts":  { "snow":  true, "time":  "night" } },
-                                         "fx":  [ "birds" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "leonid-watch-field-snow",
-                                         "name":  "Snowy meteor field",
-                                         "scene":  { "file":  "scenes/leonid-watch-field.js", "fn":  "leonidWatchFieldArt", "opts":  { "snow":  true } },
-                                         "night":  { "file":  "scenes/leonid-watch-field.js", "fn":  "leonidWatchFieldArt", "opts":  { "snow":  true, "time":  "night" } },
-                                         "fx":  [ "birds" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "christmas-depot-express-plain",
-                                         "name":  "Depot in the snow",
-                                         "scene":  { "file":  "scenes/christmas-depot-express.js", "fn":  "christmasDepotExpressArt", "opts":  { "decor":  false } },
-                                         "night":  { "file":  "scenes/christmas-depot-express.js", "fn":  "christmasDepotExpressArt", "opts":  { "decor":  false, "time":  "night" } },
-                                         "fx":  [ "smoke" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "tree-farm-snow",
-                                         "name":  "Tree farm in snow",
-                                         "scene":  { "file":  "scenes/tree-farm-snow.js", "fn":  "treeFarmSnowArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/tree-farm-snow.js", "fn":  "treeFarmSnowArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "city-ice-rink",
-                                         "name":  "City ice rink",
-                                         "scene":  { "file":  "scenes/city-ice-rink.js", "fn":  "cityIceRinkArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/city-ice-rink.js", "fn":  "cityIceRinkArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "bundt-cake-porch",
-                                         "name":  "Bundt on the porch",
-                                         "scene":  { "file":  "scenes/bundt-cake-porch.js", "fn":  "bundtCakePorchArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/bundt-cake-porch.js", "fn":  "bundtCakePorchArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "smoke" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "frozen-falls-pass",
-                                         "name":  "Frozen falls pass",
-                                         "scene":  { "file":  "scenes/frozen-falls-pass.js", "fn":  "frozenFallsPassArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/frozen-falls-pass.js", "fn":  "frozenFallsPassArt", "opts":  { "time":  "night" } },
-                                         "fx":  [ "smoke" ],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "marconi-signal-hill",
-                                         "name":  "Signal Hill kite",
-                                         "scene":  { "file":  "scenes/marconi-signal-hill.js", "fn":  "marconiSignalHillArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/marconi-signal-hill.js", "fn":  "marconiSignalHillArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "geminid-boulder-desert",
-                                         "name":  "Geminid desert camp",
-                                         "scene":  { "file":  "scenes/geminid-boulder-desert.js", "fn":  "geminidBoulderDesertArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/geminid-boulder-desert.js", "fn":  "geminidBoulderDesertArt", "opts":  { "time":  "night", "meteors":  false } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "amundsen-pole-tent",
-                                         "name":  "South Pole camp",
-                                         "scene":  { "file":  "scenes/amundsen-pole-tent.js", "fn":  "amundsenPoleTentArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/amundsen-pole-tent.js", "fn":  "amundsenPoleTentArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "pisa-tower-lawn",
-                                         "name":  "Leaning tower lawn",
-                                         "scene":  { "file":  "scenes/pisa-tower-lawn.js", "fn":  "pisaTowerLawnArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/pisa-tower-lawn.js", "fn":  "pisaTowerLawnArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "dune-bluff-storm-late",
-                                         "name":  "Lake bluff storm",
-                                         "scene":  { "file":  "scenes/dune-bluff-storm.js", "fn":  "duneBluffStormArt", "opts":  { "late": true } },
-                                         "night":  { "file":  "scenes/dune-bluff-storm.js", "fn":  "duneBluffStormArt", "opts":  { "late": true, "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  []
-                                     },
-                                     {
-                                         "id":  "wright-flyer-kitty-hawk",
-                                         "name":  "First flight dunes",
-                                         "scene":  { "file":  "scenes/wright-flyer-kitty-hawk.js", "fn":  "wrightFlyerKittyHawkArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/wright-flyer-kitty-hawk.js", "fn":  "wrightFlyerKittyHawkArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     },
-                                     {
-                                         "id":  "cookie-stack-hearth",
-                                         "name":  "Cookie stack hearth",
-                                         "scene":  { "file":  "scenes/cookie-stack-hearth.js", "fn":  "cookieStackHearthArt", "opts":  {} },
-                                         "night":  { "file":  "scenes/cookie-stack-hearth.js", "fn":  "cookieStackHearthArt", "opts":  { "time":  "night" } },
-                                         "fx":  [],
-                                         "nightFx":  [ "stars-twinkle" ]
-                                     }
-                                 ]
-                  },
-                  {
-                      "id":  "valentines",
-                      "label":  "Valentine\u0027s",
-                      "holiday":  true,
-                      "from":  "02-07",
-                      "to":  "02-14",
-                      "scenes":  [
-
-                                 ]
-                  },
-                  {
-                      "id":  "spring",
-                      "label":  "Spring",
-                      "from":  "03-20",
-                      "to":  "06-20",
-                      "scenes":  [
-
-                                 ]
-                  },
-                  {
-                      "id":  "july-4",
-                      "label":  "Fourth of July",
-                      "holiday":  true,
-                      "from":  "06-28",
-                      "to":  "07-05",
-                      "scenes":  [
-
-                                 ]
-                  },
-                  {
-                      "id":  "summer",
-                      "label":  "Summer",
-                      "from":  "06-21",
-                      "to":  "09-21",
-                      "scenes":  [
-                                     {
-                                         "id":  "covered-bridge-creek",
-                                         "name":  "Covered bridge creek",
-                                         "scene":  {
-                                                       "file":  "scenes/covered-bridge-creek.js",
-                                                       "fn":  "coveredBridgeCreekArt",
-                                                       "opts":  {
-
-                                                                }
-                                                   },
-                                         "night":  {
-                                                       "file":  "scenes/covered-bridge-creek.js",
-                                                       "fn":  "coveredBridgeCreekArt",
-                                                       "opts":  {
-                                                                    "time":  "night"
-                                                                }
-                                                   }
-                                     }
-                                 ]
-                  }
+  "about": "Default day/night backgrounds by time of year. Every pool whose from..to (MM-DD, wraps the new year if from > to) covers today goes into the draw; holiday pools count twice. Each scene needs day (scene) and night versions. Written by hand and by the daily script (WEEKLY_PROMPT.md section 8).",
+  "pools": [
+    {
+      "id": "fall",
+      "label": "Fall",
+      "from": "09-22",
+      "to": "11-30",
+      "scenes": [
+        {
+          "id": "autumn-valley",
+          "name": "Autumn valley",
+          "scene": {
+            "file": "reference/autumn-valley.js",
+            "fn": "fallArt",
+            "opts": {}
+          },
+          "fx": [
+            {
+              "leaves": [
+                1000,
+                160,
+                1500,
+                520
               ]
+            }
+          ]
+        },
+        {
+          "id": "covered-bridge-creek",
+          "name": "Covered bridge creek",
+          "scene": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                460,
+                280,
+                660,
+                440
+              ]
+            }
+          ]
+        },
+        {
+          "id": "harbor-lighthouse-fall",
+          "name": "Harbor lighthouse",
+          "scene": {
+            "file": "scenes/harbor-lighthouse-fall.js",
+            "fn": "harborLighthouseFallArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/harbor-lighthouse-fall.js",
+            "fn": "harborLighthouseFallArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "leaves"
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "golden-aspen-lake",
+          "name": "Golden aspen lake",
+          "scene": {
+            "file": "scenes/golden-aspen-lake.js",
+            "fn": "goldenAspenLakeArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/golden-aspen-lake.js",
+            "fn": "goldenAspenLakeArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "leaves"
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "hunters-moon-lake",
+          "name": "Hunter's moon lake",
+          "scene": {
+            "file": "scenes/hunters-moon-lake.js",
+            "fn": "huntersMoonLakeArt",
+            "opts": {
+              "time": "day"
+            }
+          },
+          "night": {
+            "file": "scenes/hunters-moon-lake.js",
+            "fn": "huntersMoonLakeArt",
+            "opts": {}
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "orchard-barn-lane",
+          "name": "Orchard barn lane",
+          "scene": {
+            "file": "scenes/orchard-barn-lane.js",
+            "fn": "orchardBarnLaneArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/orchard-barn-lane.js",
+            "fn": "orchardBarnLaneArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                900,
+                300,
+                1050,
+                420
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "mosel-vineyard-bend",
+          "name": "Mosel vineyard bend",
+          "scene": {
+            "file": "scenes/mosel-vineyard-bend.js",
+            "fn": "moselVineyardBendArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/mosel-vineyard-bend.js",
+            "fn": "moselVineyardBendArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "stone-viaduct-gorge",
+          "name": "Stone viaduct gorge",
+          "scene": {
+            "file": "scenes/stone-viaduct-gorge.js",
+            "fn": "stoneViaductGorgeArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/stone-viaduct-gorge.js",
+            "fn": "stoneViaductGorgeArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "blue-ridge-switchbacks",
+          "name": "Blue Ridge switchbacks",
+          "scene": {
+            "file": "scenes/blue-ridge-switchbacks.js",
+            "fn": "blueRidgeSwitchbacksArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/blue-ridge-switchbacks.js",
+            "fn": "blueRidgeSwitchbacksArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "rio-grande-balloons",
+          "name": "Rio Grande balloons",
+          "scene": {
+            "file": "scenes/rio-grande-balloons.js",
+            "fn": "rioGrandeBalloonsArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/rio-grande-balloons.js",
+            "fn": "rioGrandeBalloonsArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "dune-bluff-storm",
+          "name": "Dune bluff storm",
+          "scene": {
+            "file": "scenes/dune-bluff-storm.js",
+            "fn": "duneBluffStormArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/dune-bluff-storm.js",
+            "fn": "duneBluffStormArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "great-circle-earthworks",
+          "name": "Great Circle earthworks",
+          "scene": {
+            "file": "scenes/great-circle-earthworks.js",
+            "fn": "greatCircleEarthworksArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/great-circle-earthworks.js",
+            "fn": "greatCircleEarthworksArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                1400,
+                270,
+                2500,
+                400
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "hocking-hills-falls",
+          "name": "Hocking Hills falls",
+          "scene": {
+            "file": "scenes/hocking-hills-falls.js",
+            "fn": "hockingHillsFallsArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/hocking-hills-falls.js",
+            "fn": "hockingHillsFallsArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                780,
+                60,
+                1640,
+                330
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "guggenheim-fifth-avenue",
+          "name": "Guggenheim, Fifth Avenue",
+          "scene": {
+            "file": "scenes/guggenheim-fifth-avenue.js",
+            "fn": "guggenheimFifthAvenueArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/guggenheim-fifth-avenue.js",
+            "fn": "guggenheimFifthAvenueArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                660,
+                270,
+                900,
+                420
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "fox-squirrel-stump",
+          "name": "Squirrel's Nut Stash",
+          "scene": {
+            "file": "scenes/fox-squirrel-stump.js",
+            "fn": "foxSquirrelStumpArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/fox-squirrel-stump.js",
+            "fn": "foxSquirrelStumpArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                700,
+                0,
+                1900,
+                200
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "capistrano-mission-swallows",
+          "name": "Capistrano mission",
+          "scene": {
+            "file": "scenes/capistrano-mission-swallows.js",
+            "fn": "capistranoMissionSwallowsArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/capistrano-mission-swallows.js",
+            "fn": "capistranoMissionSwallowsArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "courthouse-clock-dusk",
+          "name": "Courthouse square clock",
+          "scene": {
+            "file": "scenes/courthouse-clock-dusk.js",
+            "fn": "courthouseClockDuskArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/courthouse-clock-dusk.js",
+            "fn": "courthouseClockDuskArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                0,
+                250,
+                820,
+                460
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "badlands-fossil-dig",
+          "name": "Badlands fossil dig",
+          "scene": {
+            "file": "scenes/badlands-fossil-dig.js",
+            "fn": "badlandsFossilDigArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/badlands-fossil-dig.js",
+            "fn": "badlandsFossilDigArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "statue-of-liberty-harbor",
+          "name": "Liberty in New York Harbor",
+          "scene": {
+            "file": "scenes/statue-of-liberty-harbor.js",
+            "fn": "statueOfLibertyHarborArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/statue-of-liberty-harbor.js",
+            "fn": "statueOfLibertyHarborArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "grovers-mill-martians",
+          "name": "Martians at Grovers Mill",
+          "scene": {
+            "file": "scenes/grovers-mill-martians.js",
+            "fn": "groversMillMartiansArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/grovers-mill-martians.js",
+            "fn": "groversMillMartiansArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "janitzio-noche-de-muertos",
+          "name": "Janitzio candle vigil",
+          "scene": {
+            "file": "scenes/janitzio-noche-de-muertos.js",
+            "fn": "janitzioNocheDeMuertosArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/janitzio-noche-de-muertos.js",
+            "fn": "janitzioNocheDeMuertosArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "marblehead-lighthouse",
+          "name": "Marblehead lighthouse",
+          "scene": {
+            "file": "scenes/marblehead-lighthouse.js",
+            "fn": "marbleheadLighthouseArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/marblehead-lighthouse.js",
+            "fn": "marbleheadLighthouseArt",
+            "opts": {
+              "time": "night"
+            }
+          }
+        },
+        {
+          "id": "perkins-observatory",
+          "name": "Perkins observatory",
+          "scene": {
+            "file": "scenes/perkins-observatory.js",
+            "fn": "perkinsObservatoryArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/perkins-observatory.js",
+            "fn": "perkinsObservatoryArt",
+            "opts": {
+              "time": "night"
+            }
+          }
+        },
+        {
+          "id": "nachos-especiales-terrace",
+          "name": "Nachos on the terrace",
+          "scene": {
+            "file": "scenes/nachos-especiales-terrace.js",
+            "fn": "nachosEspecialesTerraceArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/nachos-especiales-terrace.js",
+            "fn": "nachosEspecialesTerraceArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "ridge-trailhead-overlook",
+          "name": "Ridge trail overlook",
+          "scene": {
+            "file": "scenes/ridge-trailhead-overlook.js",
+            "fn": "ridgeTrailheadOverlookArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/ridge-trailhead-overlook.js",
+            "fn": "ridgeTrailheadOverlookArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "birds"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "first-free-flight-paris",
+          "name": "First balloon flight",
+          "scene": {
+            "file": "scenes/first-free-flight-paris.js",
+            "fn": "firstFreeFlightParisArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/first-free-flight-paris.js",
+            "fn": "firstFreeFlightParisArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle",
+            "smoke"
+          ]
+        },
+        {
+          "id": "marcescent-woods-trail",
+          "name": "Marcescent woods trail",
+          "scene": {
+            "file": "scenes/marcescent-woods-trail.js",
+            "fn": "marcescentWoodsTrailArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/marcescent-woods-trail.js",
+            "fn": "marcescentWoodsTrailArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "leaves"
+          ],
+          "nightFx": []
+        }
+      ]
+    },
+    {
+      "id": "halloween",
+      "label": "Halloween",
+      "holiday": true,
+      "from": "10-10",
+      "to": "11-01",
+      "scenes": [
+        {
+          "id": "haunted-hill-manor",
+          "name": "Haunted hill manor",
+          "scene": {
+            "file": "scenes/haunted-hill-manor.js",
+            "fn": "hauntedHillManorArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/haunted-hill-manor.js",
+            "fn": "hauntedHillManorArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "pumpkin-patch-farm",
+          "name": "Pumpkin patch farm",
+          "scene": {
+            "file": "scenes/pumpkin-patch-farm.js",
+            "fn": "pumpkinPatchFarmArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/pumpkin-patch-farm.js",
+            "fn": "pumpkinPatchFarmArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "leaves"
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "bayou-witch-cottage",
+          "name": "Bayou witch cottage",
+          "scene": {
+            "file": "scenes/bayou-witch-cottage.js",
+            "fn": "bayouWitchCottageArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/bayou-witch-cottage.js",
+            "fn": "bayouWitchCottageArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "trick-or-treat-lane",
+          "name": "Trick-or-treat lane",
+          "scene": {
+            "file": "scenes/trick-or-treat-lane.js",
+            "fn": "trickOrTreatLaneArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/trick-or-treat-lane.js",
+            "fn": "trickOrTreatLaneArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "leaves"
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "halloween-hollow",
+          "name": "Halloween hollow",
+          "scene": {
+            "file": "scenes/halloween-hollow.js",
+            "fn": "halloweenHollowArt",
+            "opts": {
+              "time": "day"
+            }
+          },
+          "night": {
+            "file": "scenes/halloween-hollow.js",
+            "fn": "halloweenHollowArt",
+            "opts": {}
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "hollow-mill-pond",
+          "name": "Hollow mill pond",
+          "scene": {
+            "file": "scenes/hollow-mill-pond.js",
+            "fn": "hollowMillPondArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/hollow-mill-pond.js",
+            "fn": "hollowMillPondArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "roadside-pumpkin-stand",
+          "name": "Roadside pumpkin stand",
+          "scene": {
+            "file": "scenes/roadside-pumpkin-stand.js",
+            "fn": "roadsidePumpkinStandArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/roadside-pumpkin-stand.js",
+            "fn": "roadsidePumpkinStandArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "hunters-moon-lake",
+          "name": "Hunter's moon lake",
+          "scene": {
+            "file": "scenes/hunters-moon-lake.js",
+            "fn": "huntersMoonLakeArt",
+            "opts": {
+              "time": "day"
+            }
+          },
+          "night": {
+            "file": "scenes/hunters-moon-lake.js",
+            "fn": "huntersMoonLakeArt",
+            "opts": {}
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "sleepy-hollow-church",
+          "name": "Sleepy Hollow church",
+          "scene": {
+            "file": "scenes/sleepy-hollow-church.js",
+            "fn": "sleepyHollowChurchArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/sleepy-hollow-church.js",
+            "fn": "sleepyHollowChurchArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                860,
+                150,
+                1200,
+                390
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "carpathian-castle-crag",
+          "name": "Carpathian castle",
+          "scene": {
+            "file": "scenes/carpathian-castle-crag.js",
+            "fn": "carpathianCastleCragArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/carpathian-castle-crag.js",
+            "fn": "carpathianCastleCragArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "candy-shop-main-street",
+          "name": "Main Street candy shop",
+          "scene": {
+            "file": "scenes/candy-shop-main-street.js",
+            "fn": "candyShopMainStreetArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/candy-shop-main-street.js",
+            "fn": "candyShopMainStreetArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                780,
+                250,
+                1060,
+                420
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "frost-on-the-pumpkin",
+          "name": "Frost on the pumpkin",
+          "scene": {
+            "file": "scenes/frost-on-the-pumpkin.js",
+            "fn": "frostOnThePumpkinArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/frost-on-the-pumpkin.js",
+            "fn": "frostOnThePumpkinArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "bodie-ghost-town",
+          "name": "Bodie ghost town",
+          "scene": {
+            "file": "scenes/bodie-ghost-town.js",
+            "fn": "bodieGhostTownArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/bodie-ghost-town.js",
+            "fn": "bodieGhostTownArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        }
+      ]
+    },
+    {
+      "id": "thanksgiving",
+      "label": "Thanksgiving",
+      "holiday": true,
+      "from": "11-14",
+      "to": "11-29",
+      "scenes": [
+        {
+          "id": "harvest-farm-thanksgiving",
+          "name": "Harvest farm",
+          "scene": {
+            "file": "scenes/harvest-farm-thanksgiving.js",
+            "fn": "harvestFarmThanksgivingArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/harvest-farm-thanksgiving.js",
+            "fn": "harvestFarmThanksgivingArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "leaves"
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "main-street-thanksgiving",
+          "name": "Village green, Thanksgiving",
+          "scene": {
+            "file": "scenes/main-street-thanksgiving.js",
+            "fn": "mainStreetThanksgivingArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/main-street-thanksgiving.js",
+            "fn": "mainStreetThanksgivingArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "goose-pond-sundown",
+          "name": "Goose pond sundown",
+          "scene": {
+            "file": "scenes/goose-pond-sundown.js",
+            "fn": "goosePondSundownArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/goose-pond-sundown.js",
+            "fn": "goosePondSundownArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "marcescent-woods-trail",
+          "name": "Marcescent woods trail",
+          "scene": {
+            "file": "scenes/marcescent-woods-trail.js",
+            "fn": "marcescentWoodsTrailArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/marcescent-woods-trail.js",
+            "fn": "marcescentWoodsTrailArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "leaves"
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "beaver-moon-pond",
+          "name": "Beaver moon pond",
+          "scene": {
+            "file": "scenes/beaver-moon-pond.js",
+            "fn": "beaverMoonPondArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/beaver-moon-pond.js",
+            "fn": "beaverMoonPondArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "cranberry-bog-harvest",
+          "name": "Cranberry bog harvest",
+          "scene": {
+            "file": "scenes/cranberry-bog-harvest.js",
+            "fn": "cranberryBogHarvestArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/cranberry-bog-harvest.js",
+            "fn": "cranberryBogHarvestArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "frost-on-the-pumpkin-harvest",
+          "name": "Frost on the pumpkin",
+          "scene": {
+            "file": "scenes/frost-on-the-pumpkin.js",
+            "fn": "frostOnThePumpkinArt",
+            "opts": {
+              "carved": false
+            }
+          },
+          "night": {
+            "file": "scenes/frost-on-the-pumpkin.js",
+            "fn": "frostOnThePumpkinArt",
+            "opts": {
+              "time": "night",
+              "carved": false
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "harvest-porch-cat",
+          "name": "Harvest porch cat",
+          "scene": {
+            "file": "scenes/harvest-porch-cat.js",
+            "fn": "harvestPorchCatArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/harvest-porch-cat.js",
+            "fn": "harvestPorchCatArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "stone-viaduct-gorge",
+          "name": "Over the river viaduct",
+          "scene": {
+            "file": "scenes/stone-viaduct-gorge.js",
+            "fn": "stoneViaductGorgeArt",
+            "opts": {
+              "late": true
+            }
+          },
+          "night": {
+            "file": "scenes/stone-viaduct-gorge.js",
+            "fn": "stoneViaductGorgeArt",
+            "opts": {
+              "time": "night",
+              "late": true
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "mayflower-plymouth-harbor",
+          "name": "Mayflower at Plymouth",
+          "scene": {
+            "file": "scenes/mayflower-plymouth-harbor.js",
+            "fn": "mayflowerPlymouthHarborArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/mayflower-plymouth-harbor.js",
+            "fn": "mayflowerPlymouthHarborArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "guggenheim-fifth-avenue",
+          "name": "Fifth Avenue, November",
+          "scene": {
+            "file": "scenes/guggenheim-fifth-avenue.js",
+            "fn": "guggenheimFifthAvenueArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/guggenheim-fifth-avenue.js",
+            "fn": "guggenheimFifthAvenueArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                660,
+                270,
+                900,
+                420
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "vineyard-harvest-table",
+          "name": "Vineyard harvest table",
+          "scene": {
+            "file": "scenes/vineyard-harvest-table.js",
+            "fn": "vineyardHarvestTableArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/vineyard-harvest-table.js",
+            "fn": "vineyardHarvestTableArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                1040,
+                160,
+                1330,
+                380
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "brownstone-corner-bakery",
+          "name": "Brownstone corner bakery",
+          "scene": {
+            "file": "scenes/brownstone-corner-bakery.js",
+            "fn": "brownstoneCornerBakeryArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/brownstone-corner-bakery.js",
+            "fn": "brownstoneCornerBakeryArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                1540,
+                260,
+                2000,
+                420
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "cades-cove-turkeys",
+          "name": "Cades Cove turkeys",
+          "scene": {
+            "file": "scenes/cades-cove-turkeys.js",
+            "fn": "cadesCoveTurkeysArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/cades-cove-turkeys.js",
+            "fn": "cadesCoveTurkeysArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                830,
+                100,
+                1240,
+                330
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "fox-squirrel-stump",
+          "name": "Squirrel's Nut Stash",
+          "scene": {
+            "file": "scenes/fox-squirrel-stump.js",
+            "fn": "foxSquirrelStumpArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/fox-squirrel-stump.js",
+            "fn": "foxSquirrelStumpArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                700,
+                0,
+                1900,
+                200
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "courthouse-clock-dusk",
+          "name": "County square, November",
+          "scene": {
+            "file": "scenes/courthouse-clock-dusk.js",
+            "fn": "courthouseClockDuskArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/courthouse-clock-dusk.js",
+            "fn": "courthouseClockDuskArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            {
+              "leaves": [
+                0,
+                250,
+                820,
+                460
+              ]
+            }
+          ],
+          "nightFx": []
+        },
+        {
+          "id": "beaver-moon-pond",
+          "name": "Beaver moon pond",
+          "scene": {
+            "file": "scenes/beaver-moon-pond.js",
+            "fn": "beaverMoonPondArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/beaver-moon-pond.js",
+            "fn": "beaverMoonPondArt",
+            "opts": {
+              "time": "night"
+            }
+          }
+        },
+        {
+          "id": "small-business-saturday",
+          "name": "Small business saturday",
+          "scene": {
+            "file": "scenes/small-business-saturday.js",
+            "fn": "smallBusinessSaturdayArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/small-business-saturday.js",
+            "fn": "smallBusinessSaturdayArt",
+            "opts": {
+              "time": "night"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "christmas-season",
+      "label": "Christmas season",
+      "holiday": true,
+      "from": "11-28",
+      "to": "12-23",
+      "scenes": [
+        {
+          "id": "christmas-market-square",
+          "name": "Christmas market",
+          "scene": {
+            "file": "scenes/christmas-market-square.js",
+            "fn": "christmasMarketSquareArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/christmas-market-square.js",
+            "fn": "christmasMarketSquareArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "tree-farm-snow",
+          "name": "Tree farm in snow",
+          "scene": {
+            "file": "scenes/tree-farm-snow.js",
+            "fn": "treeFarmSnowArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/tree-farm-snow.js",
+            "fn": "treeFarmSnowArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "city-ice-rink",
+          "name": "City ice rink",
+          "scene": {
+            "file": "scenes/city-ice-rink.js",
+            "fn": "cityIceRinkArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/city-ice-rink.js",
+            "fn": "cityIceRinkArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "snowy-pines-lodge",
+          "name": "Snowy pines lodge",
+          "scene": {
+            "file": "scenes/snowy-pines-lodge.js",
+            "fn": "snowyPinesLodgeArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/snowy-pines-lodge.js",
+            "fn": "snowyPinesLodgeArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "village-skating-pond",
+          "name": "Village skating pond",
+          "scene": {
+            "file": "scenes/village-skating-pond.js",
+            "fn": "villageSkatingPondArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/village-skating-pond.js",
+            "fn": "villageSkatingPondArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "winter-aurora-cabin",
+          "name": "Aurora cabin",
+          "scene": {
+            "file": "scenes/winter-aurora-cabin.js",
+            "fn": "winterAuroraCabinArt",
+            "opts": {
+              "time": "day"
+            }
+          },
+          "night": {
+            "file": "scenes/winter-aurora-cabin.js",
+            "fn": "winterAuroraCabinArt",
+            "opts": {}
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "christmas-depot-express",
+          "name": "Christmas depot express",
+          "scene": {
+            "file": "scenes/christmas-depot-express.js",
+            "fn": "christmasDepotExpressArt",
+            "opts": {},
+            "loop": "christmas-express"
+          },
+          "night": {
+            "file": "scenes/christmas-depot-express.js",
+            "fn": "christmasDepotExpressArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "christmas-express"
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "christmas-morning-farm",
+          "name": "Snowy farm",
+          "scene": {
+            "file": "scenes/christmas-morning-farm.js",
+            "fn": "christmasMorningFarmArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/christmas-morning-farm.js",
+            "fn": "christmasMorningFarmArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "bundt-cake-porch",
+          "name": "Bundt on the porch",
+          "scene": {
+            "file": "scenes/bundt-cake-porch.js",
+            "fn": "bundtCakePorchArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/bundt-cake-porch.js",
+            "fn": "bundtCakePorchArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "ice-fishing-shanties",
+          "name": "Ice-fishing shanties",
+          "scene": {
+            "file": "scenes/ice-fishing-shanties.js",
+            "fn": "iceFishingShantiesArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/ice-fishing-shanties.js",
+            "fn": "iceFishingShantiesArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "christmas-eve-rooftops",
+          "name": "Christmas Eve rooftops",
+          "scene": {
+            "file": "scenes/christmas-eve-rooftops.js",
+            "fn": "christmasEveRooftopsArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/christmas-eve-rooftops.js",
+            "fn": "christmasEveRooftopsArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "leonid-watch-field-snow",
+          "name": "Snowy meteor field",
+          "scene": {
+            "file": "scenes/leonid-watch-field.js",
+            "fn": "leonidWatchFieldArt",
+            "opts": {
+              "snow": true
+            }
+          },
+          "night": {
+            "file": "scenes/leonid-watch-field.js",
+            "fn": "leonidWatchFieldArt",
+            "opts": {
+              "snow": true,
+              "time": "night"
+            }
+          },
+          "fx": [
+            "birds"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "frozen-falls-pass",
+          "name": "Frozen falls pass",
+          "scene": {
+            "file": "scenes/frozen-falls-pass.js",
+            "fn": "frozenFallsPassArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/frozen-falls-pass.js",
+            "fn": "frozenFallsPassArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "small-business-saturday",
+          "name": "Shop small street",
+          "scene": {
+            "file": "scenes/small-business-saturday.js",
+            "fn": "smallBusinessSaturdayArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/small-business-saturday.js",
+            "fn": "smallBusinessSaturdayArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "menorah-brownstone-ledge",
+          "name": "Hanukkah window ledge",
+          "scene": {
+            "file": "scenes/menorah-brownstone-ledge.js",
+            "fn": "menorahBrownstoneLedgeArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/menorah-brownstone-ledge.js",
+            "fn": "menorahBrownstoneLedgeArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "sinterklaas-canal-eve",
+          "name": "Amsterdam canal Sinterklaas",
+          "scene": {
+            "file": "scenes/sinterklaas-canal-eve.js",
+            "fn": "sinterklaasCanalEveArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/sinterklaas-canal-eve.js",
+            "fn": "sinterklaasCanalEveArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "alpine-chapel-alpenglow",
+          "name": "Alpine chapel alpenglow",
+          "scene": {
+            "file": "scenes/alpine-chapel-alpenglow.js",
+            "fn": "alpineChapelAlpenglowArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/alpine-chapel-alpenglow.js",
+            "fn": "alpineChapelAlpenglowArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "winter-palm-house",
+          "name": "Winter palm house",
+          "scene": {
+            "loop": "winter-palm-house",
+            "live": "scenes/hifi/winter-palm-house-day",
+            "file": "scenes/winter-palm-house.js",
+            "fn": "winterPalmHouseArt",
+            "opts": {}
+          },
+          "night": {
+            "loop": "winter-palm-house",
+            "live": "scenes/hifi/winter-palm-house-night",
+            "file": "scenes/winter-palm-house.js",
+            "fn": "winterPalmHouseArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "llama-snow-paddock",
+          "name": "Llama snow paddock",
+          "scene": {
+            "file": "scenes/llama-snow-paddock.js",
+            "fn": "llamaSnowPaddockArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/llama-snow-paddock.js",
+            "fn": "llamaSnowPaddockArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "stadshuset-nobel-dusk",
+          "name": "Stockholm City Hall",
+          "scene": {
+            "file": "scenes/stadshuset-nobel-dusk.js",
+            "fn": "stadshusetNobelDuskArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/stadshuset-nobel-dusk.js",
+            "fn": "stadshusetNobelDuskArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "las-posadas-lane",
+          "name": "Posada lane farolitos",
+          "scene": {
+            "file": "scenes/las-posadas-lane.js",
+            "fn": "lasPosadasLaneArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/las-posadas-lane.js",
+            "fn": "lasPosadasLaneArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "amundsen-pole-tent",
+          "name": "Amundsen pole tent",
+          "scene": {
+            "file": "scenes/amundsen-pole-tent.js",
+            "fn": "amundsenPoleTentArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/amundsen-pole-tent.js",
+            "fn": "amundsenPoleTentArt",
+            "opts": {
+              "time": "night"
+            }
+          }
+        },
+        {
+          "id": "cookie-stack-hearth",
+          "name": "Cookie stack hearth",
+          "scene": {
+            "file": "scenes/cookie-stack-hearth.js",
+            "fn": "cookieStackHearthArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/cookie-stack-hearth.js",
+            "fn": "cookieStackHearthArt",
+            "opts": {
+              "time": "night"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "christmas-week",
+      "label": "Christmas",
+      "holiday": true,
+      "from": "12-20",
+      "to": "12-26",
+      "scenes": [
+        {
+          "id": "christmas-eve-rooftops",
+          "name": "Christmas Eve rooftops",
+          "scene": {
+            "file": "scenes/christmas-eve-rooftops.js",
+            "fn": "christmasEveRooftopsArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/christmas-eve-rooftops.js",
+            "fn": "christmasEveRooftopsArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "christmas-morning-farm",
+          "name": "Christmas morning farm",
+          "scene": {
+            "file": "scenes/christmas-morning-farm.js",
+            "fn": "christmasMorningFarmArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/christmas-morning-farm.js",
+            "fn": "christmasMorningFarmArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "christmas-depot-express",
+          "name": "Christmas depot express",
+          "scene": {
+            "file": "scenes/christmas-depot-express.js",
+            "fn": "christmasDepotExpressArt",
+            "opts": {},
+            "loop": "christmas-express"
+          },
+          "night": {
+            "file": "scenes/christmas-depot-express.js",
+            "fn": "christmasDepotExpressArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "christmas-express"
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "tree-farm-snow",
+          "name": "Tree farm in snow",
+          "scene": {
+            "file": "scenes/tree-farm-snow.js",
+            "fn": "treeFarmSnowArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/tree-farm-snow.js",
+            "fn": "treeFarmSnowArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "lofoten-rorbu-advent",
+          "name": "Lofoten Advent cabins",
+          "scene": {
+            "file": "scenes/lofoten-rorbu-advent.js",
+            "fn": "lofotenRorbuAdventArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/lofoten-rorbu-advent.js",
+            "fn": "lofotenRorbuAdventArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "apple-pie-porch",
+          "name": "Apple pie porch",
+          "scene": {
+            "file": "scenes/apple-pie-porch.js",
+            "fn": "applePiePorchArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/apple-pie-porch.js",
+            "fn": "applePiePorchArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "sinterklaas-canal-eve",
+          "name": "Amsterdam canal Sinterklaas",
+          "scene": {
+            "file": "scenes/sinterklaas-canal-eve.js",
+            "fn": "sinterklaasCanalEveArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/sinterklaas-canal-eve.js",
+            "fn": "sinterklaasCanalEveArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "snowy-pines-lodge",
+          "name": "Snowy pines lodge",
+          "scene": {
+            "file": "scenes/snowy-pines-lodge.js",
+            "fn": "snowyPinesLodgeArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/snowy-pines-lodge.js",
+            "fn": "snowyPinesLodgeArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "alpine-chapel-alpenglow",
+          "name": "Alpine chapel alpenglow",
+          "scene": {
+            "file": "scenes/alpine-chapel-alpenglow.js",
+            "fn": "alpineChapelAlpenglowArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/alpine-chapel-alpenglow.js",
+            "fn": "alpineChapelAlpenglowArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "winter-palm-house",
+          "name": "Winter palm house",
+          "scene": {
+            "loop": "winter-palm-house",
+            "live": "scenes/hifi/winter-palm-house-day",
+            "file": "scenes/winter-palm-house.js",
+            "fn": "winterPalmHouseArt",
+            "opts": {}
+          },
+          "night": {
+            "loop": "winter-palm-house",
+            "live": "scenes/hifi/winter-palm-house-night",
+            "file": "scenes/winter-palm-house.js",
+            "fn": "winterPalmHouseArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "llama-snow-paddock",
+          "name": "Llama snow paddock",
+          "scene": {
+            "file": "scenes/llama-snow-paddock.js",
+            "fn": "llamaSnowPaddockArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/llama-snow-paddock.js",
+            "fn": "llamaSnowPaddockArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "stadshuset-nobel-dusk",
+          "name": "Stockholm City Hall",
+          "scene": {
+            "file": "scenes/stadshuset-nobel-dusk.js",
+            "fn": "stadshusetNobelDuskArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/stadshuset-nobel-dusk.js",
+            "fn": "stadshusetNobelDuskArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "las-posadas-lane",
+          "name": "Posada lane farolitos",
+          "scene": {
+            "file": "scenes/las-posadas-lane.js",
+            "fn": "lasPosadasLaneArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/las-posadas-lane.js",
+            "fn": "lasPosadasLaneArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "cookie-stack-hearth",
+          "name": "Cookie stack hearth",
+          "scene": {
+            "file": "scenes/cookie-stack-hearth.js",
+            "fn": "cookieStackHearthArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/cookie-stack-hearth.js",
+            "fn": "cookieStackHearthArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "stonehenge-solstice-sunset",
+          "name": "Stonehenge solstice sunset",
+          "scene": {
+            "file": "scenes/stonehenge-solstice-sunset.js",
+            "fn": "stonehengeSolsticeSunsetArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/stonehenge-solstice-sunset.js",
+            "fn": "stonehengeSolsticeSunsetArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "birds"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "anime-christmas-market",
+          "name": "Christmas market",
+          "scene": {
+            "file": "scenes/leonid-watch-field.js",
+            "fn": "leonidWatchFieldArt",
+            "opts": {
+              "leonids": false
+            },
+            "loop": "christmas-market"
+          },
+          "night": {
+            "file": "scenes/leonid-watch-field.js",
+            "fn": "leonidWatchFieldArt",
+            "opts": {
+              "time": "night",
+              "leonids": false
+            },
+            "loop": "christmas-market"
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "anime-christmas-express",
+          "name": "Christmas express",
+          "scene": {
+            "file": "scenes/christmas-depot-express.js",
+            "fn": "christmasDepotExpressArt",
+            "opts": {},
+            "loop": "christmas-express"
+          },
+          "night": {
+            "file": "scenes/christmas-depot-express.js",
+            "fn": "christmasDepotExpressArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "christmas-express"
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "anime-christmas-morning-room",
+          "name": "Christmas morning room",
+          "scene": {
+            "file": "scenes/leonid-watch-field.js",
+            "fn": "leonidWatchFieldArt",
+            "opts": {
+              "leonids": false
+            },
+            "loop": "christmas-morning-room",
+            "v": 1797924151,
+            "indoor": true
+          },
+          "night": {
+            "file": "scenes/leonid-watch-field.js",
+            "fn": "leonidWatchFieldArt",
+            "opts": {
+              "time": "night",
+              "leonids": false
+            },
+            "loop": "christmas-morning-room",
+            "v": 1797924151,
+            "indoor": true
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "anime-christmas-eve-village",
+          "name": "Christmas eve village",
+          "scene": {
+            "file": "scenes/christmas-eve-rooftops.js",
+            "fn": "christmasEveRooftopsArt",
+            "opts": {},
+            "loop": "christmas-eve-village",
+            "v": 1797958175
+          },
+          "night": {
+            "file": "scenes/christmas-eve-rooftops.js",
+            "fn": "christmasEveRooftopsArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "christmas-eve-village",
+            "v": 1797958175
+          },
+          "fx": [],
+          "nightFx": []
+        }
+      ]
+    },
+    {
+      "id": "new-year",
+      "label": "New Year",
+      "holiday": true,
+      "from": "12-27",
+      "to": "01-03",
+      "scenes": [
+        {
+          "id": "new-years-skyline",
+          "name": "New Year's skyline",
+          "scene": {
+            "file": "scenes/new-years-skyline.js",
+            "fn": "newYearsSkylineArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/new-years-skyline.js",
+            "fn": "newYearsSkylineArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "city-ice-rink",
+          "name": "City ice rink",
+          "scene": {
+            "file": "scenes/city-ice-rink.js",
+            "fn": "cityIceRinkArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/city-ice-rink.js",
+            "fn": "cityIceRinkArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "first-sunrise-lake",
+          "name": "First sunrise lake",
+          "scene": {
+            "file": "scenes/first-sunrise-lake.js",
+            "fn": "firstSunriseLakeArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/first-sunrise-lake.js",
+            "fn": "firstSunriseLakeArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke",
+            "birds"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "fuji-pagoda-snow",
+          "name": "Fuji pagoda",
+          "scene": {
+            "file": "scenes/fuji-pagoda-snow.js",
+            "fn": "fujiPagodaSnowArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/fuji-pagoda-snow.js",
+            "fn": "fujiPagodaSnowArt",
+            "opts": {
+              "time": "night",
+              "fireworks": true
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "marconi-signal-hill",
+          "name": "Signal Hill kite",
+          "scene": {
+            "file": "scenes/marconi-signal-hill.js",
+            "fn": "marconiSignalHillArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/marconi-signal-hill.js",
+            "fn": "marconiSignalHillArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "geminid-boulder-desert",
+          "name": "Geminid desert camp",
+          "scene": {
+            "file": "scenes/geminid-boulder-desert.js",
+            "fn": "geminidBoulderDesertArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/geminid-boulder-desert.js",
+            "fn": "geminidBoulderDesertArt",
+            "opts": {
+              "time": "night",
+              "meteors": false
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "village-skating-pond",
+          "name": "Village skating pond",
+          "scene": {
+            "file": "scenes/village-skating-pond.js",
+            "fn": "villageSkatingPondArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/village-skating-pond.js",
+            "fn": "villageSkatingPondArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "winter-aurora-cabin",
+          "name": "Aurora cabin",
+          "scene": {
+            "file": "scenes/winter-aurora-cabin.js",
+            "fn": "winterAuroraCabinArt",
+            "opts": {
+              "time": "day"
+            }
+          },
+          "night": {
+            "file": "scenes/winter-aurora-cabin.js",
+            "fn": "winterAuroraCabinArt",
+            "opts": {}
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "snowy-pines-lodge",
+          "name": "Snowy pines lodge",
+          "scene": {
+            "file": "scenes/snowy-pines-lodge.js",
+            "fn": "snowyPinesLodgeArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/snowy-pines-lodge.js",
+            "fn": "snowyPinesLodgeArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "jackson-square-purchase",
+          "name": "Jackson Square, New Orleans",
+          "scene": {
+            "file": "scenes/jackson-square-purchase.js",
+            "fn": "jacksonSquarePurchaseArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/jackson-square-purchase.js",
+            "fn": "jacksonSquarePurchaseArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "birds"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "ice-fishing-shanties",
+          "name": "Ice-fishing shanties",
+          "scene": {
+            "file": "scenes/ice-fishing-shanties.js",
+            "fn": "iceFishingShantiesArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/ice-fishing-shanties.js",
+            "fn": "iceFishingShantiesArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "stonehenge-solstice-sunset",
+          "name": "Stonehenge solstice sunset",
+          "scene": {
+            "file": "scenes/stonehenge-solstice-sunset.js",
+            "fn": "stonehengeSolsticeSunsetArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/stonehenge-solstice-sunset.js",
+            "fn": "stonehengeSolsticeSunsetArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "birds"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winter",
+      "label": "Winter",
+      "from": "12-01",
+      "to": "03-19",
+      "scenes": [
+        {
+          "id": "fuji-pagoda-snow",
+          "name": "Fuji pagoda",
+          "scene": {
+            "file": "scenes/fuji-pagoda-snow.js",
+            "fn": "fujiPagodaSnowArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/fuji-pagoda-snow.js",
+            "fn": "fujiPagodaSnowArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "winter-aurora-cabin",
+          "name": "Aurora cabin",
+          "scene": {
+            "file": "scenes/winter-aurora-cabin.js",
+            "fn": "winterAuroraCabinArt",
+            "opts": {
+              "time": "day"
+            }
+          },
+          "night": {
+            "file": "scenes/winter-aurora-cabin.js",
+            "fn": "winterAuroraCabinArt",
+            "opts": {}
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "christmas-morning-farm",
+          "name": "Snowy farm",
+          "scene": {
+            "file": "scenes/christmas-morning-farm.js",
+            "fn": "christmasMorningFarmArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/christmas-morning-farm.js",
+            "fn": "christmasMorningFarmArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "snowy-pines-lodge",
+          "name": "Snowy pines lodge",
+          "scene": {
+            "file": "scenes/snowy-pines-lodge.js",
+            "fn": "snowyPinesLodgeArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/snowy-pines-lodge.js",
+            "fn": "snowyPinesLodgeArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "village-skating-pond",
+          "name": "Village skating pond",
+          "scene": {
+            "file": "scenes/village-skating-pond.js",
+            "fn": "villageSkatingPondArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/village-skating-pond.js",
+            "fn": "villageSkatingPondArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "ice-fishing-shanties",
+          "name": "Ice-fishing shanties",
+          "scene": {
+            "file": "scenes/ice-fishing-shanties.js",
+            "fn": "iceFishingShantiesArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/ice-fishing-shanties.js",
+            "fn": "iceFishingShantiesArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "ridge-trailhead-overlook-snow",
+          "name": "Snowy ridge trail",
+          "scene": {
+            "file": "scenes/ridge-trailhead-overlook.js",
+            "fn": "ridgeTrailheadOverlookArt",
+            "opts": {
+              "snow": true
+            }
+          },
+          "night": {
+            "file": "scenes/ridge-trailhead-overlook.js",
+            "fn": "ridgeTrailheadOverlookArt",
+            "opts": {
+              "snow": true,
+              "time": "night"
+            }
+          },
+          "fx": [
+            "birds"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "leonid-watch-field-snow",
+          "name": "Snowy meteor field",
+          "scene": {
+            "file": "scenes/leonid-watch-field.js",
+            "fn": "leonidWatchFieldArt",
+            "opts": {
+              "snow": true
+            }
+          },
+          "night": {
+            "file": "scenes/leonid-watch-field.js",
+            "fn": "leonidWatchFieldArt",
+            "opts": {
+              "snow": true,
+              "time": "night"
+            }
+          },
+          "fx": [
+            "birds"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "christmas-depot-express-plain",
+          "name": "Depot in the snow",
+          "scene": {
+            "file": "scenes/christmas-depot-express.js",
+            "fn": "christmasDepotExpressArt",
+            "opts": {
+              "decor": false
+            },
+            "loop": "christmas-express"
+          },
+          "night": {
+            "file": "scenes/christmas-depot-express.js",
+            "fn": "christmasDepotExpressArt",
+            "opts": {
+              "decor": false,
+              "time": "night"
+            },
+            "loop": "christmas-express"
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "tree-farm-snow",
+          "name": "Tree farm in snow",
+          "scene": {
+            "file": "scenes/tree-farm-snow.js",
+            "fn": "treeFarmSnowArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/tree-farm-snow.js",
+            "fn": "treeFarmSnowArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "city-ice-rink",
+          "name": "City ice rink",
+          "scene": {
+            "file": "scenes/city-ice-rink.js",
+            "fn": "cityIceRinkArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/city-ice-rink.js",
+            "fn": "cityIceRinkArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "bundt-cake-porch",
+          "name": "Bundt on the porch",
+          "scene": {
+            "file": "scenes/bundt-cake-porch.js",
+            "fn": "bundtCakePorchArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/bundt-cake-porch.js",
+            "fn": "bundtCakePorchArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "frozen-falls-pass",
+          "name": "Frozen falls pass",
+          "scene": {
+            "file": "scenes/frozen-falls-pass.js",
+            "fn": "frozenFallsPassArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/frozen-falls-pass.js",
+            "fn": "frozenFallsPassArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [
+            "smoke"
+          ],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "marconi-signal-hill",
+          "name": "Signal Hill kite",
+          "scene": {
+            "file": "scenes/marconi-signal-hill.js",
+            "fn": "marconiSignalHillArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/marconi-signal-hill.js",
+            "fn": "marconiSignalHillArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "geminid-boulder-desert",
+          "name": "Geminid desert camp",
+          "scene": {
+            "file": "scenes/geminid-boulder-desert.js",
+            "fn": "geminidBoulderDesertArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/geminid-boulder-desert.js",
+            "fn": "geminidBoulderDesertArt",
+            "opts": {
+              "time": "night",
+              "meteors": false
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "amundsen-pole-tent",
+          "name": "South Pole camp",
+          "scene": {
+            "file": "scenes/amundsen-pole-tent.js",
+            "fn": "amundsenPoleTentArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/amundsen-pole-tent.js",
+            "fn": "amundsenPoleTentArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "pisa-tower-lawn",
+          "name": "Leaning tower lawn",
+          "scene": {
+            "file": "scenes/pisa-tower-lawn.js",
+            "fn": "pisaTowerLawnArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/pisa-tower-lawn.js",
+            "fn": "pisaTowerLawnArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "dune-bluff-storm-late",
+          "name": "Lake bluff storm",
+          "scene": {
+            "file": "scenes/dune-bluff-storm.js",
+            "fn": "duneBluffStormArt",
+            "opts": {
+              "late": true
+            }
+          },
+          "night": {
+            "file": "scenes/dune-bluff-storm.js",
+            "fn": "duneBluffStormArt",
+            "opts": {
+              "late": true,
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "wright-flyer-kitty-hawk",
+          "name": "First flight dunes",
+          "scene": {
+            "file": "scenes/wright-flyer-kitty-hawk.js",
+            "fn": "wrightFlyerKittyHawkArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/wright-flyer-kitty-hawk.js",
+            "fn": "wrightFlyerKittyHawkArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        },
+        {
+          "id": "cookie-stack-hearth",
+          "name": "Cookie stack hearth",
+          "scene": {
+            "file": "scenes/cookie-stack-hearth.js",
+            "fn": "cookieStackHearthArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/cookie-stack-hearth.js",
+            "fn": "cookieStackHearthArt",
+            "opts": {
+              "time": "night"
+            }
+          },
+          "fx": [],
+          "nightFx": [
+            "stars-twinkle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valentines",
+      "label": "Valentine's",
+      "holiday": true,
+      "from": "02-07",
+      "to": "02-14",
+      "scenes": []
+    },
+    {
+      "id": "spring",
+      "label": "Spring",
+      "from": "03-20",
+      "to": "06-20",
+      "scenes": []
+    },
+    {
+      "id": "july-4",
+      "label": "Fourth of July",
+      "holiday": true,
+      "from": "06-28",
+      "to": "07-05",
+      "scenes": []
+    },
+    {
+      "id": "summer",
+      "label": "Summer",
+      "from": "06-21",
+      "to": "09-21",
+      "scenes": [
+        {
+          "id": "covered-bridge-creek",
+          "name": "Covered bridge creek",
+          "scene": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {}
+          },
+          "night": {
+            "file": "scenes/covered-bridge-creek.js",
+            "fn": "coveredBridgeCreekArt",
+            "opts": {
+              "time": "night"
+            }
+          }
+        }
+      ]
+    }
+  ]
 }
