@@ -18,7 +18,7 @@ def depth(im):
     whole = _pipe(im)["predicted_depth"].squeeze().float().numpy(); whole = cv2.resize(whole, (2560, 720)); whole = (whole - whole.min()) / (np.ptp(whole) + 1e-6)
     for x in (0, 768, 1536):
         t = _pipe(Image.fromarray(a[:, x:x + 1024]))["predicted_depth"].squeeze().float().numpy(); t = cv2.resize(t, (1024, 720)); ref = whole[:, x:x + 1024]
-        k, b = np.polyfit(t.ravel()[::97], ref.ravel()[::97], 1); top = np.percentile(t[:14], 25); base = top if top < np.percentile(t, 45) else t.min(); f = np.minimum(1, np.minimum(np.arange(1024) + 1, 1024 - np.arange(1024)) / 200.); d[:, x:x + 1024] += (t - base) * k * f; w[:, x:x + 1024] += f
+        k, b = np.polyfit(t.ravel()[::97], ref.ravel()[::97], 1); top = np.percentile(t[:14], 25); base = top if top <= np.percentile(t, 45) + 1e-3 else t.min(); f = np.minimum(1, np.minimum(np.arange(1024) + 1, 1024 - np.arange(1024)) / 200.); d[:, x:x + 1024] += (t - base) * k * f; w[:, x:x + 1024] += f
     return np.clip(d / w, 0, 1), whole     # 0 is the farthest thing in the piece: the open sky
 def build(name, look, full=False):
     """full: return (sky, lamps, nearness) for grade.py instead of writing files; smoke in front of the sky is cut out by colour."""
@@ -48,6 +48,7 @@ def build(name, look, full=False):
             for y in range(H):
                 k = real[y] > .97; k[x0:x1] = False; last = np.median(f[y][k], 0) if k.sum() > 60 else last; ref[y] = last
             far = np.clip((np.abs(cv2.GaussianBlur(f, (0, 0), 1.5) - ref[:, None]).max(-1)  - .055) * 14, 0, 1); far = cv2.morphologyEx(far.astype(np.float32), cv2.MORPH_CLOSE, np.ones((25, 25))); b = np.zeros((H, W), np.float32); b[max(0, y0):y1, x0:x1] = 1; real = np.where((b > 0) & (d < .2), np.maximum(real, (np.arange(H)[:, None] < y1 - 40) * 1.) * (1 - cv2.GaussianBlur(cv2.morphologyEx(far, cv2.MORPH_OPEN, np.ones((5, 5))), (0, 0), 1.2)), real)
+        if M.get("ridge"): real = real * np.clip((line[None, :] - np.arange(H)[:, None]) / 3 + .5, 0, 1)
         return real.astype(np.float32), glow.astype(np.float32), d.astype(np.float32)
     water = np.zeros((H, W), np.float32)
     for poly in M.get("water", []): cv2.fillPoly(water, [np.array(poly, np.int32)], 1.)

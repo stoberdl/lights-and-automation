@@ -36,6 +36,8 @@ animated. `{"horizon": 380}` is enough for a start.
 | `puff` | `[[x,y,rx,ry,dx,dy,turns],...]` smoke or steam already in the painting, drifting |
 | `fire` | `[[x,y,size],...]` flicker over a painted fire |
 | `snow: 1` | a few flakes; `leaves`, `stars`, `aurora` work the same way |
+| `windows` | how many windows to light at night in a town that has few |
+| `moon` | `[x,y,radius]` of a full moon in the picture, kept at night |
 | `indoor: 1` | a room: no weather from the bar, and the light is repainted instead of recoloured |
 
 ## A picture is good when
