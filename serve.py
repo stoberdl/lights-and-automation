@@ -1167,6 +1167,16 @@ class Handler(BaseHTTPRequestHandler):
             if p == "/api/food/read":
                 exe = CFG.get("claude_exe") or shutil.which("claude")
                 return self.send_json(200, foodlog.read(foodlog.images_from(req), req.get("note"), exe))
+            if p.startswith("/api/food/chat/"):        # the Discord bot, through control.py (foodchat.py)
+                if not ipaddress.ip_address(self.client_address[0]).is_loopback:
+                    return self.send_json(403, {"detail": "not from here"})
+                import foodchat
+                if p.endswith("/read"):
+                    exe = CFG.get("claude_exe") or shutil.which("claude")
+                    return self.send_json(200, foodchat.read(foodlog.images_from(req), req.get("note"), exe))
+                r = foodchat.act(req.get("ticket"), req.get("do"), req.get("value"))
+                VS["at"] = 0
+                return self.send_json(200, r)
             if p in ("/api/food/add", "/api/food/undo"):
                 r = foodlog.add(req) if p.endswith("add") else foodlog.undo(str(req.get("id")))
                 VS["at"] = 0                       # the bar's calorie line reads afresh
