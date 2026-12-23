@@ -35,6 +35,7 @@ animated. `{"horizon": 380}` is enough for a start.
 | `smoke` | `[[x,y,size],...]` new smoke from a chimney; size about 20 |
 | `puff` | `[[x,y,rx,ry,dx,dy,turns],...]` smoke or steam already in the painting, drifting |
 | `fire` | `[[x,y,size],...]` flicker over a painted fire |
+| `floats: 1` | keep things that hang free in the sky (balloons, gondolas); otherwise they count as cloud |
 | `snow: 1` | a few flakes; `leaves`, `stars`, `aurora` work the same way |
 | `windows` | how many windows to light at night in a town that has few |
 | `moon` | `[x,y,radius]` of a full moon in the picture, kept at night |
