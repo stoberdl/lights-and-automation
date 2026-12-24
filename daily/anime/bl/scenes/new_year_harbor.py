@@ -2,7 +2,7 @@
 from wild import *
 CAM = dict(z=2.2, f=1800, hor=350); WATER = True
 WEATHER = ("", "-wet", "-snow")
-def yacht(col, L=7.6, B_=2.4, M=10.2, seed=0):
+def yacht(col, L=7.6, B_=2.4, M=7.7, seed=0):
     """A wooden sailing boat, its sails furled, lamps up the stays. The bow points to +x."""
     boat(col, L, B_, tarp=None, seats=False); box('plank', -L * .40, -B_ * .36, .56, L * .36, B_ * .36, .62); box('p_cream', -L * .20, -B_ * .27, .6, L * .16, B_ * .27, 1.12); box('plank', -L * .22, -B_ * .30, 1.12, L * .18, B_ * .30, 1.18)
     for i in range(4): X = -L * .15 + i * L * .09; lathe('brass', 0, 0, [(0, 0)], 3) if 0 else None; put('room', [(X + .13 * math.cos(a), -B_ * .272, .87 + .13 * math.sin(a)) for a in [k / 16 * 2 * PI for k in range(16)]], [tuple(range(16))]); tube('brass', [(X + .14 * math.cos(a), -B_ * .275, .87 + .14 * math.sin(a)) for a in [k / 16 * 2 * PI for k in range(17)]], .02, 5, False)
@@ -51,4 +51,4 @@ def build():
 def live():
     B = [(.4, 33, 1.), (8.6, 40, 1.05), (17.6, 43, 1.05), (27., 45, 1.)]
     return dict(bob=[(x, y, 5.2, 5.6, 6.4, .8) for x, y, k in B] + [(-9.2, 26.5, .3, 2.9, 1.3, 1.6)], smoke=[(12.1 + 2.6, 59.4, 9.3, .9), (22.2, 59.4, 9.4, .9)],
-        look=dict(all=dict(fogk=[90, 330, .9]), night=dict(fw=1.5, expo=1.7)))
+        look=dict(all=dict(fogk=[90, 330, .9]), night=dict(fw=2.6, expo=1.7)))
