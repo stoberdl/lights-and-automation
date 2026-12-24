@@ -56,14 +56,14 @@ def train(L=15.6, W=2.7):
     for x, w in ((-2.2, 1.6), (.9, 1.1), (2.6, .8)): box('coal', x - w / 2, f + .22, .30, x + w / 2, f + .8, .72)
 def clock(x, y, z, r=.36):
     c = lambda r, n=32: [(x + r * math.cos(a), z + r * math.sin(a)) for a in [k / n * 2 * PI for k in range(n)]]
-    poly('dial', *[(a, y - .10, b) for a, b in c(r)]); tube('iron', [(a, y - .11, b) for a, b in c(r) + c(r)[:1]], .035, 8, False); [bar('iron', (x + .80 * r * math.cos(a), y - .115, z + .80 * r * math.sin(a)), (x + .93 * r * math.cos(a), y - .115, z + .93 * r * math.sin(a)), .02, .01) for a in [k / 12 * 2 * PI for k in range(12)]]
+    poly('w_white', *[(a, y - .10, b) for a, b in c(r)]); tube('iron', [(a, y - .11, b) for a, b in c(r) + c(r)[:1]], .035, 8, False); [bar('iron', (x + .80 * r * math.cos(a), y - .115, z + .80 * r * math.sin(a)), (x + .93 * r * math.cos(a), y - .115, z + .93 * r * math.sin(a)), .02, .01) for a in [k / 12 * 2 * PI for k in range(12)]]
     for a, l, w in ((1.05, .5, .035), (2.2, .74, .022)): bar('iron', (x, y - .12, z), (x + l * r * math.cos(a), y - .12, z + l * r * math.sin(a)), w, .01)
 def bench(x, y, z):
     for i in range(4): box('plank', x - .9, y - .28 + i * .13, z + .44, x + .9, y - .17 + i * .13, z + .475)
     for i in range(3): box('plank', x - .9, y + .27, z + .60 + i * .14, x + .9, y + .30, z + .71 + i * .14)
     for s in (-.7, .7): tube('iron', [(x + s, y - .24, z), (x + s, y - .22, z + .43), (x + s, y + .26, z + .43), (x + s, y + .32, z + 1.02)], .022, 6); tube('iron', [(x + s, y + .26, z), (x + s, y + .26, z + .43)], .022, 6)
 def build():
-    country(); glow('dial', '#ffe2b0', .42); grid('snowy', fan(560), steps(6, 285, 430), h)
+    country(); grid('snowy', fan(560), steps(6, 285, 430), h)
     grid('peak', fan(640), steps(276, 900, 460), lambda x, y: 9 + 118 * ridge((x * .82 + y * .57) * .0041 + 4.6, (y * .82 - x * .57) * .0041, 7, 6.) * sm(280, 520, y) * (1 - .4 * sm(640, 900, y)) * (.62 + .42 * math.exp(-((x - 60) / 120) ** 2) + .25 * math.exp(-((x + 280) / 120) ** 2))); flush('land')
     [track(y) for y in RAILS]; TX = -8.2
     with at(TX, RAILS[1], .50): train()
@@ -83,7 +83,7 @@ def build():
     while k < B - .05: poly('p_cream', (k, Y0 - .02, Z0 + .06), (k + .2, Y0 - .02, Z0 + .06), (k + .2, Y0 - .02, Z0 - .12), (k + .1, Y0 - .02, Z0 - .20), (k, Y0 - .02, Z0 - .12)); k += .2
     for x in (4.6, 8.7, 12.5, 16.6): box('p_green', x - .07, Y0 + .12, Q, x + .07, Y0 + .26, Z0); lathe('p_green', x, Y0 + .19, [(.17, Q), (.17, Q + .28), (.11, Q + .34), (.09, Q + .36)], 12); [tube('p_green', [(x, Y0 + .19, Z0 - .62), (x + s * .3, Y0 + .19, Z0 - .30), (x + s * .62, Y0 + .19, Z0 - .02)], .035, 6) for s in (-1, 1)]
     for a, b in ((4.6, 8.7), (8.7, 12.5), (12.5, 16.6)): garland((a, Y0 + .04, Z0 - .22), (b, Y0 + .04, Z0 - .22), .22); lantern((a + b) / 2, Y0 + 1.1, Z0 + .10, 1.1, 60)
-    clock(2.9, 36.3, Q + 2.75, .42); lathe('iron', 2.9, 36.4, [(.12, Q), (.10, Q + .3), (.05, Q + .4), (.045, Q + 2.3), (0, Q + 2.31)], 12); light(2.9, 35.2, Q + 2.0, 12)
+    clock(2.9, 36.3, Q + 2.75, .42); lathe('iron', 2.9, 36.4, [(.12, Q), (.10, Q + .3), (.05, Q + .4), (.045, Q + 2.3), (0, Q + 2.31)], 12); light(2.9, 35.3, Q + 2.75, 24)
     bench(7.0, 37.6, Q); bench(14.4, 37.6, Q); [box(c, x, 36.9, Q, x + w, 37.25, Q + t) for c, x, w, t in (('p_brown', 9.5, .7, .46), ('p_navy', 10.3, .5, .62))]; box('p_red', 9.62, 36.95, Q + .46, 10.1, 37.2, Q + .72); [tube('brass', [(x - .09, 37.07, t), (x - .07, 37.07, t + .07), (x + .07, 37.07, t + .07), (x + .09, 37.07, t)], .014, 5) for x, t in ((9.86, Q + .72), (10.55, Q + .62))]
     barrel(17.6, 37.4, Q, 1.05); crate(18.4, 37.6, Q, .6, .2); crate(18.5, 37.6, Q + .6, .46, -.1)
     for x in (-21., -13.5, -2.2, 1.0, 20.5): lamppost(x, 35.9, Q, 3.0, 1., 120); ball('snowy', x, 35.9, Q + 3.84, .17, None, .10, 6, .2)
