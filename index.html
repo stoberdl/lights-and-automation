@@ -7433,7 +7433,7 @@ function paintIdle(){
   if(t && (!t.firstChild || t.firstElementChild.classList.contains("idle")))
     t.innerHTML = html;
 }
-const esc = s => String(s==null?"":s).replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function clip(s, n){ s = String(s==null?"":s); return s.length>n ? s.slice(0,n)+" …" : s; }
 
 /* Voice conversation state; declared up here because setBusy() reads it. */
@@ -8346,7 +8346,7 @@ async function loadThemeList(){
 
   const rest = all.body.themes.filter(t => !taken.has(t.id));
   $("#q-more").innerHTML = `<option value="">More themes…</option>` +
-    rest.map(t=>`<option value="${t.id}">${t.name}</option>`).join("");
+    rest.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
   syncPicker();          // the bar's own control reads from that same list
 }
 
