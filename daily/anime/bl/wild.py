@@ -9,8 +9,8 @@ def country():
     p = n('BsdfPrincipled', Base_Color=c, Roughness=.75, Normal=bp); n.t.links.new(p.outputs[0], n.out.inputs[0]); soft.add('peak')
     surf('logs', '#7a4c2e', .6, .3, .35, 8, .45, pattern='wood', bevel=.012); surf('logs2', '#93633c', .6, .3, .35, 8, .45, pattern='wood', bevel=.012); surf('lime', '#d9d4c6', .8, .2, .22, 6, .5); glow('stained', '#ffb45c', 3.2); surf('coal', '#17181a', .6, 0, .2, 9, .3); surf('carrot', '#d8702a', .6, 0, .2, 9, .2); cloth('scarf', '#b8241e', '#efe4cc', .05)
 def grid(m, X, Y, h):
-    """A sheet over rows Y (distances) and columns X (slopes: x = X * y), h(x, y) high."""
-    n = len(X); vs = [(u * y, y, h(u * y, y)) for y in Y for u in X]; put(m, vs, [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(len(Y) - 1) for i in range(n - 1)])
+    """A sheet over rows Y (distances) and columns X (slopes: x = X * y), h(x, y) high. What lies under water is left out: the mirror camera looks up from below and would see only the lake bed."""
+    n = len(X); vs = [(u * y, y, h(u * y, y)) for y in Y for u in X]; put(m, vs, [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(len(Y) - 1) for i in range(n - 1) if max(vs[k][2] for k in (j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i)) > -.12])
 def steps(a, b, n): return [a * (b / a) ** (i / n) for i in range(n + 1)]
 def fan(n=460, w=.78): return [lerp(-w, w, i / n) for i in range(n + 1)]
 def fb(x, y, o=5, s=0.): return sum(noise.noise(Vector((x * 2 ** i, y * 2 ** i, s + i * 3.1))) * .5 ** i for i in range(o))

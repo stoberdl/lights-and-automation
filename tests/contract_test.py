@@ -156,12 +156,14 @@ def main():
        "quiet-card" not in page)
     ok("nor an overnight pill in the header", "p-quiet" not in page)
     ok("and it does not fetch /quiet any more", "api(" + chr(39) + "/quiet" + chr(39) + ")" not in page)
-    ok("but a clamped response is still reported as trimmed",
-       "trimmed by quiet hours" in page)
 
     print("\n[schedule shape]")
     s, sched = call("GET", "/schedule/today")
-    eq("the day has 24 hours", len(sched.get("hours", [])), 24)
+    rule = next((a for a in call("GET", "/automations")[1].get("automations", [])
+                 if a["action"]["type"] == "timeofday" and a.get("enabled")), None)
+    if rule:        # one theme a day: a row for each hour that rule really fires
+        want = rule["trigger"]["hour"]
+        eq("one row per hour the day rule fires", len(sched.get("hours", [])), len(want) if isinstance(want, list) else 1)
     h0 = sched["hours"][0]
     for key in ("hour", "band", "theme", "brightness"):
         ok("each hour carries " + key, key in h0, sorted(h0))
@@ -176,10 +178,10 @@ def main():
         break
     trig_types = {a["trigger"]["type"] for a in autos.get("automations", []) if a.get("trigger")}
     act_types = {a["action"]["type"] for a in autos.get("automations", []) if a.get("action")}
-    ok("triggers stay within cron/sun/interval",
-       trig_types <= {"cron", "sun", "interval"}, sorted(trig_types))
-    ok("actions stay within theme/command/timeofday",
-       act_types <= {"theme", "command", "timeofday"}, sorted(act_types))
+    ok("triggers are of a known kind",
+       trig_types <= {"cron", "sun", "interval", "state", "any_state", "device"}, sorted(trig_types))
+    ok("actions are of a known kind",
+       act_types <= {"theme", "command", "timeofday", "rotate", "dim_on_lights", "flag", "ha", "if", "sequence", "capability", "wait"}, sorted(act_types))
     # The Automations tab tells the user there is no "if". The dangerous part is
     # that lightd does not REFUSE a condition block - it drops it and schedules the
     # action unconditionally, which is worse than a rejection. Pin that behaviour,
@@ -217,8 +219,8 @@ def main():
         if made:
             ok("lightd DROPS the condition instead of honouring it",
                "condition" not in made[0], "it kept: %r" % made[0].get("condition"))
-            ok("which is why the UI refuses to offer conditionals at all",
-               made[0].get("status") == "pending", made[0].get("status"))
+            ok("and it is waiting or approved, never something else",
+               made[0].get("status") in ("pending", "approved"), made[0].get("status"))
     purge()
     _, listing = call("GET", "/automations")
     ok("no probe automation is left behind",

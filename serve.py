@@ -1124,7 +1124,7 @@ class Handler(BaseHTTPRequestHandler):
     # read the answer, and /api/claude runs Claude on this machine. curl and the
     # phone send no Origin and pass. The Host check stops a website that points its
     # own name at this address.
-    def ours(self):
+    def host_ok(self):
         host = (self.headers.get("Host") or "").lower()
         name = re.sub(r":\d+$", "", host).strip("[]")
         try:
@@ -1134,6 +1134,12 @@ class Handler(BaseHTTPRequestHandler):
             if name not in ("localhost", mine) and not re.fullmatch(
                     re.escape(mine) + r"\.(local|lan|home|[a-z0-9-]+\.ts\.net)", name):
                 return False
+        return True
+
+    def ours(self):
+        if not self.host_ok():
+            return False
+        host = (self.headers.get("Host") or "").lower()
         origin = self.headers.get("Origin")
         if origin and urllib.parse.urlsplit(origin).netloc.lower() != host:
             return False
@@ -1232,6 +1238,10 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---- routing -------------------------------------------------------
     def do_GET(self):
+        # Reads too (2026-12-24): a website that points its own name at this
+        # address would otherwise be handed everything the page shows.
+        if self.headers.get("Host") and not self.host_ok():
+            return self.send_json(403, {"detail": "not from here"})
         parts = urllib.parse.urlsplit(self.path)
         p, q = parts.path, parts.query
 
