@@ -45,7 +45,7 @@ def ball(m, x, y, z, a, b=None, c=None, n=8, wob=0):
 def lerp(a, b, t): return a + (b - a) * t
 def sag(a, b, s, n=16): return [(lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n), lerp(a[2], b[2], i / n) - s * 4 * (i / n) * (1 - i / n)) for i in range(n + 1)]
 # ---------- materials ----------
-MAT = {}; soft = set(); bev = {}
+MAT = {}; soft = set(); bev = {}; SNOW = [0]      # SNOW[0] = 1: a night's snow lies on everything that faces up
 def hexc(h): return tuple(((int(h[i:i + 2], 16) / 255 + .055) / 1.055) ** 2.4 if int(h[i:i + 2], 16) > 10 else int(h[i:i + 2], 16) / 255 / 12.92 for i in (1, 3, 5)) + (1,)
 class N:
     """short hand for shader nodes: N(mat)('ShaderNodeTexNoise', Scale=3)"""
@@ -83,6 +83,10 @@ def surf(name, col, rough=.6, wet=.6, vary=.25, grain=6, bump=.3, streak=0, patt
     if moss: g = n('TexNoise', Vector=P, Scale=1.7, Detail=7., Roughness=.7).outputs[0]; col1 = n.mix(n.math('MULTIPLY', n.ramp(g, .52, .66), moss), col1, hexc('#5f7a3c'))
     wt = n.math('MULTIPLY', n.ramp(up, -.2, .5), n.math('MULTIPLY', n.ramp(a, .25, .6), wet)); wt = n.math('MAXIMUM', wt, n.math('MULTIPLY', n.ramp(a, .5, .7), wet * .45))
     col1 = n.mix(wt, col1, n.mix(1., col1, (.55, .56, .60, 1), 'MULTIPLY')); rg = n('Mix', dict(data_type='FLOAT'), _0=wt, _2=rough, _3=.10).outputs[0]
+    if SNOW[0] and name not in ('hull', 'hull2'):
+        e = n('TexNoise', Vector=P, Scale=3.2, Detail=5., Roughness=.6).outputs[0]; sn = n.ramp(n.math('ADD', up, n.math('MULTIPLY', n.math('SUBTRACT', e, .5), .55)), .42, .56)
+        if pattern == 'tile': sn = n.math('MULTIPLY', sn, n.ramp(n('TexNoise', Vector=P, Scale=.9, Detail=4.).outputs[0], .30, .40))
+        col1 = n.mix(sn, col1, (.80, .85, .93, 1)); rg = n('Mix', dict(data_type='FLOAT'), _0=sn, _2=rg, _3=.62).outputs[0]
     bp = n('Bump', Strength=bump, Distance=.03, Height=h).outputs[0]
     p = n('BsdfPrincipled', Base_Color=col1, Roughness=rg, Metallic=float(metal), Normal=bp); p.inputs['Specular IOR Level'].default_value = spec; n('OutputMaterial', Surface=p.outputs[0]); m.node_tree.nodes.remove(n.out)
     if smooth: soft.add(name)
@@ -101,7 +105,9 @@ def cloth(name, a, b=None, w=.3):
     if b: s = n('SeparateXYZ', _0=P).outputs[0]; c = n.mix(n.ramp(n.math('PINGPONG', s, w), w * .47, w * .53), hexc(a), hexc(b))
     d = n('BsdfDiffuse', Color=c); t = n('BsdfTranslucent', Color=c); g2 = n('BsdfGlossy', Roughness=.35, Color=(.7, .75, .8, 1)); x = n('MixShader', _0=.35, _1=d.outputs[0], _2=t.outputs[0]); y = n('MixShader', _0=.06, _1=x.outputs[0], _2=g2.outputs[0]); n.t.links.new(y.outputs[0], n.out.inputs[0]); soft.add(name)
 def leaf(name, a, b, tr=.3):
-    m, n = new(name); g = n('NewGeometry'); c = n.mix(g.outputs['Random Per Island'], hexc(a), hexc(b)); d = n('BsdfPrincipled', Base_Color=c, Roughness=.38); t = n('BsdfTranslucent', Color=c); x = n('MixShader', _0=tr, _1=d.outputs[0], _2=t.outputs[0]); n.t.links.new(x.outputs[0], n.out.inputs[0])
+    m, n = new(name); g = n('NewGeometry'); c = n.mix(g.outputs['Random Per Island'], hexc(a), hexc(b))
+    if SNOW[0]: c = n.mix(n.math('MULTIPLY', n.ramp(n.math('ABSOLUTE', n('SeparateXYZ', _0=g.outputs['Normal']).outputs[2]), .55, .85), n.ramp(n('TexNoise', Vector=g.outputs['Position'], Scale=2.4, Detail=3.).outputs[0], .42, .56)), c, (.80, .85, .93, 1))
+    d = n('BsdfPrincipled', Base_Color=c, Roughness=.38); t = n('BsdfTranslucent', Color=c); x = n('MixShader', _0=tr, _1=d.outputs[0], _2=t.outputs[0]); n.t.links.new(x.outputs[0], n.out.inputs[0])
 def materials():
     for k, c in dict(cream='#e9dcbd', ochre='#dba85a', rose='#d08a72', sage='#93a982', blue='#7f9fb4', brickred='#b4614a', white='#e6e2d6', teal='#5f918c', mustard='#cf9a3e').items(): surf('w_' + k, c, .75, .35, .30, 7, .25, streak=.55)
     surf('timber', '#5a3a28', .55, .5, .35, 8, .45, pattern='wood', bevel=.012); surf('beam', '#6d4630', .55, .5, .3, 8, .45, pattern='wood', bevel=.012); surf('plank', '#8a5c3a', .5, .6, .3, 8, .5, pattern='wood', bevel=.008)

@@ -558,10 +558,17 @@ function lookNow(){
   if(typeof m === "number" && m <= 75 && m > -20) return "dusk";
   return ST().mood === "night" ? "night" : "day";
 }
-async function showLoop(name){
+/* Scenes built in code (daily/anime/bl) carry their own weather: a dry loop, a "-wet" one and a "-snow" one, picked
+   by the sky outside. For those the bar draws no rain or snow of its own on top. */
+function skyNow(){
+  const s = ST(), f = s.cast && s.cast.kind === "thunder" ? "storm" : family((s.wx || {}).cond);
+  return f === "snow" ? "-snow" : f === "rain" || f === "storm" ? "-wet" : "";
+}
+async function showLoop(name, own){
   for(let i = 0; i < 40 && !ST().wx; i++) await new Promise(r => setTimeout(r, 150));   // the light is not known in the first moments
   const look = lookNow(), alt = look === "dusk" ? [ST().mood === "night" ? "night" : "day"] : ["dusk"];
-  let r; for(const k of [look, ...alt]){ r = await fetch(`/daily/scenes/anime/${name}-${k}.webm.json`); if(r.ok) break; }
+  const sky = own ? skyNow() : "", tries = [look, ...alt].flatMap(k => sky ? [k + sky, k] : [k]);
+  let r, got = ""; for(const k of tries){ got = k; r = await fetch(`/daily/scenes/anime/${name}-${k}.webm.json`); if(r.ok) break; }
   if(!r.ok) throw new Error("no loop for " + name);
   const url = URL.createObjectURL(new Blob([await r.arrayBuffer()], {type: "video/webm"}));
   const c = el("video", "wl"); Object.assign(c, {muted: true, loop: true, playsInline: true, autoplay: true, disablePictureInPicture: true, src: url});
@@ -572,11 +579,11 @@ async function showLoop(name){
   c.defaultPlaybackRate = c.playbackRate = .5;   // calm: this is a background
   try { await new Promise((ok, no) => { c.oncanplay = ok; c.onerror = () => no(new Error("cannot play")); setTimeout(() => no(new Error("too slow")), 30000); }); await c.play(); }
   catch(e){ stop(); c.remove(); throw e; }
-  return {c, run: {stop}};
+  return {c, run: {stop}, own: !!own && (!sky || got.endsWith(sky))};
 }
 async function showLive(spec){
   const want = WS.shown, old = LIVE; let next = null;
-  if(spec.loop) try { next = await showLoop(spec.loop); } catch(e){ console.warn("anime loop failed, drawing the scene instead", e); }
+  if(spec.loop) try { next = await showLoop(spec.loop, spec.own); } catch(e){ console.warn("anime loop failed, drawing the scene instead", e); }
   if(!next && spec.live) try {
     if(!window.HifiLive) await new Promise((ok, no) => { const s = el("script"); s.src = "/daily/scenes/hifi/player.js"; s.onload = ok; s.onerror = () => no(new Error("player.js")); document.head.append(s); });
     const c = el("canvas", "wl"); c.style.opacity = 0; c.style.transition = "opacity 1.2s ease, filter 1.5s ease";
@@ -585,7 +592,7 @@ async function showLive(spec){
   } catch(e){ console.warn("live scene failed, drawing it instead", e); }
   if(WS.shown !== want){ if(next){ next.run.stop(); next.c.remove(); } return null; }
   LIVE = next;
-  if(next){ next.c.style.filter = q("#wl-land").style.filter; requestAnimationFrame(() => { next.c.style.opacity = 1; }); }
+  if(next){ next.c.style.filter = next.own ? "none" : q("#wl-land").style.filter; requestAnimationFrame(() => { next.c.style.opacity = 1; }); }
   if(old) setTimeout(() => { old.run.stop(); old.c.remove(); }, next ? 1300 : 0);
   return !!next;
 }
@@ -594,12 +601,13 @@ async function paintScene(){
   const d = WS.cycle ? CYCLE : WS.day;               // the headline stays; only the picture changes
   const night = ST().mood === "night";
   const spec = d.art ? {art: d.art} : (night && d.night) ? d.night : d.scene;
-  const want = JSON.stringify(spec) + "|" + night + (spec.loop ? lookNow() : "");
+  const want = JSON.stringify(spec) + "|" + night + (spec.loop ? lookNow() + (spec.own ? skyNow() : "") : "");
   if(WS.shown === want) return;
   WS.shown = want; WS.night = night; WS.indoor = !!spec.indoor;
   const art = q("#wl-art");
   const live = await showLive(spec);
   if(live === null) return;                          // another scene took over while this one loaded
+  WS.own = !!(live && LIVE && LIVE.own);
   if(live){
     art.hidden = true; [art, "#wl-sky", "#wl-clouds", "#wl-land"].forEach(s => (s === art ? art : q(s)).removeAttribute("src"));
   } else if(spec.art){
@@ -689,6 +697,7 @@ function paintWeather(){
   let mode = family(wx.cond);
   if(c && c.kind === "thunder") mode = "storm";
   if(WS.indoor) mode = "clear";                      // no rain or snow inside a room
+  if(WS.own && mode !== "fog") mode = "clear";         // the scene has the weather in it
   if(mode !== WS.mode){ WS.mode = mode; resetFx(); }
   const dim = { clear: "none", fog: "brightness(.92) saturate(.7) contrast(.9)", rain: "brightness(.72) saturate(.5) contrast(.93)",
                 snow: "brightness(.9) saturate(.55)", storm: "brightness(.55) saturate(.6) contrast(1.05)" }[mode];

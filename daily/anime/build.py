@@ -28,7 +28,23 @@ def moves(): return json.loads((brush / "moves.json").read_text())
 def crisped(p):
     from PIL import Image
     return Image.open(p).info.get("crisp") == "1"
+code = here / "bl"; WXS = ("", "-wet", "-snow"); npz = Path.home() / "paint/bl/out"
+def coded(s): return (code / "scenes" / f"{s.replace('-', '_')}.py").exists()
+def looks(s): return [k + w for w in WXS for k in LOOKS] if coded(s) else LOOKS
+def needs(s, w):
+    """A place in code says itself which weathers it has, e.g. WEATHER = ("", "-wet")."""
+    m = re.search(r'^WEATHER = \((.*?)\)', (code / "scenes" / f"{s.replace('-', '_')}.py").read_text(), re.M); return w in (re.findall(r'"([^"]*)"', m[1]) if m else WXS)
+def film(s, k, tmp):
+    """One loop of a place built in code: render it if that light is new, then animate it."""
+    look, w = re.match(r"(\w+)(-\w+)?$", k).groups(); n = s.replace("-", "_"); src = code / "scenes" / f"{n}.py"; part = look + "-snow" if w == "-snow" and "SNOWY = True" not in src.read_text() else look; pic = npz / f"{n}-{part}-back.npz"
+    if not pic.exists() or pic.stat().st_mtime < src.stat().st_mtime or (npz / f"{n}-{part}.scale").read_text() != "200":
+        r = subprocess.run([str(code / "draft.sh"), n, part, "80", "200"], capture_output=True, text=True)
+        if "\nok " not in r.stdout: print("  failed:", (r.stdout + r.stderr)[-500:], flush=True); return False
+    r = subprocess.run([str(Path.home() / ".venvs/paint/bin/python"), str(code / "live.py"), n, look, str(tmp), "--wx", {"-wet": "wet", "-snow": "snow"}.get(w, "dry")], capture_output=True, text=True)
+    if r.returncode: print("  failed:", (r.stdout + r.stderr)[-400:], flush=True); return False
+    print("  " + r.stdout.strip().splitlines()[-1], flush=True); part = loop(s, k).with_suffix(".tmp"); part.write_bytes(tmp.read_bytes()); os.replace(part, loop(s, k)); tmp.unlink(); apply(); return True
 def due(s, k):
+    if coded(s): return needs(s, "-" + k.split("-")[1] if "-" in k else "") and (not loop(s, k).exists() or loop(s, k).stat().st_mtime < (code / "scenes" / f"{s.replace('-', '_')}.py").stat().st_mtime)
     if not painted(s): return not loop(s, k).exists() or stale(s, k)
     if not (art / f"{s}-{k}.png").exists() or s not in moves(): return False     # not painted, or nobody has said yet what moves
     if not crisped(art / f"{s}-{k}.png"): return True
@@ -82,7 +98,7 @@ def rotate(date, s, e):
 def prune(keep=25):
     """3D loops are about 200 MB a scene (paintings 25 MB, always kept): keep the newest 25 scenes and everything planned from last week on."""
     since = (datetime.date.today() - datetime.timedelta(7)).isoformat(); need = {s for d, s in plan().items() if d >= since}; age = {}
-    for f in store.glob("*.webm.json"): age.setdefault(f.name[:-10].rsplit("-", 1)[0], []).append(f)
+    for f in store.glob("*.webm.json"): age.setdefault(re.sub(r"-(day|dusk|night)(-wet|-snow)?$", "", f.name[:-10]), []).append(f)
     for s, fs in sorted(age.items(), key=lambda q: -max(f.stat().st_mtime for f in q[1]))[keep:]:
         if s not in need and not painted(s): [f.unlink() for f in fs]; [f.unlink() for f in store.glob(f"{s}-*.src")]; print("old loops removed:", s)
 def apply():
@@ -93,9 +109,10 @@ def apply():
         e = d.get(date)
         if not e or e.get("locked") or not any(loop(s, k).exists() for k in LOOKS): continue
         for part in ("scene", "night"):
-            if isinstance(e.get(part), dict) and e[part].get("loop") != s: e[part].pop("live", None); e[part]["loop"] = s; n += 1
+            if isinstance(e.get(part), dict) and e[part].get("loop") != s: e[part].pop("live", None); e[part].pop("indoor", None); e[part]["loop"] = s; n += 1
+            if isinstance(e.get(part), dict) and bool(e[part].get("own")) != coded(s): e[part]["own"] = coded(s); n += 1
         e["fx"] = []; e["nightFx"] = []
-        v = int(max(loop(s, k).stat().st_mtime for k in LOOKS if loop(s, k).exists()))     # a new number makes an open bar load the new video
+        v = int(max(loop(s, k).stat().st_mtime for k in looks(s) if loop(s, k).exists()))     # a new number makes an open bar load the new video
         for part in ("scene", "night"):
             if isinstance(e.get(part), dict) and e[part].get("v") != v: e[part]["v"] = v; n += 1
         js = here / "scenes" / f"{s}.js"; indoor = moves().get(s, {}).get("indoor") if painted(s) else js.exists() and "interior: 1" in js.read_text()
@@ -117,10 +134,13 @@ def order(date):
     return LOOKS[::-1] if date == datetime.date.today().isoformat() and 7 <= time.localtime().tm_hour < 16 else ("dusk", "night", "day") if time.localtime().tm_hour == 16 else LOOKS
 failed = set()
 while True:
-    today = datetime.date.today().isoformat(); since = (datetime.date.today() - datetime.timedelta(7)).isoformat(); todo = [(s, k) for date, s in sorted(plan().items(), key=lambda q: (q[0] < today, q[0])) if date >= since for k in order(date) if due(s, k) and (s, k) not in failed]
-    if not todo: todo = [(s, k) for s in json.loads((brush / "scenes.json").read_text()) for k in LOOKS if due(s, k) and (s, k) not in failed]     # then the paintings no day has asked for
+    today = datetime.date.today().isoformat(); since = (datetime.date.today() - datetime.timedelta(7)).isoformat(); todo = [(s, k) for date, s in sorted(plan().items(), key=lambda q: (q[0] < today, q[0])) if date >= since for k in ([x + w for w in WXS for x in order(date)] if coded(s) else order(date)) if due(s, k) and (s, k) not in failed]
+    if time.localtime().tm_hour >= 17: todo.sort(key=lambda q: 0 if q == (plan().get(today), "night") else 1 if q[0] != plan().get(today) else 2)     # in the evening: tonight's picture, then tomorrow, then the rest of today
     if not todo: break
     s, k = todo[0]; tmp = here / "out" / f"{s}-{k}.webm"; print(time.strftime("%H:%M"), s, k, flush=True)
+    if coded(s):
+        if not film(s, k, tmp): failed.add((s, k))
+        continue
     if painted(s):
         if not animate(s, k, tmp): failed.add((s, k))
         continue
