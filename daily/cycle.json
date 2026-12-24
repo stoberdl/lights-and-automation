@@ -2116,54 +2116,54 @@
           "fx": [],
           "nightFx": []
         },
-{
-  "id": "anime-alpine-village",
-  "name": "Alpine village",
-  "scene": {
-    "file": "scenes/christmas-eve-rooftops.js",
-    "fn": "christmasEveRooftopsArt",
-    "opts": {},
-    "loop": "alpine-village",
-    "v": 1798086205,
-    "own": true
-  },
-  "night": {
-    "file": "scenes/christmas-eve-rooftops.js",
-    "fn": "christmasEveRooftopsArt",
-    "opts": {
-      "time": "night"
-    },
-    "loop": "alpine-village",
-    "v": 1798086205,
-    "own": true
-  },
-  "fx": [],
-  "nightFx": []
-},
-{
-  "id": "anime-christmas-lodge",
-  "name": "Christmas lodge",
-  "scene": {
-    "file": "scenes/christmas-morning-farm.js",
-    "fn": "christmasMorningFarmArt",
-    "opts": {},
-    "loop": "christmas-lodge",
-    "own": true,
-    "v": 1798090039
-  },
-  "night": {
-    "file": "scenes/christmas-morning-farm.js",
-    "fn": "christmasMorningFarmArt",
-    "opts": {
-      "time": "night"
-    },
-    "loop": "christmas-lodge",
-    "own": true,
-    "v": 1798090039
-  },
-  "fx": [],
-  "nightFx": []
-}
+        {
+          "id": "anime-alpine-village",
+          "name": "Alpine village",
+          "scene": {
+            "file": "scenes/christmas-eve-rooftops.js",
+            "fn": "christmasEveRooftopsArt",
+            "opts": {},
+            "loop": "alpine-village",
+            "v": 1798086205,
+            "own": true
+          },
+          "night": {
+            "file": "scenes/christmas-eve-rooftops.js",
+            "fn": "christmasEveRooftopsArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "alpine-village",
+            "v": 1798086205,
+            "own": true
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "anime-christmas-lodge",
+          "name": "Christmas lodge",
+          "scene": {
+            "file": "scenes/christmas-morning-farm.js",
+            "fn": "christmasMorningFarmArt",
+            "opts": {},
+            "loop": "christmas-lodge",
+            "own": true,
+            "v": 1798090039
+          },
+          "night": {
+            "file": "scenes/christmas-morning-farm.js",
+            "fn": "christmasMorningFarmArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "christmas-lodge",
+            "own": true,
+            "v": 1798090039
+          },
+          "fx": [],
+          "nightFx": []
+        }
       ]
     },
     {
@@ -2454,6 +2454,30 @@
               "time": "night"
             },
             "loop": "alpine-gondola"
+          },
+          "fx": [],
+          "nightFx": []
+        },
+        {
+          "id": "anime-canal-town",
+          "name": "Canal town",
+          "scene": {
+            "file": "scenes/christmas-depot-express.js",
+            "fn": "christmasDepotExpressArt",
+            "opts": {},
+            "loop": "christmas-express",
+            "own": true,
+            "v": 1798093681
+          },
+          "night": {
+            "file": "scenes/christmas-depot-express.js",
+            "fn": "christmasDepotExpressArt",
+            "opts": {
+              "time": "night"
+            },
+            "loop": "christmas-express",
+            "own": true,
+            "v": 1798093681
           },
           "fx": [],
           "nightFx": []
