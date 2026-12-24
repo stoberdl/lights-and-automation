@@ -2115,7 +2115,31 @@
           },
           "fx": [],
           "nightFx": []
-        }
+        },
+{
+  "id": "anime-alpine-village",
+  "name": "Alpine village",
+  "scene": {
+    "file": "scenes/christmas-eve-rooftops.js",
+    "fn": "christmasEveRooftopsArt",
+    "opts": {},
+    "loop": "alpine-village",
+    "v": 1798086205,
+    "own": true
+  },
+  "night": {
+    "file": "scenes/christmas-eve-rooftops.js",
+    "fn": "christmasEveRooftopsArt",
+    "opts": {
+      "time": "night"
+    },
+    "loop": "alpine-village",
+    "v": 1798086205,
+    "own": true
+  },
+  "fx": [],
+  "nightFx": []
+}
       ]
     },
     {

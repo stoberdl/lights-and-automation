@@ -129,7 +129,8 @@ def flush(name, link=True):
     for m, b in bags.items():
         me = bpy.data.meshes.new(name + '.' + m); me.from_pydata([tuple(p) for p in b.v], [], b.f); me.materials.append(MAT[m]); o = bpy.data.objects.new(name + '.' + m, me); c.objects.link(o); out.append(o)
         if m in soft: me.shade_smooth()
-        if m in bev: q = o.modifiers.new('b', 'BEVEL'); q.width = bev[m]; q.segments = 2; q.limit_method = 'ANGLE'; q.angle_limit = .7
+        if m in bev and bev[m] > .04: me.shade_smooth()                     # upholstery: round, not cut
+        if m in bev: q = o.modifiers.new('b', 'BEVEL'); q.width = bev[m]; q.segments = 6 if bev[m] > .04 else 2; q.harden_normals = bev[m] > .04; q.limit_method = 'ANGLE'; q.angle_limit = .7
     bags.clear(); return c
 def inst(c, x, y, z=0, rot=0, k=1, into=None):
     o = bpy.data.objects.new('i.' + c.name, None); o.instance_type = 'COLLECTION'; o.instance_collection = c; o.location = (x, y, z); o.rotation_euler = (0, 0, rot); o.scale = (k,) * 3 if not isinstance(k, tuple) else k; (into or bpy.context.scene.collection).objects.link(o); return o

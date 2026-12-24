@@ -48,6 +48,7 @@ class Live:
         def arr(name, rows, n, w=4): rows = [list(r)[:w] + [0] * (w - len(r)) for r in rows][:n]; return name, len(rows), rows + [[0] * w] * (n - len(rows))
         f = C["f"]; sp = [(q(a, y, z)[0], q(b, y, z)[0], q(a, y, z)[1], y) for a, b, y, z in cfg.get("spans", [])]; st = [(*q(x, y, z), (h) * f / y, wd * f / y) for x, y, z, h, wd in cfg.get("stand", [])]; bo = [(*q(x, y, z), wd * f / y, hh * f / y) for x, y, z, wd, hh, k in cfg.get("bob", [])]; bk = [(k, i * 1.7, 0, 0) for i, (*_, k) in enumerate(cfg.get("bob", []))]; sm = [(*q(x, y, z), s * f / y, y) for x, y, z, s in cfg.get("smoke", [])]
         U = dict(cam=(f, C["hor"], C["z"], 0), rain=rain * L["rain"], snow=snow, fogc=tuple(L["fog"]), skyT=tuple(L["skyT"]), skyM=tuple(L["skyM"]), skyL=tuple(L["skyL"]), cl=tuple(L["cloud"]), watc=tuple(L["water"]), fogk=tuple(L["fogk"]), wind=L["wind"], streak=tuple(L["streak"]), sat=L["sat"], con=L["con"], expo=L["expo"], tint=tuple(L["tint"]), lift=tuple(L["lift"]), glowk=L["glow"], flick=L["flick"])
+        fr = cfg.get("fire"); U["fire"] = (*q(*fr[:3]), fr[3] * f / fr[1], fr[4] * f / fr[1]) if fr else (0, 0, 0, 0); U["firez"] = fr[1] if fr else 0; U["inner"] = cfg.get("inner", 0); U["water"] = float(cfg.get("water", True))
         tr = cfg.get("tree"); U["tree"] = (*q(*tr[:3]), tr[3] * f / tr[1], 0) if tr else (0, 0, 0, 0)
         for n, c, r in (arr("span", sp, 8), arr("stand", st, 4), arr("bob", bo, 6), arr("bobk", bk, 6), arr("smoke", sm, 8)): U[n] = r; U["n_" + n] = c
         for p in (self.S, self.P, self.D):
