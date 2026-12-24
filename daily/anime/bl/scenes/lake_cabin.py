@@ -9,7 +9,7 @@ def h(x, y):
     return -.9 + max(far, right, left) + .16 * fb(x * .3, y * .3, 3, 9.)
 def build():
     country(); grid('snowy', fan(560), steps(11, 285, 360), h)
-    grid('peak', fan(640), steps(276, 900, 230), lambda x, y: 8 + 128 * ridge(x * .0040 + 9.3, y * .0040, 7, 2.) * sm(280, 520, y) * (1 - .4 * sm(640, 900, y)) * (.62 + .45 * math.exp(-((x - 20) / 130) ** 2) + .25 * math.exp(-((x + 300) / 120) ** 2))); flush('land')
+    grid('peak', fan(640), steps(276, 900, 460), lambda x, y: 8 + 104 * ridge((x * .82 + y * .57) * .0040 + 9.3, (y * .82 - x * .57) * .0040, 7, 2.) * sm(280, 520, y) * (1 - .4 * sm(640, 900, y)) * (.62 + .45 * math.exp(-((x - 20) / 130) ** 2) + .25 * math.exp(-((x + 300) / 120) ** 2))); flush('land')
     CX, CY = 13.2, 41.
     with at(CX, CY, h(CX, CY) + .25, -.16): chalet(w=8.4, d=7.5, seed=2, chim=-.42, wall_='logs', shut='p_red', lit=1.)
     # a boardwalk down to the jetty
