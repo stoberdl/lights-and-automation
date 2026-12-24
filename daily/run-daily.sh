@@ -20,10 +20,10 @@ claude="$HOME/.local/bin/claude"; today="$(date '+%F (%A)')"
 if [ -n "$dates" ]; then scope="Build exactly these dates: ${dates//,/, }."; else scope="Build the next Monday to Sunday week."; fi
 [ $daily = 1 ] && scope="$scope A date that already has its own finished scene or art can be kept as is; refresh its title and weather facts only if they changed. A date with no scene, or one using a default background, must get its own picture now."
 prompt="Read WEEKLY_PROMPT.md in this directory and carry it out in full. Today is $today. $scope You may write at most $max new illustrated scenes this run, each with a night version. Existing scenes in scenes/ and reference/ may be reused. Merge the result into days.json."
-# Since 2026-12-23 the pictures are paintings (anime/paint/README.md). The run picks or adds the scene for the day
-# after tomorrow, so it is painted well before it is needed; paint.sh finish does the rest afterwards.
+# Since 2026-12-23 the pictures are places built in code (anime/bl/README.md). The run picks the one for the day after
+# tomorrow, so its loops are ready well before; anime/build.py does the rest afterwards.
 ahead="$(date -d '+2 days' +%F)"
-[ $daily = 1 ] && prompt="$prompt The background is now a painted scene: follow section 4d. Its date to fill is $ahead (and today or tomorrow if anime/plan.json lacks them). Write no new drawn SVG scene; section 4d replaces sections 4c and 8b today. Pick up open scene work from TODO.md (section 8c) only if it is quick."
+[ $daily = 1 ] && prompt="$prompt The background is now a scene built in code: follow section 4d. Its date to fill is $ahead (and today or tomorrow if anime/plan.json lacks them). Write no new drawn SVG scene; section 4d replaces sections 4c and 8b today. Pick up open scene work from TODO.md (section 8c) only if it is quick."
 # Background pause. While today <= the date in PAUSE_SCENES_UNTIL (YYYY-MM-DD), no
 # new scenes or art are made: titles, details, chips and weather facts are still
 # written, and each date reuses an existing scene. The user asked on 2026-11-05:
@@ -52,7 +52,7 @@ for try in 1 2 3 4 5 6; do
   stamp=$(date +%Y%m%d-%H%M%S); log="logs/run-$stamp.log"
   echo "[$stamp] start (try $try): $scope max new scenes $max" >>logs/runs.txt
   p="$prompt"; [ $try -gt 1 ] && p="$p An earlier attempt today stopped partway; check what already exists and finish the rest."
-  tools="Read,Glob,Grep,Write,Edit,WebFetch,WebSearch,Bash(./render.sh:*),Bash(anime/paint/paint.sh:*),Bash(./anime/paint/paint.sh:*),Bash(curl:*),Bash(date:*),Bash(ls:*),Bash(mkdir:*),Bash(cp:*),Bash(mv:*)"
+  tools="Read,Glob,Grep,Write,Edit,WebFetch,WebSearch,Bash(./render.sh:*),Bash(curl:*),Bash(date:*),Bash(ls:*),Bash(mkdir:*),Bash(cp:*),Bash(mv:*)"
   [ $paused = 1 ] && tools="Read,Glob,Grep,Write,Edit,WebFetch,WebSearch,Bash(curl:*),Bash(date:*),Bash(ls:*)"
   "$claude" -p "$p" --output-format stream-json --verbose \
     --allowedTools "$tools" >"$log"
@@ -65,5 +65,5 @@ python3 -I "$here/rotate-scenes.py" >>logs/runs.txt 2>&1
 # Connect finished loops to the days just written, then paint and animate the missing ones in their own unit: it can
 # take an hour and needs more memory than this service is allowed.
 python3 -I "$here/anime/build.py" --apply >>logs/runs.txt 2>&1
-if [ $paused = 0 ]; then XDG_RUNTIME_DIR="/run/user/$(id -u)" systemd-run --user --quiet --collect --unit="anime-build-$(date +%s)" --nice=10 -p StandardOutput="append:$here/logs/anime.txt" -p StandardError="append:$here/logs/anime.txt" "$here/anime/paint/paint.sh" finish >>logs/runs.txt 2>&1; fi
+if [ $paused = 0 ]; then XDG_RUNTIME_DIR="/run/user/$(id -u)" systemd-run --user --quiet --collect --unit="anime-build-$(date +%s)" --nice=10 -p StandardOutput="append:$here/logs/anime.txt" -p StandardError="append:$here/logs/anime.txt" /usr/bin/python3 "$here/anime/build.py" >>logs/runs.txt 2>&1; fi
 "$here/commit-scenes.sh" >>logs/runs.txt 2>&1

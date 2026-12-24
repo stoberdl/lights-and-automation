@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
-"""Bring a rendered place to life on the Intel chip: live.py <scene> <look> out.webm|still.png [--at 5] [--secs 0] [--rain 1]
+"""Bring a rendered place to life on the Intel chip: live.py <scene> <look> out.webm|still.png [--at 5] [--secs 0] [--wx dry|wet|snow]
 
 The town is rendered once (shoot.py); rain, ripples, wind, lamps, smoke and clouds are worked out for every frame, in the
 real distances of the picture: a drop vanishes behind a roof, rings spread on the water, the reflection breaks up in them.
 Times are seconds as seen on the bar (which plays at half speed): a loop is 40 of them, 30 frames each."""
 import argparse, json, os, subprocess, sys, time, math
 from pathlib import Path
-os.environ.setdefault("__EGL_VENDOR_LIBRARY_FILENAMES", "/usr/share/glvnd/egl_vendor.d/50_mesa.json")
+NV = Path.home() / ".local/opt/nvgl"; FAST = (NV / "egl.json").exists() and os.environ.get("LIVE_CHIP") != "intel"     # the NVIDIA card if its OpenGL part is there (unpacked, not installed), else the Intel chip
+os.environ.setdefault("__EGL_VENDOR_LIBRARY_FILENAMES", str(NV / "egl.json") if FAST else "/usr/share/glvnd/egl_vendor.d/50_mesa.json")
+if FAST:
+    import ctypes; vs = sorted((NV / "root/usr/lib/x86_64-linux-gnu").glob("libnvidia-*.so.[0-9]*.*"))
+    for w in ("tls", "gpucomp", "glsi", "eglcore", "glcore"):
+        for v in vs:
+            if v.name.startswith(f"libnvidia-{w}.so"):
+                try: ctypes.CDLL(str(v), mode=ctypes.RTLD_GLOBAL)
+                except OSError: pass
 import moderngl, numpy as np
 from PIL import Image
 HERE = Path(__file__).resolve().parent; OUT = Path.home() / "paint/bl/out"; LOOP = 40.
@@ -15,18 +23,20 @@ def intel():
     for i in range(6):
         try: g = moderngl.create_context(standalone=True, backend="egl", require=330, device_index=i)
         except Exception: continue
-        if "Intel" in g.info["GL_RENDERER"]: return g
+        if any(w in g.info["GL_RENDERER"] for w in ("Intel", "NVIDIA")): return g
         g.release()
-    raise SystemExit("FAILED: the Intel graphics chip did not answer")
+    if FAST and sys.argv[0].endswith("live.py"): os.environ.pop("__EGL_VENDOR_LIBRARY_FILENAMES"); os.execve(sys.executable, [sys.executable, *sys.argv], {**os.environ, "LIVE_CHIP": "intel"})     # after a driver update
+    raise SystemExit("FAILED: no graphics chip answered")
 def glsl(f): return (HERE / "glsl" / f).read_text().replace("#include common", (HERE / "glsl/common.glsl").read_text())
 def half(a):
     """down to the bar's size, if it was drawn larger"""
     k = a.shape[0] // 720; return a if k < 2 else a.reshape(720, k, 2560, k, *a.shape[2:]).mean((1, 3))
 def near(a): k = a.shape[0] // 720; return a if k < 2 else a.reshape(720, k, 2560, k).min((1, 3))
 class Live:
-    def __init__(self, scene, look, rain=1.):
-        self.g = g = intel(); self.card = g.info["GL_RENDERER"]; cfg = json.loads((OUT / f"{scene}.json").read_text()); C = cfg["cam"]; self.L = L = LOOK[look]; q = lambda x, y, z: (1280 + C["f"] * x / y, C["hor"] - C["f"] * (z - C["z"]) / y); src = glsl
-        d = {k: dict(np.load(OUT / f"{scene}-{look}-{k}.npz")) for k in ("main", "back", "refl")}; d["refl"] = {k: v[::-1] for k, v in d["refl"].items()}
+    def __init__(self, scene, look, wx="wet"):
+        rain, snow = float(wx == "wet"), float(wx == "snow"); part = look + "-snow" if wx == "snow" and (OUT / f"{scene}-{look}-snow-main.npz").exists() else look
+        self.g = g = intel(); self.card = g.info["GL_RENDERER"]; cfg = json.loads((OUT / f"{scene}.json").read_text()); C = cfg["cam"]; self.L = L = {**LOOK[look], **cfg.get("look", {}).get("all", {}), **cfg.get("look", {}).get(look, {})}; q = lambda x, y, z: (1280 + C["f"] * x / y, C["hor"] - C["f"] * (z - C["z"]) / y); src = glsl
+        d = {k: dict(np.load(OUT / f"{scene}-{part}-{k}.npz")) for k in ("main", "back", "refl") if k != "refl" or (OUT / f"{scene}-{part}-refl.npz").exists()}; d["refl"] = {k: v * 0 for k, v in d["back"].items()} if "refl" not in d else {k: v[::-1] for k, v in d["refl"].items()}
         def tex(a, f="f4", mip=False): a = np.ascontiguousarray(a.astype("f4")); a = a[..., None] if a.ndim == 2 else a; t = g.texture((a.shape[1], a.shape[0]), a.shape[2], a.tobytes(), dtype=f); t.repeat_x = t.repeat_y = False; t.filter = (moderngl.LINEAR,) * 2; return t
         self.quad = lambda p: g.vertex_array(p, [(g.buffer(np.array([-1, -1, 3, -1, -1, 3], "f4")), "2f", "p")]); T = {}
         for k, v in d.items():
@@ -37,7 +47,7 @@ class Live:
         self.hdr = g.texture((2560, 720), 4, dtype="f2"); self.hdr.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); self.hdr.repeat_x = self.hdr.repeat_y = False; self.F = g.framebuffer([self.hdr]); self.fin = g.framebuffer([g.texture((2560, 720), 4)])
         def arr(name, rows, n, w=4): rows = [list(r)[:w] + [0] * (w - len(r)) for r in rows][:n]; return name, len(rows), rows + [[0] * w] * (n - len(rows))
         f = C["f"]; sp = [(q(a, y, z)[0], q(b, y, z)[0], q(a, y, z)[1], y) for a, b, y, z in cfg.get("spans", [])]; st = [(*q(x, y, z), (h) * f / y, wd * f / y) for x, y, z, h, wd in cfg.get("stand", [])]; bo = [(*q(x, y, z), wd * f / y, hh * f / y) for x, y, z, wd, hh, k in cfg.get("bob", [])]; bk = [(k, i * 1.7, 0, 0) for i, (*_, k) in enumerate(cfg.get("bob", []))]; sm = [(*q(x, y, z), s * f / y, y) for x, y, z, s in cfg.get("smoke", [])]
-        U = dict(cam=(f, C["hor"], C["z"], 0), rain=rain * L["rain"], fogc=tuple(L["fog"]), skyT=tuple(L["skyT"]), skyM=tuple(L["skyM"]), skyL=tuple(L["skyL"]), cl=tuple(L["cloud"]), watc=tuple(L["water"]), fogk=tuple(L["fogk"]), wind=L["wind"], streak=tuple(L["streak"]), sat=L["sat"], con=L["con"], expo=L["expo"], tint=tuple(L["tint"]), lift=tuple(L["lift"]), glowk=L["glow"], flick=L["flick"])
+        U = dict(cam=(f, C["hor"], C["z"], 0), rain=rain * L["rain"], snow=snow, fogc=tuple(L["fog"]), skyT=tuple(L["skyT"]), skyM=tuple(L["skyM"]), skyL=tuple(L["skyL"]), cl=tuple(L["cloud"]), watc=tuple(L["water"]), fogk=tuple(L["fogk"]), wind=L["wind"], streak=tuple(L["streak"]), sat=L["sat"], con=L["con"], expo=L["expo"], tint=tuple(L["tint"]), lift=tuple(L["lift"]), glowk=L["glow"], flick=L["flick"])
         tr = cfg.get("tree"); U["tree"] = (*q(*tr[:3]), tr[3] * f / tr[1], 0) if tr else (0, 0, 0, 0)
         for n, c, r in (arr("span", sp, 8), arr("stand", st, 4), arr("bob", bo, 6), arr("bobk", bk, 6), arr("smoke", sm, 8)): U[n] = r; U["n_" + n] = c
         for p in (self.S, self.P, self.D):
@@ -60,7 +70,7 @@ class Live:
             for i, (x0, x1, y0, y1, z, k) in enumerate(self.spl): self.D["kind"].value = 1; self.D["A"].value = (x0, x1, y0, y1); self.D["B"].value = (z, z, i * 3.1, k); self.none.render(moderngl.TRIANGLES, 6, instances=int((x1 - x0) * 22 * k * self.rain))
         g.disable(moderngl.BLEND); self.hdr.build_mipmaps(); self.hdr.use(8); self.fin.use(); self.vP.render(moderngl.TRIANGLES, 3); return self.fin.read(components=4, alignment=1)
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("scene"); a.add_argument("look"); a.add_argument("out"); a.add_argument("--at", type=float, default=6.3); a.add_argument("--secs", type=float, default=0); a.add_argument("--rain", type=float, default=1.); a.add_argument("--crf", default="27"); a.add_argument("--real", action="store_true", help="a clip at true speed, for showing"); a = a.parse_args(); m = Live(a.scene, a.look, a.rain); t0 = time.time()
+    a = argparse.ArgumentParser(); a.add_argument("scene"); a.add_argument("look"); a.add_argument("out"); a.add_argument("--at", type=float, default=6.3); a.add_argument("--secs", type=float, default=0); a.add_argument("--wx", default="wet", choices=("dry", "wet", "snow")); a.add_argument("--crf", default="27"); a.add_argument("--real", action="store_true", help="a clip at true speed, for showing"); a = a.parse_args(); m = Live(a.scene, a.look, a.wx); t0 = time.time()
     if a.out.endswith(".png"): Image.frombytes("RGBA", (2560, 720), m.draw(a.at)).convert("RGB").save(a.out); return print("ok", a.out, m.card)
     if any(w in m.card.lower() for w in ("llvmpipe", "softpipe")): sys.exit("FAILED: no graphics chip: " + m.card)
     tmp = a.out + ".part" + Path(a.out).suffix; enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart"] if a.out.endswith(".mp4") else ["-c:v", "libsvtav1", "-preset", "8", "-crf", a.crf, "-g", "120", "-pix_fmt", "yuv420p10le", "-svtav1-params", "tune=0"]

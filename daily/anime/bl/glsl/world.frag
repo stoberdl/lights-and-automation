@@ -1,5 +1,5 @@
 #include common
-uniform sampler2D main_,mainz,back,backz,refl,reflz,mask;uniform float t,rain,wind,flick;uniform vec4 cam,tree;uniform vec3 fogc,skyT,skyM,skyL,cl,watc,fogk,streak;
+uniform sampler2D main_,mainz,back,backz,refl,reflz,mask;uniform float t,rain,snow,wind,flick;uniform vec4 cam,tree;uniform vec3 fogc,skyT,skyM,skyL,cl,watc,fogk,streak;
 uniform vec4 span[8],stand[4],bob[6],bobk[6],smoke[8];uniform int n_span,n_stand,n_bob,n_smoke;out vec4 o;
 vec2 uv(vec2 p){return vec2(p.x/2560.,p.y/720.);}float S(float k,float f){return sin(TAU*k*t+f);}
 /* low rain cloud: soft heaps in three layers, sliding past; two copies cross-fade so the loop has no seam */
@@ -37,4 +37,8 @@ void main(){vec2 p=vec2(gl_FragCoord.x,720.-gl_FragCoord.y);
   /* the rain itself: sheets of drops at five real distances, each hidden by whatever stands nearer */
   if(rain>0.){vec3 near=vec3(0);for(int l=0;l<6;l++){float d=l==0?2.6:l==1?4.2:l==2?7.:l==3?12.:l==4?20.:30.;if(D<d)continue;float cw=l==0?210.:l==1?120.:l==2?64.:l==3?34.:l==4?19.:12.;float ch=l==0?1500.:l==1?860.:l==2?460.:l==3?260.:l==4?150.:100.;float v=9.*cam.x/d;float n=max(1.,floor(v*40./ch+.5));float gust=.13+.03*float(l%3);vec2 q=vec2(p.x+p.y*gust*wind,p.y);float col=floor(q.x/cw);float h=h3(vec3(col,float(l),2.));float y=q.y/ch-t*n+h*31.;float row=floor(y);float k=mod(row,n);float a=h3(vec3(col,k,float(l)+10.));if(a>.92*rain)continue;float x0=(h3(vec3(col,k,float(l)+20.))*.8+.1)*cw,y0=h3(vec3(col,k,float(l)+30.))*.5;float len=min(.46,(380./d+9.)/ch);float yy=(fract(y)-y0)/len;if(yy<0.||yy>1.)continue;float wdt=(l==0?1.5:l==1?1.2:l==2?.95:.75);float x=abs(q.x-col*cw-x0)/wdt;float s=exp(-x*x)*smoothstep(0.,.75,yy)*smoothstep(1.,.93,yy);float al=(l==0?.34:l==1?.42:l==2?.46:l==3?.44:l==4?.36:.28)*(.5+.5*a);near+=s*al;}
     /* each drop carries the light that is behind it */vec3 b=vec3(0);for(int i=0;i<4;i++)b+=texture(back,uv(clamp(p+vec2(float(i%2)*60.-30.,float(i/2)*70.-60.),vec2(2.),vec2(2558.,718.))),0.).rgb;b=min(b*.25,vec3(1.6));r=mix(r,streak*(skyL*.72)+b*.45+r*.25,min(near,vec3(.6)));}
+  /* snow: seven real distances, each flake swaying on its own; near ones are out of focus */
+  if(snow>0.){float A=0.;for(int l=0;l<7;l++){float d=l==0?2.4:l==1?3.8:l==2?6.:l==3?9.5:l==4?15.:l==5?24.:38.;if(D<d)continue;float R=max(.95,.0105*cam.x/d),bl=l==0?3.2:l==1?1.4:.7;float cs=l==0?170.:l==1?104.:l==2?66.:l==3?44.:l==4?30.:l==5?21.:15.;float n=max(1.,floor(.95*cam.x/d*40./cs+.5));
+    for(int j=0;j<2;j++){float fj=float(j);vec2 q=p+vec2(cs*.5*fj,cs*.37*fj);q.x-=t*floor(12.*wind)*cs*0.;q.x+=p.y*.16*wind;float col=floor(q.x/cs);float h=h3(vec3(col,float(l)+fj*20.,2.));float y=q.y/cs-t*n+h*31.;float k=mod(floor(y),n);float a=h3(vec3(col,k,float(l)+fj*20.+10.));if(a>(l<2?.26:l<4?.40:.55)*snow)continue;float a2=h3(vec3(col,k,float(l)+50.)),a3=h3(vec3(col,k,float(l)+70.));vec2 c=vec2(.32+.36*a2+.14*sin(TAU*(t*float(5+int(a3*7.))+a2)),.35+.3*a3);float e=length((vec2(q.x/cs-col,fract(y))-c)*cs);float rr=R*(.65+.7*a2);A+=(1.-smoothstep(rr-bl*.5,rr+bl,e))*(l==0?.30:l==1?.55:.90);}}
+    vec3 b=texture(back,uv(p)).rgb;r=mix(r,skyL*1.32+min(b,vec3(1.5))*.25,min(A,.92));}
   o=vec4(r,1.);}

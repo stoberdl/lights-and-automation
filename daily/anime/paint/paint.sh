@@ -15,12 +15,12 @@ server(){ systemctl --user is-active -q paint-server || { systemctl --user reset
 start(){ systemctl --user is-active -q paint-queue && return; server
   systemd-run --user --quiet --collect --unit=paint-queue --nice=10 -p StandardOutput="append:$HOME/paint/queue.log" -p StandardError="append:$HOME/paint/queue.log" "$py" -u "$here/paint.py"; }
 case "$1" in
-  start) start; echo started;;
+  # The painter is retired (2026-12-23): the backgrounds are built in code now, see ../bl/README.md.
+  start) echo "retired: scenes are built in code, see anime/bl/README.md";;
   wait) for i in $(seq 54); do [ -f "$out/$2-$3.png" ] && { echo ready; exit; }; systemctl --user is-active -q paint-queue || { echo "the painter has stopped; see ~/paint/queue.log"; exit 1; }; sleep 10; done; echo "not yet";;
   sketches) "$py" "$here/check.py" sketches "$2" "$3";;
   check) "$py" "$here/check.py" full "$2" "$3" "$4";;
   view) "$py" "$here/view.py" "$out/$2-$3.png" "$4";;
-  finish) start; while systemctl --user is-active -q paint-queue; do "$here/../build.py"; [ -e "$HOME/paint/keep-open" ] && break; sleep 60; done; "$here/../build.py"
-    [ -e "$HOME/paint/keep-open" ] || systemctl --user stop paint-server;;
+  finish) "$here/../build.py";;
   *) sed -n 2,9p "$0"; exit 2;;
 esac

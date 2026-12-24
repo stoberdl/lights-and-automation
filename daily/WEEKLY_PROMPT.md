@@ -103,31 +103,22 @@ anything else at the top level; the page evaluates the file together with
 `rng()` and `mix()` from the helpers. `scenes\hunters-moon-lake.js` has the
 mountain shading that fixed the "vertical seams" fault; copy its approach.
 
-**d. A painted scene (the normal choice since 2026-12-23).** The user chose
-this look: a hand-painted anime background with gentle movement, as a video
-loop for day, dusk and night. Read `anime/paint/README.md` first.
-- `anime/plan.json` says which date shows which scene. Keep every entry that
+**d. A scene built in code (the only choice since 2026-12-23).** The user
+rejected both the AI paintings and other people's art: the backgrounds are 3D
+places built in code, animated, for day, dusk and night, each with its own
+rain or snow. `anime/bl/README.md` describes them.
+- `anime/plan.json` says which date shows which place. Keep every entry that
   is there. A date in the plan is finished as far as pictures go: write only
   its text, and give `scene` and `night` a fitting existing drawn scene from
-  `scenes/` as the fallback (the usual shape). Never write `loop` yourself;
-  `anime/build.py` adds it when the video exists.
-- For a date you were told to fill, first look through `anime/paint/scenes.json`
-  for a place that fits the season and that day's headline and has not been
-  shown within fourteen days. `anime/paint/paint.sh wait <scene> dusk` answers
-  "ready" at once when it is already painted. Put `"<date>": "<scene>"` in
-  `anime/plan.json` and that date is done.
-- Only when nothing there fits, add one new scene: an entry in `scenes.json`
-  with `"guide": "none"`, a prompt and `pools`; put the date in `plan.json` so
-  it is painted first; run `anime/paint/paint.sh start`, then
-  `anime/paint/paint.sh wait <scene> dusk` again and again until it says
-  "ready" (about 16 minutes, longer if another picture is in progress).
-  `paint.sh view <scene> dusk calendar/<scene>.png`, open it, and hold it
-  against the list at the end of the README. One second try with another
-  `seed` is allowed. If it is still not good, take the scene out again and
-  plan the best fitting existing one, and say so in the review.
-- When it is good, write its `moves.json` entry from the grid. Night, day and
-  the videos are then made after you finish.
-- Do not edit the Python, shell or shader files.
+  `scenes/` as the fallback (the usual shape). Never write `loop` or `own`
+  yourself; `anime/build.py` adds them.
+- For a date you were told to fill, list `anime/bl/scenes/` and read the first
+  line of each file. Choose the place that best fits the season, that day's
+  headline and its weather, and that was shown longest ago. Put
+  `"<date>": "<place>"` in `anime/plan.json`, with hyphens for underscores.
+- If nothing suits the date, choose the best one anyway and say so in the
+  review, naming the place that is missing. Do not write or edit anything in
+  `anime/`, apart from `plan.json`.
 
 **Day and night.** The bar is on around the clock and switches to its night
 look after sunset. Every illustrated day needs a night version: either the
