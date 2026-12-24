@@ -2139,6 +2139,30 @@
   },
   "fx": [],
   "nightFx": []
+},
+{
+  "id": "anime-christmas-lodge",
+  "name": "Christmas lodge",
+  "scene": {
+    "file": "scenes/christmas-morning-farm.js",
+    "fn": "christmasMorningFarmArt",
+    "opts": {},
+    "loop": "christmas-lodge",
+    "own": true,
+    "v": 1798090039
+  },
+  "night": {
+    "file": "scenes/christmas-morning-farm.js",
+    "fn": "christmasMorningFarmArt",
+    "opts": {
+      "time": "night"
+    },
+    "loop": "christmas-lodge",
+    "own": true,
+    "v": 1798090039
+  },
+  "fx": [],
+  "nightFx": []
 }
       ]
     },
