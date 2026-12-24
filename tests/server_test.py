@@ -128,8 +128,8 @@ def main():
 
     print("\n[static]")
     s, b = req(base, "/")
-    ok("/ serves the dashboard", s == 200 and "<title>Apartment Lights</title>" in b, s)
-    ok("/ is the real index.html", "commandAndVerify" in b)
+    ok("/ serves the dashboard", s == 200 and "<title>Apartment</title>" in b, s)
+    ok("/ is the real index.html", "/api/lightd" in b)
     s, _ = req(base, "/favicon.ico")
     ok("/favicon.ico serves the icon", s in (200, 404), s)
     s, b = req(base, "/nope")
