@@ -1,12 +1,23 @@
 #include common
-uniform sampler2D main_,mainz,back,backz,refl,reflz,mask;uniform float t,rain,snow,wind,flick;uniform vec4 cam,tree,fire;uniform float inner,firez,water;uniform vec3 fogc,skyT,skyM,skyL,cl,watc,fogk,streak;
+uniform sampler2D main_,mainz,back,backz,refl,reflz,mask;uniform float t,rain,snow,wind,flick;uniform vec4 cam,tree,fire;uniform float inner,firez,water,fw,aur,cover;uniform vec3 fogc,skyT,skyM,skyL,cl,watc,fogk,streak;
 uniform vec4 span[8],stand[4],bob[6],bobk[6],smoke[8];uniform int n_span,n_stand,n_bob,n_smoke;out vec4 o;
 vec2 uv(vec2 p){return vec2(p.x/2560.,p.y/720.);}float S(float k,float f){return sin(TAU*k*t+f);}
 /* low rain cloud: soft heaps in three layers, sliding past; two copies cross-fade so the loop has no seam */
+/* fireworks: shells opening one after another; every spark flies out, slows, sinks and goes out */
+vec3 shells(vec2 p){vec3 c=vec3(0);const float N=8.;for(int i=0;i<7;i++){float fi=float(i),a=t*N+fi/7.+.013*fi,u=fract(a),k=mod(floor(a),N);float h=h3(vec3(k,fi,1.)),h2=h3(vec3(k,fi,2.)),h4=h3(vec3(k,fi,4.));if(h4>.86||u>.62)continue;u/=.62;vec2 o=vec2(mix(760.,1640.,h),mix(70.,190.,h2));if(i>4)o.x=mix(150.,2450.,h);float Rm=mix(70.,150.,h3(vec3(k,fi,3.)));vec2 q=p-o;q.y-=46.*u*u;float r=length(q);if(r>Rm*1.25)continue;
+    float an=atan(q.y,q.x)/TAU+.5;int m=int(h4*6.9);vec3 col=m==0?vec3(1.,.62,.22):m==1?vec3(1.,.22,.18):m==2?vec3(.35,.75,1.):m==3?vec3(.45,1.,.5):m==4?vec3(1.,.45,.85):vec3(1.,.86,.55);float R=Rm*(1.-exp(-3.6*u))*1.03,fade=pow(1.-u,1.4)*smoothstep(0.,.03,u);
+    for(int s=0;s<3;s++){float n=s==0?34.:s==1?24.:14.,rr=R*(s==0?1.:s==1?.70:.40);float cell=floor(an*n+float(s)*.37),j=h3(vec3(cell,fi+float(s)*9.,k+30.));float ca=(cell+.5+.5*(j-.5)-float(s)*.37)/n;vec2 d=-vec2(cos(ca*TAU),sin(ca*TAU));float al=dot(q,d),pe=abs(d.x*q.y-d.y*q.x),re=rr*(.86+.22*j),tl=(rr*.34+3.)*(1.-.6*u);float x=(re-al)/tl;if(x<-.06||x>1.)continue;float w=1.15;float I=exp(-pe*pe/(w*w))*(x<0.?1.+x/.06:pow(1.-x,2.));I+=2.2*exp(-(pe*pe+(al-re)*(al-re))/3.2)*(.6+.4*sin(TAU*(t*float(180+int(j*60.))+j)));c+=mix(col,vec3(1.),s==2?.35:.12)*I*fade;}
+    c+=col*(.30*exp(-r*r/(Rm*Rm*.26))*smoothstep(1.25,.7,r/Rm)*pow(1.-u,3.)+3.*exp(-r*r/90.)*exp(-u*22.));}
+  return c*fw;}
+/* northern lights: hanging curtains, sharp below and fading upward, drifting slowly; stars behind them */
+vec3 aurora(vec2 p){vec3 c=vec3(0);vec2 g=floor(p/5.);float st=h3(vec3(g,77.));if(st>.988){vec2 e=p-(g+.5+.3*vec2(h3(vec3(g,5.))-.5,h3(vec3(g,6.))-.5))*5.;c+=vec3(.75,.86,1.)*exp(-dot(e,e)/.8)*(.25+.9*h3(vec3(g,8.)))*(.8+.2*sin(TAU*(floor(20.+40.*st)*t+st*900.)));}
+  for(int i=0;i<3;i++){float fi=float(i),a=0.;for(int j=0;j<2;j++){float u=fract(t+float(j)*.5),W=1.-abs(2.*u-1.);float x=p.x*.0011+(u-.5)*.5+fi*4.3+float(j)*9.;float yb=(95.+58.*fi)+150.*fb(vec3(x*1.5,fi,1.),3);float k=(yb-p.y);if(k<-14.)continue;float ray=.45+1.1*max(0.,fb(vec3(p.x*.019+(u-.5)*4.+fi*3.,p.y*.0016,fi+3.),4)+.28);float band=smoothstep(-.12,.22,fb(vec3(x*1.1+7.,fi*2.,5.),3));a+=W*band*ray*smoothstep(-14.,6.,k)*exp(-max(k,0.)/(62.+26.*fi));}
+    float up=clamp((95.+58.*fi-p.y)/150.+.3,0.,1.);c+=a*mix(vec3(.10,.95,.48),vec3(.42,.28,.95),up)*(.62-.12*fi);}
+  return c*aur;}
 vec3 sky(vec2 q){float y=clamp(q.y/cam.y,-.3,1.);vec3 c=mix(mix(skyT,skyM,smoothstep(0.,.62,y)),skyL,smoothstep(.45,1.05,y));vec2 e0=vec2(q.x-1280.,q.y);float persp=1./(1.25-min(y,1.)*.75);
   for(int l=0;l<3;l++){float fl=float(l);float a=0.,b=0.;for(int i=0;i<2;i++){float u=fract(t+float(i)*.5),W=1.-abs(2.*u-1.);vec2 e=vec2(e0.x*(.0013+.0007*fl)/ (.55+.45/persp),e0.y*(.0052+.002*fl));e.x+=(u-.5)*(.55+.45*fl)*wind+fl*7.+float(i)*3.7;vec3 k=vec3(e,fl*3.+1.);a+=W*fb(k,6)*1.25;b+=W*fb(k+vec3(-.10,-.16,.0),5);}
-    float d=smoothstep(-.02,.20,a+.10*(.5-y)+.03*fl);float lit=clamp(.46+(a-b)*4.6,0.,1.);vec3 k=mix(cl*(.92+.18*fl),mix(skyM,skyL,.55)*1.10,lit*(.55+.35*y));c=mix(c,k,d*(.74-.16*fl)*(1.-smoothstep(.80,1.12,y)*.75));}
-  return c;}
+    float d=smoothstep(-.02,.20,a+.10*(.5-y)+.03*fl);float lit=clamp(.46+(a-b)*4.6,0.,1.);vec3 k=mix(cl*(.92+.18*fl),mix(skyM,skyL,.55)*1.10,lit*(.55+.35*y));c=mix(c,k,d*cover*(.74-.16*fl)*(1.-smoothstep(.80,1.12,y)*.75));}
+  if(aur>0.)c+=aurora(q);  if(fw>0.)c+=shells(q);return c;}
 vec3 fogh(vec3 c,float z,float hz,vec2 p){float m=0.;for(int i=0;i<2;i++){float u=fract(t*1.+float(i)*.5),W=1.-abs(2.*u-1.);m+=W*fb(vec3(p.x*.0021+(u-.5)*2.2*wind+float(i)*5.,p.y*.0062,z>60.?4.:2.),4);}float h=1.-exp(-hz*(1.+2.6*m));h=clamp(h*fogk.z,0.,.94);return mix(c,fogc*(1.+.25*m),h);}
 vec3 fogged(vec3 c,float z,vec2 p){return fogh(c,z,max(0.,min(z,420.)-fogk.x)/fogk.y,p);}
 /* what the wind and the water move: where does this point come from? */
@@ -41,6 +52,6 @@ void main(){vec2 p=vec2(gl_FragCoord.x,720.-gl_FragCoord.y);
     /* each drop carries the light that is behind it */vec3 b=vec3(0);for(int i=0;i<4;i++)b+=texture(back,uv(clamp(p+vec2(float(i%2)*60.-30.,float(i/2)*70.-60.),vec2(2.),vec2(2558.,718.))),0.).rgb;b=min(b*.25,vec3(1.6));r=mix(r,streak*(skyL*.72)+b*.45+r*.25,min(near,vec3(.6)));}
   /* snow: seven real distances, each flake swaying on its own; near ones are out of focus */
   if(snow>0.){float A=0.;for(int l=0;l<7;l++){float d=l==0?2.4:l==1?3.8:l==2?6.:l==3?9.5:l==4?15.:l==5?24.:38.;if(D<d||d<inner)continue;float R=max(.95,.0105*cam.x/d),bl=l==0?3.2:l==1?1.4:.7;float cs=l==0?170.:l==1?104.:l==2?66.:l==3?44.:l==4?30.:l==5?21.:15.;float n=max(1.,floor(.95*cam.x/d*40./cs+.5));
-    for(int j=0;j<2;j++){float fj=float(j);vec2 q=p+vec2(cs*.5*fj,cs*.37*fj);q.x-=t*floor(12.*wind)*cs*0.;q.x+=p.y*.16*wind;float col=floor(q.x/cs);float h=h3(vec3(col,float(l)+fj*20.,2.));float y=q.y/cs-t*n+h*31.;float k=mod(floor(y),n);float a=h3(vec3(col,k,float(l)+fj*20.+10.));if(a>(l<2?.26:l<4?.40:.55)*snow)continue;float a2=h3(vec3(col,k,float(l)+50.)),a3=h3(vec3(col,k,float(l)+70.));vec2 c=vec2(.32+.36*a2+.14*sin(TAU*(t*float(5+int(a3*7.))+a2)),.35+.3*a3);float e=length((vec2(q.x/cs-col,fract(y))-c)*cs);float rr=R*(.65+.7*a2);A+=(1.-smoothstep(rr-bl*.5,rr+bl,e))*(l==0?.30:l==1?.55:.90);}}
+    for(int j=0;j<2;j++){float fj=float(j);vec2 q=p+vec2(cs*.5*fj,cs*.37*fj);q.x-=t*floor(12.*wind)*cs*0.;q.x+=p.y*.16*wind;float col=floor(q.x/cs);float h=h3(vec3(col,float(l)+fj*20.,2.));float y=q.y/cs-t*n+h*31.;float k=mod(floor(y),n);float a=h3(vec3(col,k,float(l)+fj*20.+10.));if(a>(l<2?.26:l<4?.38:l<5?.36:l<6?.24:.14)*snow)continue;float a2=h3(vec3(col,k,float(l)+50.)),a3=h3(vec3(col,k,float(l)+70.));vec2 c=vec2(.32+.36*a2+.14*sin(TAU*(t*float(5+int(a3*7.))+a2)),.35+.3*a3);float e=length((vec2(q.x/cs-col,fract(y))-c)*cs);float rr=R*(.65+.7*a2);A+=(1.-smoothstep(rr-bl*.5,rr+bl,e))*(l==0?.30:l==1?.55:.90);}}
     vec3 b=texture(back,uv(p)).rgb;r=mix(r,skyL*1.32+min(b,vec3(1.5))*.25,min(A,.92));}
   o=vec4(r,1.);}
