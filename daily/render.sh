@@ -12,7 +12,8 @@ case "$src" in
 esac
 case "$out" in /*) path="$out";; *) path="$here/$out";; esac
 before=0; [ -e "$path" ] && before=$(stat -c %Y "$path")
-"$chrome" --disable-gpu --no-first-run --hide-scrollbars --allow-file-access-from-files \
+# draws on the GPU (Intel HD 630 through EGL) since 2026-12-25; before that it was --disable-gpu
+"$chrome" --use-gl=angle --use-angle=gl-egl --ignore-gpu-blocklist --enable-gpu-rasterization --no-first-run --hide-scrollbars --allow-file-access-from-files \
   --user-data-dir="$HOME/.cache/daily-render-profile" --window-size="$w,$h" \
   --force-device-scale-factor=1 --virtual-time-budget=12000 --screenshot="$path" "$url" >/dev/null 2>&1
 sleep 1
