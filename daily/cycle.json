@@ -2481,7 +2481,31 @@
           },
           "fx": [],
           "nightFx": []
-        }
+        },
+{
+  "id": "anime-lake-cabin",
+  "name": "Lake cabin",
+  "scene": {
+    "file": "scenes/snowy-pines-lodge.js",
+    "fn": "snowyPinesLodgeArt",
+    "opts": {},
+    "loop": "lake-cabin",
+    "own": true,
+    "v": 1798096648
+  },
+  "night": {
+    "file": "scenes/snowy-pines-lodge.js",
+    "fn": "snowyPinesLodgeArt",
+    "opts": {
+      "time": "night"
+    },
+    "loop": "lake-cabin",
+    "own": true,
+    "v": 1798096648
+  },
+  "fx": [],
+  "nightFx": []
+}
       ]
     },
     {
