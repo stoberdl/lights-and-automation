@@ -2505,6 +2505,30 @@
   },
   "fx": [],
   "nightFx": []
+},
+{
+  "id": "anime-snow-station",
+  "name": "Snow station",
+  "scene": {
+    "file": "scenes/frozen-falls-pass.js",
+    "fn": "frozenFallsPassArt",
+    "opts": {},
+    "loop": "snow-station",
+    "own": true,
+    "v": 1798099029
+  },
+  "night": {
+    "file": "scenes/frozen-falls-pass.js",
+    "fn": "frozenFallsPassArt",
+    "opts": {
+      "time": "night"
+    },
+    "loop": "snow-station",
+    "own": true,
+    "v": 1798099029
+  },
+  "fx": [],
+  "nightFx": []
 }
       ]
     },
