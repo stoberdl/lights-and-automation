@@ -13,6 +13,7 @@ from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import ipaddress
+import approve
 
 HERE     = Path(__file__).resolve().parent
 CFG_PATH = HERE / "lightd.config.json"
@@ -1089,11 +1090,13 @@ class Handler(BaseHTTPRequestHandler):
     def send_json(self, status, obj):
         self.send_bytes(status, json.dumps(obj).encode(), "application/json")
 
-    def send_bytes(self, status, data, ctype):
+    def send_bytes(self, status, data, ctype, cookie=None):
         self.send_response(status)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
+        if cookie:
+            self.send_header("Set-Cookie", cookie)
         # The bridge is called from an extension's own origin, so its answers
         # need the header the preflight above promised. Nothing else on this
         # server is cross-origin readable.
@@ -1155,6 +1158,13 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json(403, {"detail": "not from here"})
         return True
 
+    def unapproved(self):
+        """True if this browser may not use Claude, and was answered."""
+        if self.host_ok() and approve.allowed(self.client_address[0], self.headers.get("Cookie")):
+            return False
+        self.send_json(403, {"ok": False, "detail": approve.NOT_YET})
+        return True
+
     # ---- photos of food into the VeSync diary (foodlog.py, 2026-12-23) ---
     def food_route(self, method, p, body):
         if not self.tasks_ok():
@@ -1200,6 +1210,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(403, {"detail": "not from here"})
         redirect = "http://127.0.0.1:%d/api/tasks/oauth" % self.server.server_address[1]
         try:
+            if p.startswith("/api/tasks/chat/"):       # the Discord bot, through control.py (todochat.py)
+                if method != "POST" or not ipaddress.ip_address(self.client_address[0]).is_loopback:
+                    return self.send_json(403, {"detail": "not from here"})
+                import todochat
+                req = json.loads(body or b"{}")
+                if p.endswith("/read"):
+                    return self.send_json(200, {"cards": [todochat.read(req.get("text"), CFG.get("claude_exe") or shutil.which("claude"))]})
+                return self.send_json(200, todochat.act(req.get("ticket"), req.get("do"), req.get("value")))
             if method == "GET" and p == "/api/tasks":
                 return self.send_json(200, tasks.get())
             if method == "GET" and p == "/tasks/connect":
@@ -1216,7 +1234,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(415, {"detail": "json only"})
             req = json.loads(body or b"{}")
             if p == "/api/tasks":
-                return self.send_json(200, {"ok": True, "task": tasks.add(req.get("title"), req.get("due"))})
+                return self.send_json(200, {"ok": True, "task": tasks.add(req.get("title"), req.get("due"), req.get("link"))})
             if p == "/api/tasks/client":
                 tasks.set_client(req.get("json") or "")
                 return self.send_json(200, {"ok": True, "url": tasks.auth_url(redirect)})
@@ -1317,6 +1335,12 @@ class Handler(BaseHTTPRequestHandler):
 
         if p == "/api/favourites":
             return self.send_json(200, {"favourites": favourites()})
+
+        if p == "/approve":
+            return self.send_bytes(200, approve.page(self.client_address[0], self.headers.get("Cookie")),
+                                   "text/html; charset=utf-8")
+        if p.startswith("/api/claude/") and self.unapproved():
+            return
 
         if p == "/api/claude/runs":
             with RUNS_LOCK:
@@ -1428,6 +1452,19 @@ class Handler(BaseHTTPRequestHandler):
         if p != "/api/media/browser" and self.refused():
             return
         body = self.read_body()
+
+        # Which devices may use Claude here: approve.py, page /approve.
+        if p == "/api/approve/request":
+            return self.send_json(*approve.request(self.client_address[0]))
+        if p == "/api/approve/confirm":
+            try:
+                code = json.loads(body or b"{}").get("code", "")
+            except Exception:
+                code = ""
+            st, out, cookie = approve.confirm(self.client_address[0], code)
+            return self.send_bytes(st, json.dumps(out).encode(), "application/json", cookie)
+        if (p == "/api/claude" or p.startswith("/api/claude/")) and self.unapproved():
+            return
 
         if p == "/api/claude":
             try:

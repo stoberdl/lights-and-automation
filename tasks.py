@@ -8,7 +8,7 @@ works from day one; on the first successful Google sign-in those are copied into
 
 Google stores only a due DATE (no time). It arrives as midnight UTC, so it is kept as the plain "YYYY-MM-DD".
 """
-import json, os, threading, time, urllib.parse, urllib.request, urllib.error
+import json, re, os, threading, time, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -138,7 +138,7 @@ def _migrate_local():
     left = []
     for t in items:
         try:
-            body = {"title": t["title"]}
+            body = {"title": t["title"], **({"notes": t["link"]} if t.get("link") else {})}
             if t.get("due"): body["due"] = t["due"] + "T00:00:00.000Z"
             _g("POST", "/lists/%s/tasks" % _list_id(), body)
         except Exception:
@@ -147,8 +147,16 @@ def _migrate_local():
 
 
 # ---------------------------------------------------------------- the routes
+def good_link(u):
+    """A web address safe to show as a link, or None."""
+    u = str(u or "").strip()
+    return u.replace("(", "%28").replace(")", "%29") if len(u) <= 500 and re.fullmatch(r"https?://[^\s<>\"\\]+", u) else None
+
 def _clean(t):
-    return {"id": t["id"], "title": (t.get("title") or "").strip(), "due": (t.get("due") or "")[:10] or None}
+    """`link` is kept beside the title: its own field here, the task's notes in Google."""
+    r = {"id": t["id"], "title": (t.get("title") or "").strip(), "due": (t.get("due") or "")[:10] or None}
+    link = good_link(t.get("link") or (t.get("notes") or "").strip().split("\n")[0])
+    return dict(r, link=link) if link else r
 
 def get():
     """{ok, stale, state, list, tasks, updated}. state: google | local | signin"""
@@ -180,15 +188,16 @@ def get():
             last = _cache["good"] or {"tasks": [], "updated": None, "list": "Google Tasks", "state": "google"}
             return dict(last, ok=False, stale=True, error=type(e).__name__)
 
-def add(title, due=None):
+def add(title, due=None, link=None):
+    link = good_link(link)
     title = (title or "").strip()[:500]
     if not title: raise ValueError("empty title")
     if due: due = str(due)[:10]; time.strptime(due, "%Y-%m-%d")
     if mode() == "local":
         items = _local()
-        t = {"id": "l%d" % int(time.time() * 1000), "title": title, "due": due}
+        t = {"id": "l%d" % int(time.time() * 1000), "title": title, "due": due, **({"link": link} if link else {})}
         items.append(t); _local_save(items); return _clean(t)
-    body = {"title": title}
+    body = {"title": title, **({"notes": link} if link else {})}
     if due: body["due"] = due + "T00:00:00.000Z"
     t = _g("POST", "/lists/%s/tasks" % _list_id(), body)
     _cache["at"] = 0
