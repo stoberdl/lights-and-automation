@@ -2529,6 +2529,30 @@
   },
   "fx": [],
   "nightFx": []
+},
+{
+  "id": "anime-new-year-harbor",
+  "name": "New year harbor",
+  "scene": {
+    "file": "scenes/new-years-skyline.js",
+    "fn": "newYearsSkylineArt",
+    "opts": {},
+    "loop": "new-year-harbor",
+    "own": true,
+    "v": 1798102340
+  },
+  "night": {
+    "file": "scenes/new-years-skyline.js",
+    "fn": "newYearsSkylineArt",
+    "opts": {
+      "time": "night"
+    },
+    "loop": "new-year-harbor",
+    "own": true,
+    "v": 1798102340
+  },
+  "fx": [],
+  "nightFx": []
 }
       ]
     },
