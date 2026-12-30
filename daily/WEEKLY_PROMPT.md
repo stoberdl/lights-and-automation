@@ -25,6 +25,10 @@ into any other file: in `days.json` cite the forecast as
 `https://api.weather.gov`, and in reviews and scene comments say "the local
 forecast" or "the city".
 
+This repo is public. Never draw, name or hint at a real place near home (parks,
+falls, lighthouses, buildings, teams, the state): use an invented place instead.
+A scene that names one is blocked from upload.
+
 ## 2. What counts as news
 
 Collect candidates for every day, then pick one headline per day (section 3).
