@@ -65,3 +65,9 @@ daily/PAUSE_SCENES_UNTIL*
 VOICE_PLAN.md
 food_chat.json
 food_added.json
+
+# Notes about this home and this machine
+/CLAUDE.md
+/HOST-PLAN.md
+/.claude/
+daily/calendar/_*
