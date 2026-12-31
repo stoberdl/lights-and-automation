@@ -2,6 +2,12 @@
 
 The dashboard wears a different animated scene every day. The scenes are written in code with Claude and rendered here.
 
+## 2026-12-31: New year harbor
+
+New Year's Eve
+
+![New year harbor](daily/gallery/2026-12-31.webp)
+
 ## 2026-12-30: Snow station
 
 Asia's first subway, 1927
