@@ -242,6 +242,27 @@ html.win-tall .w-rem{width:auto}
 .w-title{font-size:86px;font-weight:600;letter-spacing:-.025em;line-height:1;margin-top:14px;text-wrap:balance}
 .w-detail{font-size:26px;opacity:.92;margin-top:10px;line-height:1.3}
 .w-chips{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
+/* New Year's Eve (wireNye): gold headline, countdown, gold edges on the glass */
+.w-nye{display:none}
+html.nye .w-nye{display:inline-flex;gap:14px;margin-top:18px;padding:16px 20px 12px;border-radius:26px;font-variant-numeric:tabular-nums;
+  background:rgba(14,20,34,.6);box-shadow:inset 0 0 0 1.5px rgba(255,214,140,.46)}
+html.nye .w-detail,html.nye.nye-in .w-chips span:not(.rem){display:none}
+html.nye.nye-in .w-nye{background:none;box-shadow:none;padding:0}
+html.nye .w-chips{margin-top:18px}
+.w-nye div{display:flex;flex-direction:column;align-items:center;min-width:112px}
+.w-nye b{font-size:88px;font-weight:300;line-height:.95;letter-spacing:-.03em}
+.w-nye small{font-size:17px;font-weight:600;letter-spacing:.14em;color:#ffe2a6;margin-top:4px}
+.w-nye .yr{font-size:150px;font-weight:600;line-height:.95;letter-spacing:-.03em}
+html.nye .w-title,.w-nye .yr{background:linear-gradient(100deg,#ffd98a 0%,#fff6dc 38%,#ffcf70 62%,#fff1c9 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55));animation:w-gold 14s ease-in-out infinite alternate}
+@keyframes w-gold{from{background-position:0 0}to{background-position:100% 0}}
+html.nye .glass,html.nye .w-kind{box-shadow:inset 0 0 0 1.5px rgba(255,214,140,.46)}
+.w-ten{position:absolute;left:0;top:0;width:100%;height:100%;display:grid;place-items:center;pointer-events:none;font-size:520px;font-weight:600;
+  line-height:1;color:#fff3cf;text-shadow:0 0 90px rgba(255,190,80,.75),0 6px 30px rgba(0,0,0,.6)}
+.w-ten[hidden]{display:none}
+.win-stage:has(> .w-ten:not([hidden])) :is(.w-nag,.w-trash){visibility:hidden}   /* ten seconds without an alert on top */
+.w-ten span{animation:w-ten 1s ease-out both}
+@keyframes w-ten{0%{transform:scale(1.35);opacity:0}18%{transform:scale(1);opacity:1}75%{opacity:1}100%{transform:scale(.94);opacity:0}}
 .w-chips span{font-size:19px;padding:6px 14px;border-radius:16px;background:rgba(14,20,34,.42);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 
@@ -541,7 +562,9 @@ async function loadDay(){
   let days = {};
   try { days = await (await fetch("/daily/days.json", {cache: "no-store"})).json(); }
   catch { if(WS.day) return; }                       // server away for a moment: keep the picture, the 3 s tick asks again
-  WS.day = Object.assign({}, FALLBACK, days[key] || {});
+  // Between midnight and the 4 AM job today may have no entry yet: keep last night's picture rather than the fallback.
+  const eve = new Date(); eve.setDate(eve.getDate() - 1);
+  WS.day = Object.assign({}, FALLBACK, days[key] || (eve.getHours() < 6 && days[dateKey(eve)]) || {});
   if(WS.key && WS.key !== key){ WS.cycle = false; if(WS.paintBg) WS.paintBg(); }
   WS.key = key; WS.shown = "";
   await pickCycle(false);
@@ -828,7 +851,7 @@ function makeBolt(){ let x = R(700, 1900), y = 0; const pts = [[x, y]], br = [];
   return {pts, br, t: 0}; }
 function step(dt){
   // Nothing falling and no storm: leave the empty canvas alone instead of wiping it 60 times a second.
-  const idle = !FX.parts.length && !FX.rain && !FX.splashes.length && WS.mode !== "storm" && !has("aurora");
+  const idle = !FX.parts.length && !FX.rain && !FX.splashes.length && WS.mode !== "storm" && !has("aurora") && !NYE.show && !NYE.sparks.length;
   if(idle && FX.idle) return;
   FX.idle = idle;
   FX.T += dt; const T = FX.T, m = WS.mode, wind = m === "storm" ? .22 : .12;
@@ -868,6 +891,7 @@ function step(dt){
   g.lineWidth = 1.2;
   for(const s of FX.splashes){ g.strokeStyle = `rgba(220,230,245,${(1 - s.t) * .45})`; g.beginPath(); g.ellipse(s.x, s.y, 2 + s.t * (s.s * 5 + 4), .8 + s.t * 2.4, 0, Math.PI, 0); g.stroke(); }
   if(has("aurora")) aurora(T);
+  if(NYE.show || NYE.sparks.length) nyeSparks(dt);
 }
 function aurora(T){
   ga.clearRect(0, 0, 1280, 360);
@@ -1053,7 +1077,7 @@ function windowLayout(){
     <div class="w-rem glass" id="w-rem" hidden></div>
     <div class="w-todo glass" id="w-todo"></div>
     <div class="w-today ts" id="w-today">
-      <div class="w-kind" id="w-kind"></div><div class="w-title" id="w-title"></div>
+      <div class="w-kind" id="w-kind"></div><div class="w-title" id="w-title"></div><div class="w-nye" id="w-nye"></div>
       <div class="w-detail" id="w-detail"></div><div class="w-chips" id="w-chips"></div>
     </div>
     <div class="w-con glass" id="w-con" hidden><button class="w-close" id="w-close" aria-label="Close">✕</button></div>
@@ -1219,7 +1243,7 @@ function windowLayout(){
   loadDay();
   requestAnimationFrame(loop);
   // One slow tick for everything read from state the page keeps fresh.
-  wireRem(); wireTodo();
+  wireRem(); wireTodo(); wireNye();
   setInterval(() => {
     paintWeather();
     paintHours(); paintNext(); paintRem(); paintTodo();
@@ -1525,6 +1549,54 @@ function wireFood(){
   };
   setTimeout(tick, 60000);
   setInterval(nagCheck, 15000);
+}
+
+/* ---------- New Year's Eve ----------
+   Every Dec 31 from 5 PM: a countdown under the headline. The last ten seconds are counted across the whole
+   bar, midnight sets off five minutes of fireworks, and "Happy New Year" stays until the 4 AM job writes the day. */
+const NYE = { show: false, sparks: [], next: 0, last: "" };
+const NYE_INK = ["255,214,120", "255,120,130", "130,200,255", "150,255,190", "225,160,255", "255,245,220"];
+function nyeTick(){
+  const now = new Date(), m = now.getMonth(), d = now.getDate(), h = now.getHours();
+  const eve = m === 11 && d === 31 && h >= 17, after = m === 0 && d === 1 && h < 4, on = eve || after;
+  document.documentElement.classList.toggle("nye", on);
+  document.documentElement.classList.toggle("nye-in", after);
+  const box = q("#w-nye"), ten = q("#w-ten");
+  NYE.show = after && h === 0 && now.getMinutes() < 5;
+  if(!on){ if(NYE.last){ NYE.last = ""; box.innerHTML = ""; ten.hidden = true; } return; }
+  if(after){
+    ten.hidden = true;
+    q("#w-title").textContent = "Happy New Year";
+    if(NYE.last !== "done"){ NYE.last = "done"; box.innerHTML = `<span class="yr">${now.getFullYear()}</span>`; }
+    return;
+  }
+  const left = Math.max(1, Math.ceil((new Date(now.getFullYear() + 1, 0, 1) - now) / 1000));
+  const key = String(left); if(NYE.last === key) return;
+  NYE.last = key;
+  const part = [[Math.floor(left / 3600), "HRS"], [Math.floor(left % 3600 / 60), "MIN"], [left % 60, "SEC"]];
+  box.innerHTML = part.map(([n, u]) => `<div><b>${pad(n)}</b><small>${u}</small></div>`).join("");
+  ten.hidden = left > 10; ten.innerHTML = left > 10 ? "" : `<span>${left}</span>`;
+}
+function nyeSparks(dt){
+  NYE.next -= dt;
+  if(NYE.show && NYE.next <= 0 && NYE.sparks.length < 700){
+    NYE.next = R(.25, .8);
+    const x = R(300, 2100), y = R(70, 270), ink = NYE_INK[Math.floor(Math.random() * NYE_INK.length)], n = 84, v = R(190, 330);
+    for(let i = 0; i < n; i++){ const a = i / n * 6.283 + R(-.03, .03), k = v * (i % 3 ? R(.92, 1.04) : R(.45, .6)); NYE.sparks.push({x, y, vx: Math.cos(a) * k, vy: Math.sin(a) * k, t: 0, life: R(1.5, 2.3), ink}); }
+  }
+  g.save(); g.globalCompositeOperation = "lighter"; g.lineCap = "round";
+  NYE.sparks = NYE.sparks.filter(p => (p.t += dt) < p.life);
+  for(const p of NYE.sparks){
+    const drag = Math.exp(-1.7 * dt); p.vx *= drag; p.vy = p.vy * drag + 62 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+    const a = 1 - p.t / p.life; g.strokeStyle = `rgba(${p.ink},${(a * .95).toFixed(3)})`; g.lineWidth = 1.4 + 3 * a;
+    const k = Math.min(.16, p.t * .8);
+    g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * k, p.y - p.vy * k); g.stroke();
+  }
+  g.restore();
+}
+function wireNye(){
+  const ten = el("div", "w-ten"); ten.id = "w-ten"; ten.hidden = true; q("#win-stage").appendChild(ten);
+  nyeTick(); setInterval(nyeTick, 200);
 }
 
 /* ---------- trash night ----------
