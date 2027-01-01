@@ -1279,11 +1279,11 @@ function windowLayout(){
 window.windowLayout = windowLayout;
 
 /* ------------------------------------------------------------------ looks
-   2026-12-31. The bar can wear other looks (daily/scenes/looks): this one stays the default. The choice is kept in
-   this browser; "daily" takes the next one each morning. ?look=glass shows one without choosing it. */
+   2026-12-31. The bar can wear other looks (daily/scenes/looks): the choice is kept in this
+   browser. Until one is picked it is "daily": the next one each morning. ?look=glass shows one without choosing it. */
 const LOOKS = [{id: "classic", name: "Original"}, {id: "glass", name: "Glass city"}, {id: "hill", name: "XP hill"}, {id: "windows", name: "XP windows"}, {id: "pearl", name: "White pearl"}];
 const LOOKS_V = 3;                                     // raise it when looks.js or its pictures change, so open bars pick them up
-const lookSaved = () => store.get("win-look") || "classic";
+const lookSaved = () => store.get("win-look") || "daily";
 function lookToday(){
   const url = new URLSearchParams(location.search).get("look"), v = url || lookSaved();
   if(v === "daily"){ const d = new Date(); return LOOKS[Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % LOOKS.length].id; }
@@ -1300,13 +1300,13 @@ function startLooks(){
   const box = el("div", "w-looks", `<span>Look</span>` + LOOKS.concat({id: "daily", name: "New each day"}).map(l => `<button data-look="${l.id}" class="${l.id === lookSaved() ? "on" : ""}">${l.name}</button>`).join(""));
   box.addEventListener("click", e => { const b = e.target.closest("button"); if(b) setLook(b.dataset.look); });
   q("#w-pop-x").before(box);
+  if(lookSaved() === "daily"){ const key = dateKey(new Date()); setInterval(() => { if(dateKey(new Date()) !== key && new Date().getHours() >= 4 && !ST().run) location.reload(); }, 60000); }
   const id = lookToday(); if(id === "classic") return;
   WS.look = id;
   const fail = () => { if(!WS.look) return; WS.look = null; document.documentElement.classList.remove("lk"); const r = q("#lk"); if(r){ q("#wl-tint").after(q("#wl-fx")); r.style.display = "none"; } WS.shown = ""; paintScene(); };
   const s = el("script"); s.src = "/daily/scenes/looks/looks.js?" + LOOKS_V; s.onerror = fail;
   s.onload = () => window.startLook(id, {q, ST, WS, escH, hm, dateKey, chart, LOOKS, lookSaved, setLook, fail, v: LOOKS_V}).catch(e => { console.warn("look failed, keeping the original", e); fail(); });
   document.head.append(s);
-  if(lookSaved() === "daily"){ const key = dateKey(new Date()); setInterval(() => { if(dateKey(new Date()) !== key && new Date().getHours() >= 4 && !ST().run) location.reload(); }, 60000); }
 }
 
 /* ------------------------------------------- hours ahead, next change
