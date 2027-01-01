@@ -178,7 +178,7 @@ def one(look):
         for mood in ("day", "night", "day"):
             p.evaluate("m => { document.documentElement.dataset.lookready = ''; S.mood = m; Object.defineProperty(S, 'mood', {get: () => m, set(){}, configurable: true}); }", mood)
             p.wait_for_timeout(1500)
-        check(f"{look}: day to night and back keeps every control", p.evaluate("document.querySelectorAll('#lk #q-master').length === 1 && document.querySelector('#lk').classList.contains('day') && !!document.querySelector('#lk [data-a=ask]')") and not bar.errors, bar.errors[:2])
+        check(f"{look}: day to night and back keeps every control", p.evaluate("document.querySelectorAll('#lk #q-master').length === 1 && document.querySelector('#lk').classList.contains('night') && !document.querySelector('#lk').classList.contains('late') && !!document.querySelector('#lk [data-a=ask]')") and not bar.errors, bar.errors[:2])
         fps = p.evaluate("new Promise(r => { let n = 0, t0 = performance.now(), worst = 0, last = t0; (function f(t){ n++; worst = Math.max(worst, t - last); last = t; t - t0 < 4000 ? requestAnimationFrame(f) : r([Math.round(n / 4), Math.round(worst)]); })(t0) })")
         print(f"        {look}: {fps[0]} frames a second, longest pause {fps[1]} ms")
         bar.close()
