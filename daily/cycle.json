@@ -2553,6 +2553,30 @@
   },
   "fx": [],
   "nightFx": []
+},
+{
+  "id": "anime-skating-pond",
+  "name": "Skating pond",
+  "scene": {
+    "file": "scenes/village-skating-pond.js",
+    "fn": "villageSkatingPondArt",
+    "opts": {},
+    "loop": "skating-pond",
+    "own": true,
+    "v": 1798105618
+  },
+  "night": {
+    "file": "scenes/village-skating-pond.js",
+    "fn": "villageSkatingPondArt",
+    "opts": {
+      "time": "night"
+    },
+    "loop": "skating-pond",
+    "own": true,
+    "v": 1798105618
+  },
+  "fx": [],
+  "nightFx": []
 }
       ]
     },

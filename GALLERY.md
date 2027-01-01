@@ -2,6 +2,12 @@
 
 The dashboard wears a different animated scene every day. The scenes are written in code and rendered here.
 
+## 2027-01-01: New year harbor
+
+Happy New Year
+
+![New year harbor](daily/gallery/2027-01-01.webp)
+
 ## 2026-12-31: New year harbor
 
 New Year's Eve
