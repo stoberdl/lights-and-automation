@@ -62,8 +62,9 @@
 /* dark: black glass, graphite and low light. Nothing on the strip glares; what can be pressed still has its color. */
 --ring:#fff;.shade{position:absolute;inset:0;pointer-events:none}
 &.night{--ring:rgba(175,195,215,.42);color:#e3ebf1}
-&.night .sky,&.night .land{filter:brightness(.66) saturate(.74)}&.night .shade{background:radial-gradient(ellipse 62% 90% at 50% 46%,rgba(4,9,18,.20),rgba(4,9,18,.48));transition:background-color 3s}&.night.late .shade{background-color:rgba(3,6,14,.34)}
-&.night[data-sky=rain] :is(.sky,.land){filter:brightness(.54) saturate(.52)}&.night[data-sky=storm] :is(.sky,.land){filter:brightness(.44) saturate(.5)}&.night[data-sky=fog] :is(.sky,.land){filter:brightness(.62) saturate(.5) contrast(.86)}
+/* --lit: how much light the picture keeps. By day it is the real daytime picture, seen through tinted glass */
+&.night{--lit:1;--sat:1.12}&.night.late{--lit:.62;--sat:.74}&.night[data-sky=rain]{--lit:.82;--sat:.7}&.night[data-sky=storm]{--lit:.66;--sat:.62}&.night[data-sky=fog]{--lit:.92;--sat:.66}&.night.late[data-sky=rain]{--lit:.52;--sat:.52}&.night.late[data-sky=storm]{--lit:.43;--sat:.5}&.night.late[data-sky=fog]{--lit:.58;--sat:.5}
+&.night :is(.sky,.land){filter:brightness(var(--lit)) saturate(var(--sat))!important}&.night .life{filter:brightness(.70)}&.night.late .life{filter:brightness(.55)}/* tinted glass: multiplying by blue keeps snow cool and skies blue, where plain dimming turns them brown */&.night .shade{mix-blend-mode:multiply;background:radial-gradient(ellipse 66% 100% at 50% 44%,#6f93bd,#42608a 78%,#38527a)}&.night.late .shade{mix-blend-mode:normal;background:radial-gradient(ellipse 62% 90% at 50% 46%,rgba(4,8,17,.40),rgba(4,8,17,.62))}
 &.night .gel{color:#e9f0f5;box-shadow:inset 0 0 0 1.5px rgba(225,240,255,.22),inset 0 -3px 9px var(--c),inset 0 3px 7px rgba(0,8,20,.35),0 0 0 2px var(--a),0 8px 16px rgba(0,8,20,.45)}
 &.night .gel:before{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 88%,rgba(255,255,255,.02))}
 &.night{.blu{--a:#07203f;--b:#1a4674;--c:#38749c}.grn{--a:#14330d;--b:#2f6420;--c:#6d9a3c}.org{--a:#592a08;--b:#93541a;--c:#b98a44}.aqu{--a:#05323d;--b:#14586a;--c:#46909a}&.rec .ask{--a:#6a1212;--b:#a8382c;--c:#c98a70}}

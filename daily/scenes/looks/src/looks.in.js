@@ -3,7 +3,7 @@
    A look is drawn over the bar that window.js already runs. Nothing here talks to a light, a list or a
    player: it reads what the bar has worked out and presses the bar's own (hidden) controls.
    Built from src/looks.in.js by src/build.py. Pictures are drawn in code by src/*.html.
-   Always dark (NI); a step darker once it is night outside (LATE).
+   The panels are always dark (NI). The picture follows the real time of day (LATE = night), turned down by day so it never glares.
    Previews: ?view=bar&look=glass|hill|windows|pearl &lt=day|night|bright &ls=0|1 (snow) &lc=event|fact|lesson|question|answer|hours|rain
    ========================================================================== */
 (function(){
@@ -184,7 +184,7 @@ let gi = 0;
 const G = (x, y, w, h, r, inner, t) => {
   const d = rr(w, h, r, t), k = "lkg" + gi++, L = 70, path = d.replace(/[MHVAQZ][^MHVAQZ]*/g, s => shift(s, L));
   return `<div class=a style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><svg class=a style="left:${-L}px;top:-30px;overflow:visible" width=${w + L} height=${h}><path transform="translate(${L} 30)" d="${d}" fill="#001c3c" opacity="${NI ? .55 : .34}" style="filter:blur(13px)"/></svg>
- <div class=a style="left:${-L}px;top:0;width:${w + L}px;height:${h}px;clip-path:path('${path}')"><div class=a style="inset:0;${blur(x - L, y)};filter:${NI ? "saturate(.9) brightness(.42)" : "saturate(1.6) brightness(.94)"}"></div><div class=a style="inset:0;background:${NI ? "linear-gradient(180deg,rgba(20,44,66,.46),rgba(5,14,30,.70) 45%,rgba(6,24,42,.62))" : "linear-gradient(180deg,rgba(40,150,232,.56),rgba(0,98,198,.70) 45%,rgba(0,128,216,.62))"}"></div></div>
+ <div class=a style="left:${-L}px;top:0;width:${w + L}px;height:${h}px;clip-path:path('${path}')"><div class=a style="inset:0;${blur(x - L, y)};filter:${NI ? `saturate(.9) brightness(${LATE ? .42 : .26})` : "saturate(1.6) brightness(.94)"}"></div><div class=a style="inset:0;background:${NI ? "linear-gradient(180deg,rgba(20,44,66,.46),rgba(5,14,30,.70) 45%,rgba(6,24,42,.62))" : "linear-gradient(180deg,rgba(40,150,232,.56),rgba(0,98,198,.70) 45%,rgba(0,128,216,.62))"}"></div></div>
  <svg class=a style="left:0;top:0;overflow:visible" width=${w} height=${h}><defs><clipPath id=${k}><path d="${d}"/></clipPath><linearGradient id=${k}a x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#fff" stop-opacity="${NI ? .17 : .66}"/><stop offset=1 stop-color="#fff" stop-opacity="${NI ? .02 : .07}"/></linearGradient><radialGradient id=${k}b cx=.5 cy=1 r=.75 gradientTransform="translate(0 .62) scale(1 .38)"><stop offset=0 stop-color="${NI ? "#2fa79a" : "#c8ff7a"}" stop-opacity="${NI ? .34 : .75}"/><stop offset=.5 stop-color="#37d9ff" stop-opacity="${NI ? .10 : .34}"/><stop offset=1 stop-color="#37d9ff" stop-opacity=0 /></radialGradient><linearGradient id=${k}c x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#fff"/><stop offset=.35 stop-color="#dffaff" stop-opacity=.75 /><stop offset=.65 stop-color="#8fe9ff" stop-opacity=.65 /><stop offset=1 stop-color="#fff"/></linearGradient></defs>
  <g clip-path="url(#${k})"><rect width=${w} height=${h} fill="url(#${k}b)"/><path d="M${w * .50} 0L${w * .30} ${h}H${w * .44}L${w * .64} 0ZM${w * .69} 0L${w * .49} ${h}H${w * .53}L${w * .73} 0Z" fill="#fff" opacity=.075 /><path d="M0 0H${w}V26C${w * .72} 78 ${w * .30} 40 0 ${Math.min(108, h * .34)}Z" fill="url(#${k}a)"/></g>
  <path d="${d}" fill=none stroke="${NI ? "#001226" : "#003a74"}" stroke-opacity=.75 stroke-width=4.500 /><path d="${d}" fill=none stroke="url(#${k}c)" stroke-opacity="${NI ? .36 : 1}" stroke-width=2.600 /></svg><div class=a style="inset:0">${inner}</div>${w < 500 ? cap(16, 3, w - 118, 19, 77) : t > 180 && !/marb/.test(inner) ? cap(20, 3, w - 40, 17, 31) : cap(118, 3, w - 142, 17, 31)}</div>`;
@@ -207,7 +207,7 @@ LK.glass = {
 ${[["High", "hi", 372, 26, 124], ["Low", "lo", 398, 160, 108]].map(([a, b, x, y, s]) => `<div class="gel o ${a === "High" ? "org" : "aqu"}" data-a=wx style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;line-height:1;flex-direction:column;gap:3px"><span style="font-size:23px">${a}</span><span style="font-size:${s * .35}px">${V(b)}</span></div>${cap(x + s * .17, y + s * .02, s * .66, 12, s * 3, s * .5)}`).join("")}
 <div data-w=corner></div>
 ${G(2086, 24, 440, 532, 34, `<div class="f ts" style="height:92px;padding:0 14px 0 24px;gap:14px;font-weight:700;font-size:35px">To do<span style="font-size:25px">${V("count")}</span>${btn("add", "grn", 76, plus(40), "margin-left:auto")}</div><div class=todo data-w=todo style="height:426px;--h:85px;padding:0 8px 0 18px;margin-right:9px"></div>`)}
-<div class=a style="left:0;top:550px;width:2560px;height:170px;clip-path:path('${wave}');${blur(0, 550)};filter:${NI ? "saturate(.9) brightness(.36)" : "saturate(1.7) brightness(.80)"}"></div>
+<div class=a style="left:0;top:550px;width:2560px;height:170px;clip-path:path('${wave}');${blur(0, 550)};filter:${NI ? `saturate(.9) brightness(${LATE ? .36 : .24})` : "saturate(1.7) brightness(.80)"}"></div>
 <svg class=a style="left:0;top:550px;overflow:visible" width=2560 height=170><defs><clipPath id=lkwk><path d="${wave}"/></clipPath><linearGradient id=lkw1 x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="${NI ? "#33566c" : "#b8f3ff"}" stop-opacity=.62 /><stop offset=.52 stop-color="${NI ? "#0c2238" : "#0a72c4"}" stop-opacity=.62 /><stop offset=1 stop-color="${NI ? "#040c18" : "#003f92"}" stop-opacity=.90 /></linearGradient><linearGradient id=lkw2><stop offset=0 stop-color="#b6ff3a" stop-opacity=0 /><stop offset=.25 stop-color="#b6ff3a" stop-opacity=.75 /><stop offset=.6 stop-color="#2dffd0" stop-opacity=.65 /><stop offset=1 stop-color="#2dffd0" stop-opacity=0 /></linearGradient><linearGradient id=lkw3><stop offset=0 stop-color="#38e8ff" stop-opacity=.65 /><stop offset=.5 stop-color="#5fb4ff" stop-opacity=.15 /><stop offset=.8 stop-color="#c4ff4a" stop-opacity=.65 /><stop offset=1 stop-color="#38e8ff" stop-opacity=.3 /></linearGradient><linearGradient id=lkw4 x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#fff" stop-opacity=.75 /><stop offset=1 stop-color="#fff" stop-opacity=.04 /></linearGradient></defs>
  <path d="${edge}" fill=none stroke="#001c3c" stroke-opacity=.5 stroke-width=16 style="filter:blur(9px)"/><g clip-path="url(#lkwk)"><path d="${wave}" fill="url(#lkw1)"/><path d="M0 128C420 40 860 176 1300 104S2140 60 2560 132V152C2140 84 1740 134 1300 134S420 92 0 156Z" fill="url(#lkw2)" opacity="${NI ? .22 : 1}"/><path d="M0 84C500 150 820 70 1280 128S2120 168 2560 74V96C2120 190 1700 156 1280 146S500 172 0 110Z" fill="url(#lkw3)" opacity="${NI ? .22 : 1}"/><path d="M0 0H2560V62C2050 98 1800 74 1560 78S980 40 700 82S220 66 0 88Z" fill="url(#lkw4)" opacity="${NI ? .20 : 1}"/></g><path d="${edge}" fill=none stroke="${NI ? "#001226" : "#00407c"}" stroke-width=6 stroke-opacity=.6 /><path d="${edge}" fill=none stroke="#fff" stroke-opacity="${NI ? .38 : 1}" stroke-width=3.500 /></svg>${cap(200, 596, 560, 13, 19) + cap(1690, 601, 420, 15, 23) + cap(2150, 593, 380, 14, 29)}
 <div class="gel o blu" data-a=menu role=button style="position:absolute;left:30px;top:558px;width:150px;height:150px;box-shadow:${NI ? "inset 0 0 0 3px rgba(190,215,235,.34),inset 0 -6px 22px rgba(70,150,190,.55),0 0 0 3px #04101f,0 0 34px 4px rgba(60,130,170,.30)" : "inset 0 0 0 3px rgba(255,255,255,.75),inset 0 -6px 22px #7ff0ff,0 0 0 3px #04448e,0 0 44px 10px rgba(120,235,255,.75)"}">${star(84)}</div>
@@ -281,7 +281,7 @@ const cov = (s, r) => COV ? `<div class=cov style="flex:none;width:${s}px;height
 const vol = () => { const v = q("#media-vol"); return `<div class=f style="width:100%;gap:14px;justify-content:center;font-size:30px;font-weight:700">${btn("vdn", "aqu", 64, `<span style="font-size:44px;line-height:1">−</span>`)}<span style="min-width:92px;text-align:center">${v && !v.dataset.unknown ? v.value + "%" : "–"}</span>${btn("vup", "aqu", 64, plus(30))}</div>`; };
 
 /* ---------------------------------------------------------------- keeping it current */
-const pictures = () => { const w = LK[LOOK].world, t = NI ? "night" : "day", k = `${w}-${t}${SNOW ? "-snow" : ""}`; const u = n => `${DIR}${n}.webp?${X.v}`; return {land: u(k), blur: u(k + "-blur"), sky: u(`${w}-sky-${t}`), fish: u(`fish-${t}`)}; };
+const pictures = () => { const w = LK[LOOK].world, t = LATE ? "night" : "day", k = `${w}-${t}${SNOW ? "-snow" : ""}`; const u = n => `${DIR}${n}.webp?${X.v}`; return {land: u(k), blur: u(k + "-blur"), sky: u(`${w}-sky-${t}`), fish: u(`fish-${t}`)}; };
 const put = (sel, html) => ui.querySelectorAll(sel).forEach(e => { if(e._h !== html){ e._h = html; e.innerHTML = html; } });
 let favNow = "", volT = 0, down = false;
 function paint(){
@@ -361,7 +361,7 @@ function bubble(r, base, x, y){
   g.fillStyle = "rgba(255,255,255,.93)"; g.beginPath(); g.ellipse(m - r * .36, m - r * .46, r * .30, r * .16, -.65, 0, 7); g.fill(); g.beginPath(); g.arc(m - r * .6, m - r * .12, r * .065, 0, 7); g.fill(); return c;
 }
 /* far fish sink into the blue and soften */
-function tint(im, s, far){ const w = im.width * s, h = im.height * s, c = document.createElement("canvas"); c.width = Math.ceil(w) + 8; c.height = Math.ceil(h) + 8; const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; if(far > .3) g.filter = `blur(${(far * 2.2).toFixed(1)}px)`; g.drawImage(im, 4, 4, w, h); g.filter = "none"; if(far){ g.globalCompositeOperation = "source-atop"; g.fillStyle = `rgba(${NI ? "4,96,140" : "60,185,232"},${far})`; g.fillRect(0, 0, c.width, c.height); } return c; }
+function tint(im, s, far){ const w = im.width * s, h = im.height * s, c = document.createElement("canvas"); c.width = Math.ceil(w) + 8; c.height = Math.ceil(h) + 8; const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; if(far > .3) g.filter = `blur(${(far * 2.2).toFixed(1)}px)`; g.drawImage(im, 4, 4, w, h); g.filter = "none"; if(far){ g.globalCompositeOperation = "source-atop"; g.fillStyle = `rgba(${LATE ? "4,96,140" : "60,185,232"},${far})`; g.fillRect(0, 0, c.width, c.height); } return c; }
 async function scene(){
   const p = pictures(), city = LK[LOOK].world === "city", my = A.on = Math.random();
   const [land, sky, sheet] = await Promise.all([img(p.land), img(p.sky), city ? img(p.fish) : null, img(p.blur)]);
@@ -382,10 +382,10 @@ async function scene(){
     A.bsp = [4, 7, 11, 18].map(r => bubble(r)); for(let i = 0; i < 46; i++) A.bub.push({x: rnd(20, 2540), y: rnd(446, 620), k: Math.random() < .12 ? 3 : Math.floor(rnd(0, 3)), ph: rnd(0, 6.3)});
     for(let i = 0; i < 26; i++) A.gl.push({x: rnd(0, 2560), y: rnd(380, 420), ph: rnd(0, 6.3), v: rnd(.5, 1.4), w: rnd(14, 46)});
   } else if(!SNOW){
-    if(NI) for(let i = 0; i < 26; i++) A.fly.push({x: rnd(560, 2040), y: rnd(430, 610), ph: rnd(0, 6.3), v: rnd(.3, .8)});
+    if(LATE) for(let i = 0; i < 26; i++) A.fly.push({x: rnd(560, 2040), y: rnd(430, 610), ph: rnd(0, 6.3), v: rnd(.3, .8)});
     else for(let i = 0; i < 6; i++) A.birds.push({x: rnd(-300, 2500), y: rnd(60, 190), s: rnd(6, 12), v: rnd(20, 34), ph: rnd(0, 6.3)});
   }
-  A.smoke = soft(32, NI ? [[0, "rgba(150,190,235,.34)"], [1, "rgba(150,190,235,0)"]] : [[0, "rgba(255,255,255,.55)"], [1, "rgba(255,255,255,0)"]]); A.ember = soft(14, [[0, "rgba(255,240,150,1)"], [.3, "rgba(230,255,90,.7)"], [1, "rgba(160,255,60,0)"]]);
+  A.smoke = soft(32, LATE ? [[0, "rgba(150,190,235,.34)"], [1, "rgba(150,190,235,0)"]] : [[0, "rgba(255,255,255,.55)"], [1, "rgba(255,255,255,0)"]]); A.ember = soft(14, [[0, "rgba(255,240,150,1)"], [.3, "rgba(230,255,90,.7)"], [1, "rgba(160,255,60,0)"]]);
   if(SNOW){ for(let i = 0; i < 430; i++){ const z = Math.random(); A.fl.push(flake({z}, true)); } A.cr = [16, 24, 32].map(crystal); for(let i = 0; i < 9; i++) A.fl.push({c: i % 3, x: rnd(0, 2560), y: rnd(0, 420), v: rnd(9, 20), ph: rnd(0, 6.3), sw: rnd(.15, .4), a: .9, am: 14, r: rnd(-.2, .2)}); }
   document.documentElement.dataset.lookready = LOOK;
 }
@@ -410,7 +410,7 @@ function frame(now){
   if(A.city){
     for(const f of A.fish) drawFish(g, f, T);
     for(const b of A.bub){ const im = A.bsp[b.k]; b.y -= (16 + b.k * 9) * dt; if(b.y < 440){ b.y = rnd(610, 640); b.x = rnd(20, 2540); } g.globalAlpha = Math.min(1, (b.y - 440) / 14); g.drawImage(im, b.x + 5 * Math.sin(T * 1.6 + b.ph) - im.width / 2, b.y - im.height / 2); }
-    for(const s of A.gl){ const a = Math.max(0, Math.sin(T * s.v + s.ph)); if(a < .05) continue; g.globalAlpha = a * (NI ? .30 : .55); g.drawImage(A.flake, s.x - s.w / 2, s.y - 2, s.w, 4); }
+    for(const s of A.gl){ const a = Math.max(0, Math.sin(T * s.v + s.ph)); if(a < .05) continue; g.globalAlpha = a * (LATE ? .30 : .55); g.drawImage(A.flake, s.x - s.w / 2, s.y - 2, s.w, 4); }
     g.globalAlpha = 1; for(const b of A.air) g.drawImage(b.im, b.x + 9 * Math.sin(T * b.k + b.ph) - b.im.width / 2, b.y + 12 * Math.sin(T * b.k * 1.3 + b.ph * 2) - b.im.height / 2);
   } else {
     if(Math.random() < dt * 1.5) A.puff.push({t: 0, x: 1172, w: rnd(-5, 5)});
@@ -442,9 +442,8 @@ function look(){
   if(dead) return;
   const ni = P_.get("lt") !== "bright", late = P_.has("lt") ? P_.get("lt") === "night" : X.ST().mood === "night", sn = snowDay(), md = X.WS.mode;
   root.dataset.sky = md;
-  LATE = late; root.classList.toggle("late", late);
-  if(ui.dataset.for === `${ni}${sn}`) return;
-  NI = ni; SNOW = sn; DK = LK[LOOK].dark(); ui.dataset.for = `${ni}${sn}`;
+  if(ui.dataset.for === `${ni}${late}${sn}`) return;
+  LATE = late; NI = ni; SNOW = sn; DK = LK[LOOK].dark(); ui.dataset.for = `${ni}${late}${sn}`;
   root.className = `${LOOK} ${NI ? "night" : "day"} ${SNOW ? "snow" : "green"}${LATE ? " late" : ""}`;
   const s = q("#q-master"), v = q("#q-master-v"); q("#w-dock .w-master").append(s, v);        // the one real slider, lifted out while the glass is recut
   gi = 0; ui.innerHTML = LK[LOOK].ui(); ui.querySelector("[data-w=slider]").append(s, v);
@@ -474,7 +473,7 @@ window.startLook = async function(id, ctx){
   const font = document.fonts ? Promise.all(["500", "600", "700"].map(w => document.fonts.load(w + " 30px Hind")).concat(document.fonts.load("700 30px Caveat"))).catch(() => {}) : 0;
   for(let i = 0; i < 30 && !X.ST().wx; i++) await new Promise(r => setTimeout(r, 100));          // day or night is not known in the first moments
   await Promise.race([font, new Promise(r => setTimeout(r, 2500))]);                              // cards are sized by their words, so the letters come first
-  root = document.createElement("div"); root.id = "lk"; root.innerHTML = `<div class=sky></div><img class=land alt=""><canvas class=life width=2560 height=720></canvas><div class=air></div><div class=shade></div><div class=ui></div>`;
+  root = document.createElement("div"); root.id = "lk"; root.innerHTML = `<div class=sky></div><img class=land alt=""><div class=shade></div><canvas class=life width=2560 height=720></canvas><div class=air></div><div class=ui></div>`;
   ui = root.querySelector(".ui"); A.g = root.querySelector(".life").getContext("2d");
   q("#wl-box").after(root); root.querySelector(".air").append(q("#wl-fx"));                        // rain, storms and midnight fireworks fall in front of the picture
   document.documentElement.classList.add("lk");

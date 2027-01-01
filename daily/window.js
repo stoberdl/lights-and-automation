@@ -1282,7 +1282,7 @@ window.windowLayout = windowLayout;
    2026-12-31. The bar can wear other looks (daily/scenes/looks): the choice is kept in this
    browser. Until one is picked it is "daily": the next one each morning. ?look=glass shows one without choosing it. */
 const LOOKS = [{id: "classic", name: "Original"}, {id: "glass", name: "Glass city"}, {id: "hill", name: "XP hill"}, {id: "windows", name: "XP windows"}, {id: "pearl", name: "White pearl"}];
-const LOOKS_V = 5;                                     // raise it when looks.js or its pictures change, so open bars pick them up
+const LOOKS_V = 7;                                     // raise it when looks.js or its pictures change, so open bars pick them up
 const lookSaved = () => store.get("win-look") || "daily";
 function lookToday(){
   const url = new URLSearchParams(location.search).get("look"), v = url || lookSaved();
