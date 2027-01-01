@@ -104,6 +104,7 @@ def one(look):
         dock = {"glass": 566, "hill": 624, "windows": 618, "pearl": 604}[look]
 
         bar = Bar(b, f"&look={look}&lt=day&ls=1", data()).ready()
+        check(f"{look}: no bubbles in the sky while it snows", bar.p.evaluate("document.documentElement.dataset.skybubbles") == "0")
         p = bar.p
         p.evaluate("document.fonts.ready")
         for kind, n in (("lesson", 120), ("question", 120), ("answer", 120), ("fact", p.evaluate("LOOK_FACTS.length"))):

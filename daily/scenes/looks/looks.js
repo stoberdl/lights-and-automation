@@ -388,7 +388,7 @@ async function scene(){
     for(let i = 0; i < 8; i++) add(i * 27 - 100 + rnd(-10, 10), 462 + rnd(-14, 18), rnd(.045, .062), 1, -1, rnd(-.1, .1), .40, {school: 2});
     add(1150, 512, .15, 3, -1, .10, .10, {a: 90, T: 64}); add(330, 540, .20, 2, 1, -.08, .03, {a: 170, T: 110}); add(455, 494, .165, 2, -1, -.05, .06, {a: 150, T: 86});
     add(640, 522, .29, 1, 1, -.06, 0, {a: 190, T: 130}); add(880, 521, .31, 0, 1, .02, 0, {a: 200, T: 150}); add(1345, 520, .235, 3, 1, -.05, 0, {a: 0});
-    for(const [x, y, r] of [[1512, 150, 62], [1608, 88, 27], [1428, 86, 18], [1665, 192, 36], [748, 168, 44], [682, 96, 20], [826, 92, 15], [1392, 238, 23], [1880, 74, 40], [1968, 156, 20], [1760, 60, 14]]) A.air.push({x, y, r, im: bubble(r, base, x, y), ph: rnd(0, 6.3), k: rnd(.10, .22)});
+    if(!SNOW) for(const [x, y, r] of [[1512, 150, 62], [1608, 88, 27], [1428, 86, 18], [1665, 192, 36], [748, 168, 44], [682, 96, 20], [826, 92, 15], [1392, 238, 23], [1880, 74, 40], [1968, 156, 20], [1760, 60, 14]]) A.air.push({x, y, r, im: bubble(r, base, x, y), ph: rnd(0, 6.3), k: rnd(.10, .22)});
     A.bsp = [4, 7, 11, 18].map(r => bubble(r)); for(let i = 0; i < 46; i++) A.bub.push({x: rnd(20, 2540), y: rnd(446, 620), k: Math.random() < .12 ? 3 : Math.floor(rnd(0, 3)), ph: rnd(0, 6.3)});
     for(let i = 0; i < 26; i++) A.gl.push({x: rnd(0, 2560), y: rnd(380, 420), ph: rnd(0, 6.3), v: rnd(.5, 1.4), w: rnd(14, 46)});
   } else if(!SNOW){
@@ -397,6 +397,7 @@ async function scene(){
   }
   A.smoke = soft(32, LATE ? [[0, "rgba(150,190,235,.34)"], [1, "rgba(150,190,235,0)"]] : [[0, "rgba(255,255,255,.55)"], [1, "rgba(255,255,255,0)"]]); A.ember = soft(14, [[0, "rgba(255,240,150,1)"], [.3, "rgba(230,255,90,.7)"], [1, "rgba(160,255,60,0)"]]);
   if(SNOW){ for(let i = 0; i < 430; i++){ const z = Math.random(); A.fl.push(flake({z}, true)); } A.cr = [16, 24, 32].map(crystal); for(let i = 0; i < 9; i++) A.fl.push({c: i % 3, x: rnd(0, 2560), y: rnd(0, 420), v: rnd(9, 20), ph: rnd(0, 6.3), sw: rnd(.15, .4), a: .9, am: 14, r: rnd(-.2, .2)}); }
+  document.documentElement.dataset.skybubbles = A.air.length;      // none while it snows; the test reads this
   document.documentElement.dataset.lookready = LOOK;
 }
 function flake(p, any){ const z = p.z; return Object.assign(p, {x: rnd(-40, 2600), y: any ? rnd(-20, A.city ? 424 : 700) : rnd(-40, -8), s: 1.6 + 8 * z * z * z, v: 20 + 62 * z * z, a: z > .8 ? .62 : .88, ph: rnd(0, 6.3), sw: rnd(.3, .9), am: 8 + 22 * z, end: A.city ? 418 + 8 * Math.random() : rnd(430, 730)}); }
