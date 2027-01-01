@@ -52,6 +52,8 @@ def main():
     if shot:
         results.append(run("render   real browser at 1280x800",
                            [PY, str(HERE / "tests" / "render_test.py")]))
+        results.append(run("looks    the bar's four looks at 2560x720",
+                           [PY, str(HERE / "tests" / "looks_test.py")]))
 
     print("\n" + "=" * 62)
     bad = 0

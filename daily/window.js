@@ -364,6 +364,10 @@ html.win #q-master::-webkit-slider-thumb{-webkit-appearance:none;appearance:none
 .w-pop-h b{font-size:20px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 .w-pop-h span{font-size:18px;opacity:.7;margin-left:16px}
 .w-pop .w-close{position:static}
+.w-looks{display:flex;align-items:center;gap:8px;margin:0 20px 0 auto}
+.w-looks span{margin:0 6px 0 0;font-size:18px;opacity:.7}
+.w-looks button{height:48px;padding:0 16px;border:0;border-radius:24px;font:600 18px Outfit,"Segoe UI",sans-serif;color:#fff;background:rgba(255,255,255,.14);cursor:pointer;white-space:nowrap}
+.w-looks button.on{background:#fff;color:#16203a}
 .w-pop-grid{display:grid;grid-template-columns:repeat(7,200px);gap:14px}
 .w-pt{position:relative;width:200px;height:125px;border-radius:20px;overflow:hidden;border:0;padding:0;cursor:pointer;
   background:#222;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:w-tile .42s cubic-bezier(.2,.9,.3,1.15) both;
@@ -621,6 +625,10 @@ async function showLive(spec){
 }
 async function paintScene(){
   if(!WS.day) return;
+  if(WS.look){                                       // another look draws its own picture: no video behind it
+    if(WS.shown !== "look"){ WS.shown = "look"; WS.fx = []; WS.own = WS.indoor = WS.graded = false; resetFx(); paintWeather(); }
+    return;
+  }
   const d = WS.cycle ? CYCLE : WS.day;               // the headline stays; only the picture changes
   const night = ST().mood === "night";
   const spec = d.art ? {art: d.art} : (night && d.night) ? d.night : d.scene;
@@ -721,6 +729,7 @@ function paintWeather(){
   if(c && c.kind === "thunder") mode = "storm";
   if(WS.indoor) mode = "clear";                      // no rain or snow inside a room
   if(WS.own && mode !== "fog") mode = "clear";         // the scene has the weather in it
+  if(WS.look && mode === "snow") mode = "clear";       // a look has its own snow
   if(mode !== WS.mode){ WS.mode = mode; resetFx(); }
   const dim = { clear: "none", fog: "brightness(.92) saturate(.7) contrast(.9)", rain: "brightness(.72) saturate(.5) contrast(.93)",
                 snow: "brightness(.9) saturate(.55)", storm: "brightness(.55) saturate(.6) contrast(1.05)" }[mode];
@@ -1239,6 +1248,7 @@ function windowLayout(){
   // The bar has no timer (2026-12-15): clear one that was already running so it never goes off.
   if(BAR){ try { localStorage.removeItem(TIMER_KEY); } catch(e){} } else wireTimer();
   addEventListener("resize", fit); fit();
+  startLooks();
   if(location.hash === "#cycle"){ WS.cycle = true; paintBg(); }      // preview the cycle without tapping
   loadDay();
   requestAnimationFrame(loop);
@@ -1267,6 +1277,37 @@ function windowLayout(){
   if(location.hash === "#allthemes") setTimeout(openPop, 1200);
 }
 window.windowLayout = windowLayout;
+
+/* ------------------------------------------------------------------ looks
+   2026-12-31. The bar can wear other looks (daily/scenes/looks): this one stays the default. The choice is kept in
+   this browser; "daily" takes the next one each morning. ?look=glass shows one without choosing it. */
+const LOOKS = [{id: "classic", name: "Original"}, {id: "glass", name: "Glass city"}, {id: "hill", name: "XP hill"}, {id: "windows", name: "XP windows"}, {id: "pearl", name: "White pearl"}];
+const LOOKS_V = 3;                                     // raise it when looks.js or its pictures change, so open bars pick them up
+const lookSaved = () => store.get("win-look") || "classic";
+function lookToday(){
+  const url = new URLSearchParams(location.search).get("look"), v = url || lookSaved();
+  if(v === "daily"){ const d = new Date(); return LOOKS[Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % LOOKS.length].id; }
+  return LOOKS.some(l => l.id === v) ? v : "classic";
+}
+function setLook(id){
+  store.set("win-look", id);
+  const u = new URL(location.href);
+  if(!u.searchParams.has("look")) return location.reload();
+  u.searchParams.delete("look"); location.replace(u);       // never both: a reload here can cancel the move to the new address
+}
+function startLooks(){
+  if(!BAR) return;
+  const box = el("div", "w-looks", `<span>Look</span>` + LOOKS.concat({id: "daily", name: "New each day"}).map(l => `<button data-look="${l.id}" class="${l.id === lookSaved() ? "on" : ""}">${l.name}</button>`).join(""));
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if(b) setLook(b.dataset.look); });
+  q("#w-pop-x").before(box);
+  const id = lookToday(); if(id === "classic") return;
+  WS.look = id;
+  const fail = () => { if(!WS.look) return; WS.look = null; document.documentElement.classList.remove("lk"); const r = q("#lk"); if(r){ q("#wl-tint").after(q("#wl-fx")); r.style.display = "none"; } WS.shown = ""; paintScene(); };
+  const s = el("script"); s.src = "/daily/scenes/looks/looks.js?" + LOOKS_V; s.onerror = fail;
+  s.onload = () => window.startLook(id, {q, ST, WS, escH, hm, dateKey, chart, LOOKS, lookSaved, setLook, fail, v: LOOKS_V}).catch(e => { console.warn("look failed, keeping the original", e); fail(); });
+  document.head.append(s);
+  if(lookSaved() === "daily"){ const key = dateKey(new Date()); setInterval(() => { if(dateKey(new Date()) !== key && new Date().getHours() >= 4 && !ST().run) location.reload(); }, 60000); }
+}
 
 /* ------------------------------------------- hours ahead, next change
    Added 2026-11-13. Both read state the page already keeps fresh: S.fc (the

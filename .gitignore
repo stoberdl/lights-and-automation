@@ -71,3 +71,6 @@ food_added.json
 /HOST-PLAN.md
 /.claude/
 daily/calendar/_*
+
+# The looks: shot layers bake.html reads, kept outside the repo
+daily/scenes/looks/src/shots
