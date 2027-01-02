@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT, PAGE = HERE / "gallery", HERE.parent / "GALLERY.md"
 WORDS = Path.home() / ".config/lightd/privacy-scan.txt"
-HEAD = "# Daily backgrounds\n\nThe dashboard wears a different animated scene every day. The scenes are written in code with Claude and rendered here.\n"
+HEAD = "# Daily backgrounds\n\nThe dashboard wears a different animated scene every day. The scenes are written in code and rendered here.\n"
 
 
 def still(loop):
